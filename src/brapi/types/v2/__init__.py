@@ -59,6 +59,7 @@ from .future_specs_response import FutureSpecsResponse as FutureSpecsResponse
 from .macro_latest_response import MacroLatestResponse as MacroLatestResponse
 from .macro_retrieve_params import MacroRetrieveParams as MacroRetrieveParams
 from .option_chain_response import OptionChainResponse as OptionChainResponse
+from .option_iv_rank_params import OptionIvRankParams as OptionIvRankParams
 from .option_strikes_params import OptionStrikesParams as OptionStrikesParams
 from .stock_screener_params import StockScreenerParams as StockScreenerParams
 from .stock_shares_response import StockSharesResponse as StockSharesResponse
@@ -83,6 +84,7 @@ from .fii_historical_response import FiiHistoricalResponse as FiiHistoricalRespo
 from .fund_dividends_response import FundDividendsResponse as FundDividendsResponse
 from .fund_portfolio_response import FundPortfolioResponse as FundPortfolioResponse
 from .macro_retrieve_response import MacroRetrieveResponse as MacroRetrieveResponse
+from .option_iv_rank_response import OptionIvRankResponse as OptionIvRankResponse
 from .option_strikes_response import OptionStrikesResponse as OptionStrikesResponse
 from .stock_historical_params import StockHistoricalParams as StockHistoricalParams
 from .stock_screener_response import StockScreenerResponse as StockScreenerResponse
