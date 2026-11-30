@@ -86,7 +86,7 @@ class MacroResource(SyncAPIResource):
         [histórico de câmbio](https://brapi.dev/docs/moedas/historico).
 
         Veja os códigos em [listar séries](https://brapi.dev/docs/macro/available).
-        Planos Startup e Pro.
+        Planos Startup, Pro e Business.
 
         Args:
           symbols:
@@ -154,7 +154,7 @@ class MacroResource(SyncAPIResource):
         de um mês atrás e a Selic de ontem. `latest` é nulo quando a série não tem
         dados.
 
-        Planos Startup e Pro.
+        Planos Startup, Pro e Business.
 
         Args:
           symbols: Códigos das séries separados por vírgula, até 20. Sem valor, devolve todas as
@@ -298,7 +298,7 @@ class AsyncMacroResource(AsyncAPIResource):
         [histórico de câmbio](https://brapi.dev/docs/moedas/historico).
 
         Veja os códigos em [listar séries](https://brapi.dev/docs/macro/available).
-        Planos Startup e Pro.
+        Planos Startup, Pro e Business.
 
         Args:
           symbols:
@@ -366,7 +366,7 @@ class AsyncMacroResource(AsyncAPIResource):
         de um mês atrás e a Selic de ontem. `latest` é nulo quando a série não tem
         dados.
 
-        Planos Startup e Pro.
+        Planos Startup, Pro e Business.
 
         Args:
           symbols: Códigos das séries separados por vírgula, até 20. Sem valor, devolve todas as
