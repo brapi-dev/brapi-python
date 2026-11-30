@@ -26,6 +26,7 @@ from brapi.types.v2 import (
     StockEarningsCalendarResponse,
     StockOwnershipNetworkResponse,
     StockInsiderTransactionsResponse,
+    StockTechnicalIndicatorsResponse,
 )
 
 base_url = os.environ.get("TEST_API_BASE_URL", "http://127.0.0.1:4010")
@@ -649,6 +650,49 @@ class TestStocks:
 
             stock = response.parse()
             assert_matches_type(StockStatisticsResponse, stock, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    def test_method_technical_indicators(self, client: Brapi) -> None:
+        stock = client.v2.stocks.technical_indicators(
+            symbols="PETR4",
+        )
+        assert_matches_type(StockTechnicalIndicatorsResponse, stock, path=["response"])
+
+    @parametrize
+    def test_method_technical_indicators_with_all_params(self, client: Brapi) -> None:
+        stock = client.v2.stocks.technical_indicators(
+            symbols="PETR4",
+            indicators="rsi,sma,ema,macd",
+            interval="1d",
+            period=14,
+            range="3mo",
+            sort_order="desc",
+        )
+        assert_matches_type(StockTechnicalIndicatorsResponse, stock, path=["response"])
+
+    @parametrize
+    def test_raw_response_technical_indicators(self, client: Brapi) -> None:
+        response = client.v2.stocks.with_raw_response.technical_indicators(
+            symbols="PETR4",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        stock = response.parse()
+        assert_matches_type(StockTechnicalIndicatorsResponse, stock, path=["response"])
+
+    @parametrize
+    def test_streaming_response_technical_indicators(self, client: Brapi) -> None:
+        with client.v2.stocks.with_streaming_response.technical_indicators(
+            symbols="PETR4",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            stock = response.parse()
+            assert_matches_type(StockTechnicalIndicatorsResponse, stock, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 
@@ -1314,6 +1358,49 @@ class TestAsyncStocks:
 
             stock = await response.parse()
             assert_matches_type(StockStatisticsResponse, stock, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    async def test_method_technical_indicators(self, async_client: AsyncBrapi) -> None:
+        stock = await async_client.v2.stocks.technical_indicators(
+            symbols="PETR4",
+        )
+        assert_matches_type(StockTechnicalIndicatorsResponse, stock, path=["response"])
+
+    @parametrize
+    async def test_method_technical_indicators_with_all_params(self, async_client: AsyncBrapi) -> None:
+        stock = await async_client.v2.stocks.technical_indicators(
+            symbols="PETR4",
+            indicators="rsi,sma,ema,macd",
+            interval="1d",
+            period=14,
+            range="3mo",
+            sort_order="desc",
+        )
+        assert_matches_type(StockTechnicalIndicatorsResponse, stock, path=["response"])
+
+    @parametrize
+    async def test_raw_response_technical_indicators(self, async_client: AsyncBrapi) -> None:
+        response = await async_client.v2.stocks.with_raw_response.technical_indicators(
+            symbols="PETR4",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        stock = await response.parse()
+        assert_matches_type(StockTechnicalIndicatorsResponse, stock, path=["response"])
+
+    @parametrize
+    async def test_streaming_response_technical_indicators(self, async_client: AsyncBrapi) -> None:
+        async with async_client.v2.stocks.with_streaming_response.technical_indicators(
+            symbols="PETR4",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            stock = await response.parse()
+            assert_matches_type(StockTechnicalIndicatorsResponse, stock, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 

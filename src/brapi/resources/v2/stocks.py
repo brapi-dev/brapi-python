@@ -27,6 +27,7 @@ from ...types.v2 import (
     stock_earnings_calendar_params,
     stock_ownership_network_params,
     stock_insider_transactions_params,
+    stock_technical_indicators_params,
 )
 from ..._resource import SyncAPIResource, AsyncAPIResource
 from ..._response import (
@@ -51,6 +52,7 @@ from ...types.v2.stock_income_statement_response import StockIncomeStatementResp
 from ...types.v2.stock_earnings_calendar_response import StockEarningsCalendarResponse
 from ...types.v2.stock_ownership_network_response import StockOwnershipNetworkResponse
 from ...types.v2.stock_insider_transactions_response import StockInsiderTransactionsResponse
+from ...types.v2.stock_technical_indicators_response import StockTechnicalIndicatorsResponse
 
 __all__ = ["StocksResource", "AsyncStocksResource"]
 
@@ -1540,6 +1542,89 @@ class StocksResource(SyncAPIResource):
                 ),
             ),
             cast_to=StockStatisticsResponse,
+        )
+
+    def technical_indicators(
+        self,
+        *,
+        symbols: str,
+        indicators: str | Omit = omit,
+        interval: Literal["1d", "1wk", "1mo"] | Omit = omit,
+        period: int | Omit = omit,
+        range: Literal["1d", "2d", "5d", "7d", "1mo", "3mo", "6mo", "1y", "2y", "5y", "10y", "ytd", "max"]
+        | Omit = omit,
+        sort_order: Literal["asc", "desc"] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> StockTechnicalIndicatorsResponse:
+        """
+        Médias móveis (SMA e EMA), IFR (RSI) e MACD calculados sobre o fechamento
+        ajustado de ações, FIIs, BDRs, ETFs e units. Uma linha por data.
+
+        Use para gráficos, alertas e estratégias sem calcular os indicadores no seu
+        código.
+
+        `period` vale para `sma`, `ema` e `rsi`. O IFR usa a suavização de Wilder. O
+        `macd` usa 12, 26 e 9 pontos.
+
+        Os indicadores precisam de pontos anteriores para o primeiro valor. A API busca
+        esses pontos antes da janela quando o plano permite. `meta.warmupBars` mostra
+        quantos pontos foram usados. Sem pontos suficientes, as primeiras linhas trazem
+        `null`.
+
+        O plano define os valores aceitos em `range` e `interval` e o número de tickers,
+        como no [histórico de preços](https://brapi.dev/docs/acoes/historico). O plano
+        gratuito aceita 1 ticker e até 3 meses. PETR4, MGLU3, VALE3 e ITUB4 funcionam
+        sem token.
+
+        Args:
+          symbols: Tickers separados por vírgula. Ex.: PETR4,VALE3. O número máximo de tickers por
+              chamada depende do plano.
+
+          indicators: Indicadores separados por vírgula: `sma`, `ema`, `rsi` e `macd`. Padrão: todos.
+
+          interval: Intervalo entre os pontos. Padrão: 1d.
+
+          period: Número de pontos de `sma`, `ema` e `rsi`. O `macd` usa sempre 12, 26 e 9.
+              Padrão: 14.
+
+          range: Janela das linhas retornadas. O plano define os valores aceitos, como no
+              histórico de preços. Padrão: 3mo.
+
+          sort_order: Ordem das linhas por data.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        return self._get(
+            "/api/v2/stocks/technical-indicators",
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {
+                        "symbols": symbols,
+                        "indicators": indicators,
+                        "interval": interval,
+                        "period": period,
+                        "range": range,
+                        "sort_order": sort_order,
+                    },
+                    stock_technical_indicators_params.StockTechnicalIndicatorsParams,
+                ),
+            ),
+            cast_to=StockTechnicalIndicatorsResponse,
         )
 
     def value_added(
@@ -3103,6 +3188,89 @@ class AsyncStocksResource(AsyncAPIResource):
             cast_to=StockStatisticsResponse,
         )
 
+    async def technical_indicators(
+        self,
+        *,
+        symbols: str,
+        indicators: str | Omit = omit,
+        interval: Literal["1d", "1wk", "1mo"] | Omit = omit,
+        period: int | Omit = omit,
+        range: Literal["1d", "2d", "5d", "7d", "1mo", "3mo", "6mo", "1y", "2y", "5y", "10y", "ytd", "max"]
+        | Omit = omit,
+        sort_order: Literal["asc", "desc"] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> StockTechnicalIndicatorsResponse:
+        """
+        Médias móveis (SMA e EMA), IFR (RSI) e MACD calculados sobre o fechamento
+        ajustado de ações, FIIs, BDRs, ETFs e units. Uma linha por data.
+
+        Use para gráficos, alertas e estratégias sem calcular os indicadores no seu
+        código.
+
+        `period` vale para `sma`, `ema` e `rsi`. O IFR usa a suavização de Wilder. O
+        `macd` usa 12, 26 e 9 pontos.
+
+        Os indicadores precisam de pontos anteriores para o primeiro valor. A API busca
+        esses pontos antes da janela quando o plano permite. `meta.warmupBars` mostra
+        quantos pontos foram usados. Sem pontos suficientes, as primeiras linhas trazem
+        `null`.
+
+        O plano define os valores aceitos em `range` e `interval` e o número de tickers,
+        como no [histórico de preços](https://brapi.dev/docs/acoes/historico). O plano
+        gratuito aceita 1 ticker e até 3 meses. PETR4, MGLU3, VALE3 e ITUB4 funcionam
+        sem token.
+
+        Args:
+          symbols: Tickers separados por vírgula. Ex.: PETR4,VALE3. O número máximo de tickers por
+              chamada depende do plano.
+
+          indicators: Indicadores separados por vírgula: `sma`, `ema`, `rsi` e `macd`. Padrão: todos.
+
+          interval: Intervalo entre os pontos. Padrão: 1d.
+
+          period: Número de pontos de `sma`, `ema` e `rsi`. O `macd` usa sempre 12, 26 e 9.
+              Padrão: 14.
+
+          range: Janela das linhas retornadas. O plano define os valores aceitos, como no
+              histórico de preços. Padrão: 3mo.
+
+          sort_order: Ordem das linhas por data.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        return await self._get(
+            "/api/v2/stocks/technical-indicators",
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform(
+                    {
+                        "symbols": symbols,
+                        "indicators": indicators,
+                        "interval": interval,
+                        "period": period,
+                        "range": range,
+                        "sort_order": sort_order,
+                    },
+                    stock_technical_indicators_params.StockTechnicalIndicatorsParams,
+                ),
+            ),
+            cast_to=StockTechnicalIndicatorsResponse,
+        )
+
     async def value_added(
         self,
         *,
@@ -3221,6 +3389,9 @@ class StocksResourceWithRawResponse:
         self.statistics = to_raw_response_wrapper(
             stocks.statistics,
         )
+        self.technical_indicators = to_raw_response_wrapper(
+            stocks.technical_indicators,
+        )
         self.value_added = to_raw_response_wrapper(
             stocks.value_added,
         )
@@ -3271,6 +3442,9 @@ class AsyncStocksResourceWithRawResponse:
         )
         self.statistics = async_to_raw_response_wrapper(
             stocks.statistics,
+        )
+        self.technical_indicators = async_to_raw_response_wrapper(
+            stocks.technical_indicators,
         )
         self.value_added = async_to_raw_response_wrapper(
             stocks.value_added,
@@ -3323,6 +3497,9 @@ class StocksResourceWithStreamingResponse:
         self.statistics = to_streamed_response_wrapper(
             stocks.statistics,
         )
+        self.technical_indicators = to_streamed_response_wrapper(
+            stocks.technical_indicators,
+        )
         self.value_added = to_streamed_response_wrapper(
             stocks.value_added,
         )
@@ -3373,6 +3550,9 @@ class AsyncStocksResourceWithStreamingResponse:
         )
         self.statistics = async_to_streamed_response_wrapper(
             stocks.statistics,
+        )
+        self.technical_indicators = async_to_streamed_response_wrapper(
+            stocks.technical_indicators,
         )
         self.value_added = async_to_streamed_response_wrapper(
             stocks.value_added,
