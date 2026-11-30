@@ -97,7 +97,7 @@ class CryptoResource(SyncAPIResource):
 
         Veja as siglas em
         [listar criptomoedas](https://brapi.dev/docs/criptomoedas/available). Planos
-        Startup e Pro. Os períodos e intervalos aceitos dependem do plano.
+        Startup, Pro e Business. Os períodos e intervalos aceitos dependem do plano.
 
         Args:
           coin: Siglas das criptomoedas, separadas por vírgula. Ex.: BTC,ETH.
@@ -160,7 +160,7 @@ class CryptoResource(SyncAPIResource):
         Use para montar seletores e validar siglas antes da chamada.
 
         `coins` é uma lista de siglas. Passe cada sigla no parâmetro `coin` da cotação.
-        Filtre com `search`. Planos Startup e Pro.
+        Filtre com `search`. Planos Startup, Pro e Business.
 
         Args:
           search: Texto buscado na sigla da criptomoeda.
@@ -261,7 +261,7 @@ class AsyncCryptoResource(AsyncAPIResource):
 
         Veja as siglas em
         [listar criptomoedas](https://brapi.dev/docs/criptomoedas/available). Planos
-        Startup e Pro. Os períodos e intervalos aceitos dependem do plano.
+        Startup, Pro e Business. Os períodos e intervalos aceitos dependem do plano.
 
         Args:
           coin: Siglas das criptomoedas, separadas por vírgula. Ex.: BTC,ETH.
@@ -324,7 +324,7 @@ class AsyncCryptoResource(AsyncAPIResource):
         Use para montar seletores e validar siglas antes da chamada.
 
         `coins` é uma lista de siglas. Passe cada sigla no parâmetro `coin` da cotação.
-        Filtre com `search`. Planos Startup e Pro.
+        Filtre com `search`. Planos Startup, Pro e Business.
 
         Args:
           search: Texto buscado na sigla da criptomoeda.

@@ -74,7 +74,7 @@ class CurrencyResource(SyncAPIResource):
 
         Veja os pares em [listar pares](https://brapi.dev/docs/moedas/available) e a
         série diária em [histórico de câmbio](https://brapi.dev/docs/moedas/historico).
-        Planos Startup e Pro.
+        Planos Startup, Pro e Business.
 
         Args:
           currency: Pares no formato ORIGEM-DESTINO, separados por vírgula. Ex.: USD-BRL,EUR-BRL.
@@ -123,10 +123,10 @@ class CurrencyResource(SyncAPIResource):
 
         Há três tipos de par:
 
-        - Direto, como `USD-BRL`: planos Startup e Pro.
-        - Inverso, como `BRL-USD`: calculado como `1 / USD-BRL`. Só no plano Pro.
+        - Direto, como `USD-BRL`: planos Startup, Pro e Business.
+        - Inverso, como `BRL-USD`: calculado como `1 / USD-BRL`. Planos Pro e Business.
         - Cruzado, como `EUR-USD`: calculado como `EUR-BRL / USD-BRL` nas datas em que
-          as duas séries têm valor. Só no plano Pro.
+          as duas séries têm valor. Planos Pro e Business.
 
         Peça até 20 pares por chamada. Sem datas, a janela é dos últimos 12 meses. A
         PTAX sai uma vez por dia útil, então não há pontos em fins de semana e feriados.
@@ -195,7 +195,7 @@ class CurrencyResource(SyncAPIResource):
 
         Use para montar seletores de moeda e validar pares antes da chamada.
 
-        Filtre com `search`. Planos Startup e Pro.
+        Filtre com `search`. Planos Startup, Pro e Business.
 
         Args:
           search: Texto buscado no par e no nome das moedas.
@@ -270,7 +270,7 @@ class AsyncCurrencyResource(AsyncAPIResource):
 
         Veja os pares em [listar pares](https://brapi.dev/docs/moedas/available) e a
         série diária em [histórico de câmbio](https://brapi.dev/docs/moedas/historico).
-        Planos Startup e Pro.
+        Planos Startup, Pro e Business.
 
         Args:
           currency: Pares no formato ORIGEM-DESTINO, separados por vírgula. Ex.: USD-BRL,EUR-BRL.
@@ -321,10 +321,10 @@ class AsyncCurrencyResource(AsyncAPIResource):
 
         Há três tipos de par:
 
-        - Direto, como `USD-BRL`: planos Startup e Pro.
-        - Inverso, como `BRL-USD`: calculado como `1 / USD-BRL`. Só no plano Pro.
+        - Direto, como `USD-BRL`: planos Startup, Pro e Business.
+        - Inverso, como `BRL-USD`: calculado como `1 / USD-BRL`. Planos Pro e Business.
         - Cruzado, como `EUR-USD`: calculado como `EUR-BRL / USD-BRL` nas datas em que
-          as duas séries têm valor. Só no plano Pro.
+          as duas séries têm valor. Planos Pro e Business.
 
         Peça até 20 pares por chamada. Sem datas, a janela é dos últimos 12 meses. A
         PTAX sai uma vez por dia útil, então não há pontos em fins de semana e feriados.
@@ -393,7 +393,7 @@ class AsyncCurrencyResource(AsyncAPIResource):
 
         Use para montar seletores de moeda e validar pares antes da chamada.
 
-        Filtre com `search`. Planos Startup e Pro.
+        Filtre com `search`. Planos Startup, Pro e Business.
 
         Args:
           search: Texto buscado no par e no nome das moedas.
