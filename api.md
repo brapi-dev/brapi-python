@@ -100,6 +100,19 @@ Methods:
 
 - <code title="get /api/v2/dictionary">client.v2.dictionary.<a href="./src/brapi/resources/v2/dictionary.py">retrieve</a>(\*\*<a href="src/brapi/types/v2/dictionary_retrieve_params.py">params</a>) -> <a href="./src/brapi/types/v2/dictionary_retrieve_response.py">DictionaryRetrieveResponse</a></code>
 
+## Market
+
+Types:
+
+```python
+from brapi.types.v2 import MarketCalendarResponse, MarketStatusResponse
+```
+
+Methods:
+
+- <code title="get /api/v2/market/calendar">client.v2.market.<a href="./src/brapi/resources/v2/market.py">calendar</a>(\*\*<a href="src/brapi/types/v2/market_calendar_params.py">params</a>) -> <a href="./src/brapi/types/v2/market_calendar_response.py">MarketCalendarResponse</a></code>
+- <code title="get /api/v2/market/status">client.v2.market.<a href="./src/brapi/resources/v2/market.py">status</a>(\*\*<a href="src/brapi/types/v2/market_status_params.py">params</a>) -> <a href="./src/brapi/types/v2/market_status_response.py">MarketStatusResponse</a></code>
+
 ## Stocks
 
 Types:
@@ -121,6 +134,7 @@ from brapi.types.v2 import (
     StockScreenerResponse,
     StockShareholdersResponse,
     StockStatisticsResponse,
+    StockTechnicalIndicatorsResponse,
     StockValueAddedResponse,
 )
 ```
@@ -141,6 +155,7 @@ Methods:
 - <code title="get /api/v2/stocks/screener">client.v2.stocks.<a href="./src/brapi/resources/v2/stocks.py">screener</a>(\*\*<a href="src/brapi/types/v2/stock_screener_params.py">params</a>) -> <a href="./src/brapi/types/v2/stock_screener_response.py">StockScreenerResponse</a></code>
 - <code title="get /api/v2/stocks/shareholders">client.v2.stocks.<a href="./src/brapi/resources/v2/stocks.py">shareholders</a>(\*\*<a href="src/brapi/types/v2/stock_shareholders_params.py">params</a>) -> <a href="./src/brapi/types/v2/stock_shareholders_response.py">StockShareholdersResponse</a></code>
 - <code title="get /api/v2/stocks/statistics">client.v2.stocks.<a href="./src/brapi/resources/v2/stocks.py">statistics</a>(\*\*<a href="src/brapi/types/v2/stock_statistics_params.py">params</a>) -> <a href="./src/brapi/types/v2/stock_statistics_response.py">StockStatisticsResponse</a></code>
+- <code title="get /api/v2/stocks/technical-indicators">client.v2.stocks.<a href="./src/brapi/resources/v2/stocks.py">technical_indicators</a>(\*\*<a href="src/brapi/types/v2/stock_technical_indicators_params.py">params</a>) -> <a href="./src/brapi/types/v2/stock_technical_indicators_response.py">StockTechnicalIndicatorsResponse</a></code>
 - <code title="get /api/v2/stocks/value-added">client.v2.stocks.<a href="./src/brapi/resources/v2/stocks.py">value_added</a>(\*\*<a href="src/brapi/types/v2/stock_value_added_params.py">params</a>) -> <a href="./src/brapi/types/v2/stock_value_added_response.py">StockValueAddedResponse</a></code>
 
 ## RevenueSources

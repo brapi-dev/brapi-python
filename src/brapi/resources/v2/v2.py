@@ -34,6 +34,14 @@ from .crypto import (
     CryptoResourceWithStreamingResponse,
     AsyncCryptoResourceWithStreamingResponse,
 )
+from .market import (
+    MarketResource,
+    AsyncMarketResource,
+    MarketResourceWithRawResponse,
+    AsyncMarketResourceWithRawResponse,
+    MarketResourceWithStreamingResponse,
+    AsyncMarketResourceWithStreamingResponse,
+)
 from .stocks import (
     StocksResource,
     AsyncStocksResource,
@@ -183,6 +191,13 @@ class V2Resource(SyncAPIResource):
         return DictionaryResource(self._client)
 
     @cached_property
+    def market(self) -> MarketResource:
+        """
+        Ferramentas auxiliares para descobrir ativos disponíveis e verificar a saúde da API.
+        """
+        return MarketResource(self._client)
+
+    @cached_property
     def stocks(self) -> StocksResource:
         return StocksResource(self._client)
 
@@ -310,6 +325,13 @@ class AsyncV2Resource(AsyncAPIResource):
         Ferramentas auxiliares para descobrir ativos disponíveis e verificar a saúde da API.
         """
         return AsyncDictionaryResource(self._client)
+
+    @cached_property
+    def market(self) -> AsyncMarketResource:
+        """
+        Ferramentas auxiliares para descobrir ativos disponíveis e verificar a saúde da API.
+        """
+        return AsyncMarketResource(self._client)
 
     @cached_property
     def stocks(self) -> AsyncStocksResource:
@@ -444,6 +466,13 @@ class V2ResourceWithRawResponse:
         return DictionaryResourceWithRawResponse(self._v2.dictionary)
 
     @cached_property
+    def market(self) -> MarketResourceWithRawResponse:
+        """
+        Ferramentas auxiliares para descobrir ativos disponíveis e verificar a saúde da API.
+        """
+        return MarketResourceWithRawResponse(self._v2.market)
+
+    @cached_property
     def stocks(self) -> StocksResourceWithRawResponse:
         return StocksResourceWithRawResponse(self._v2.stocks)
 
@@ -555,6 +584,13 @@ class AsyncV2ResourceWithRawResponse:
         Ferramentas auxiliares para descobrir ativos disponíveis e verificar a saúde da API.
         """
         return AsyncDictionaryResourceWithRawResponse(self._v2.dictionary)
+
+    @cached_property
+    def market(self) -> AsyncMarketResourceWithRawResponse:
+        """
+        Ferramentas auxiliares para descobrir ativos disponíveis e verificar a saúde da API.
+        """
+        return AsyncMarketResourceWithRawResponse(self._v2.market)
 
     @cached_property
     def stocks(self) -> AsyncStocksResourceWithRawResponse:
@@ -670,6 +706,13 @@ class V2ResourceWithStreamingResponse:
         return DictionaryResourceWithStreamingResponse(self._v2.dictionary)
 
     @cached_property
+    def market(self) -> MarketResourceWithStreamingResponse:
+        """
+        Ferramentas auxiliares para descobrir ativos disponíveis e verificar a saúde da API.
+        """
+        return MarketResourceWithStreamingResponse(self._v2.market)
+
+    @cached_property
     def stocks(self) -> StocksResourceWithStreamingResponse:
         return StocksResourceWithStreamingResponse(self._v2.stocks)
 
@@ -781,6 +824,13 @@ class AsyncV2ResourceWithStreamingResponse:
         Ferramentas auxiliares para descobrir ativos disponíveis e verificar a saúde da API.
         """
         return AsyncDictionaryResourceWithStreamingResponse(self._v2.dictionary)
+
+    @cached_property
+    def market(self) -> AsyncMarketResourceWithStreamingResponse:
+        """
+        Ferramentas auxiliares para descobrir ativos disponíveis e verificar a saúde da API.
+        """
+        return AsyncMarketResourceWithStreamingResponse(self._v2.market)
 
     @cached_property
     def stocks(self) -> AsyncStocksResourceWithStreamingResponse:
