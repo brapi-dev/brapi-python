@@ -13,6 +13,7 @@ from ..._utils import maybe_transform, async_maybe_transform
 from ..._compat import cached_property
 from ...types.v2 import (
     stock_quote_params,
+    stock_shares_params,
     stock_profile_params,
     stock_screener_params,
     stock_cash_flow_params,
@@ -38,6 +39,7 @@ from ..._response import (
 )
 from ..._base_client import make_request_options
 from ...types.v2.stock_quote_response import StockQuoteResponse
+from ...types.v2.stock_shares_response import StockSharesResponse
 from ...types.v2.stock_profile_response import StockProfileResponse
 from ...types.v2.stock_screener_response import StockScreenerResponse
 from ...types.v2.stock_cash_flow_response import StockCashFlowResponse
@@ -1496,6 +1498,79 @@ class StocksResource(SyncAPIResource):
                 query=maybe_transform({"symbols": symbols}, stock_shareholders_params.StockShareholdersParams),
             ),
             cast_to=StockShareholdersResponse,
+        )
+
+    def shares(
+        self,
+        *,
+        symbols: str,
+        end_date: str | Omit = omit,
+        mode: Literal["current", "history"] | Omit = omit,
+        start_date: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> StockSharesResponse:
+        """
+        Quantidade de ações da empresa por espécie: ordinárias (ON), preferenciais (PN)
+        e total.
+
+        Use para calcular valor de mercado por classe, acompanhar emissões e recompras,
+        e montar séries por ação sem viés.
+
+        A contagem é da empresa, não do ticker: PETR3 e PETR4 trazem os mesmos números.
+        Units não são contadas à parte.
+
+        O padrão `mode=current` traz a contagem mais recente. `mode=history` traz todas
+        as contagens, da mais recente para a mais antiga, filtradas por `startDate` e
+        `endDate`.
+
+        `date` é a data a que a contagem se refere: o fim de cada trimestre a partir de
+        2020, e o formulário de referência anual nos anos anteriores. Os números são os
+        que a empresa informou na data, sem ajuste por desdobramentos ou grupamentos
+        posteriores. Uma contagem com data futura só aparece a partir dessa data.
+
+        Args:
+          symbols: Tickers separados por vírgula. Ex.: PETR4,VALE3. `requestedSymbol` identifica o
+              ticker enviado e `symbol` identifica os dados retornados.
+
+          end_date: Data final no formato YYYY-MM-DD. Filtra pela data da contagem em
+              `mode=history`.
+
+          mode: `current` traz o valor atual. `history` traz a série definida por `period`.
+
+          start_date: Data inicial no formato YYYY-MM-DD. Filtra pela data da contagem em
+              `mode=history`.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        return self._get(
+            "/api/v2/stocks/shares",
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {
+                        "symbols": symbols,
+                        "end_date": end_date,
+                        "mode": mode,
+                        "start_date": start_date,
+                    },
+                    stock_shares_params.StockSharesParams,
+                ),
+            ),
+            cast_to=StockSharesResponse,
         )
 
     def statistics(
@@ -3164,6 +3239,79 @@ class AsyncStocksResource(AsyncAPIResource):
             cast_to=StockShareholdersResponse,
         )
 
+    async def shares(
+        self,
+        *,
+        symbols: str,
+        end_date: str | Omit = omit,
+        mode: Literal["current", "history"] | Omit = omit,
+        start_date: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> StockSharesResponse:
+        """
+        Quantidade de ações da empresa por espécie: ordinárias (ON), preferenciais (PN)
+        e total.
+
+        Use para calcular valor de mercado por classe, acompanhar emissões e recompras,
+        e montar séries por ação sem viés.
+
+        A contagem é da empresa, não do ticker: PETR3 e PETR4 trazem os mesmos números.
+        Units não são contadas à parte.
+
+        O padrão `mode=current` traz a contagem mais recente. `mode=history` traz todas
+        as contagens, da mais recente para a mais antiga, filtradas por `startDate` e
+        `endDate`.
+
+        `date` é a data a que a contagem se refere: o fim de cada trimestre a partir de
+        2020, e o formulário de referência anual nos anos anteriores. Os números são os
+        que a empresa informou na data, sem ajuste por desdobramentos ou grupamentos
+        posteriores. Uma contagem com data futura só aparece a partir dessa data.
+
+        Args:
+          symbols: Tickers separados por vírgula. Ex.: PETR4,VALE3. `requestedSymbol` identifica o
+              ticker enviado e `symbol` identifica os dados retornados.
+
+          end_date: Data final no formato YYYY-MM-DD. Filtra pela data da contagem em
+              `mode=history`.
+
+          mode: `current` traz o valor atual. `history` traz a série definida por `period`.
+
+          start_date: Data inicial no formato YYYY-MM-DD. Filtra pela data da contagem em
+              `mode=history`.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        return await self._get(
+            "/api/v2/stocks/shares",
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform(
+                    {
+                        "symbols": symbols,
+                        "end_date": end_date,
+                        "mode": mode,
+                        "start_date": start_date,
+                    },
+                    stock_shares_params.StockSharesParams,
+                ),
+            ),
+            cast_to=StockSharesResponse,
+        )
+
     async def statistics(
         self,
         *,
@@ -3430,6 +3578,9 @@ class StocksResourceWithRawResponse:
         self.shareholders = to_raw_response_wrapper(
             stocks.shareholders,
         )
+        self.shares = to_raw_response_wrapper(
+            stocks.shares,
+        )
         self.statistics = to_raw_response_wrapper(
             stocks.statistics,
         )
@@ -3483,6 +3634,9 @@ class AsyncStocksResourceWithRawResponse:
         )
         self.shareholders = async_to_raw_response_wrapper(
             stocks.shareholders,
+        )
+        self.shares = async_to_raw_response_wrapper(
+            stocks.shares,
         )
         self.statistics = async_to_raw_response_wrapper(
             stocks.statistics,
@@ -3538,6 +3692,9 @@ class StocksResourceWithStreamingResponse:
         self.shareholders = to_streamed_response_wrapper(
             stocks.shareholders,
         )
+        self.shares = to_streamed_response_wrapper(
+            stocks.shares,
+        )
         self.statistics = to_streamed_response_wrapper(
             stocks.statistics,
         )
@@ -3591,6 +3748,9 @@ class AsyncStocksResourceWithStreamingResponse:
         )
         self.shareholders = async_to_streamed_response_wrapper(
             stocks.shareholders,
+        )
+        self.shares = async_to_streamed_response_wrapper(
+            stocks.shares,
         )
         self.statistics = async_to_streamed_response_wrapper(
             stocks.statistics,

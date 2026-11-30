@@ -33,6 +33,7 @@ from .index_list_response import IndexListResponse as IndexListResponse
 from .macro_latest_params import MacroLatestParams as MacroLatestParams
 from .macro_series_public import MacroSeriesPublic as MacroSeriesPublic
 from .option_chain_params import OptionChainParams as OptionChainParams
+from .stock_shares_params import StockSharesParams as StockSharesParams
 from .user_usage_response import UserUsageResponse as UserUsageResponse
 from .fii_dividends_params import FiiDividendsParams as FiiDividendsParams
 from .fii_reports_response import FiiReportsResponse as FiiReportsResponse
@@ -60,6 +61,7 @@ from .macro_retrieve_params import MacroRetrieveParams as MacroRetrieveParams
 from .option_chain_response import OptionChainResponse as OptionChainResponse
 from .option_strikes_params import OptionStrikesParams as OptionStrikesParams
 from .stock_screener_params import StockScreenerParams as StockScreenerParams
+from .stock_shares_response import StockSharesResponse as StockSharesResponse
 from .ticker_renames_params import TickerRenamesParams as TickerRenamesParams
 from .ticker_resolve_params import TickerResolveParams as TickerResolveParams
 from .crypto_retrieve_params import CryptoRetrieveParams as CryptoRetrieveParams
