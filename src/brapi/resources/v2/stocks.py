@@ -556,6 +556,11 @@ class StocksResource(SyncAPIResource):
         O histórico disponível pode ser consultado mesmo quando o ticker não tem cotação
         atual.
 
+        Índices: `^BVSP` (Ibovespa), `IFIX` (ou `IFIX.SA`) e os índices da B3 pelo
+        código, como `IDIV`, `SMLL` e `IBXX` (lista em `/api/available`). Fora o
+        `^BVSP`, a B3 publica só o fechamento diário: `open`, `high`, `low` e `volume`
+        vêm `null`, e não há intervalos intradiários.
+
         Defina a janela com `range` e `interval`, por exemplo `range=1y&interval=1d`, ou
         com `startDate` e `endDate`. O padrão é `range=1mo` e `interval=1d`.
 
@@ -960,6 +965,9 @@ class StocksResource(SyncAPIResource):
         """
         Preço, variação, volume, market cap, máxima e mínima do dia, faixa de 52 semanas
         e logo de ações, FIIs, BDRs, ETFs, units e índices brasileiros.
+
+        Os índices da B3 consultados pelo código, como `IDIV` e `SMLL`, trazem o último
+        fechamento.
 
         Use para telas de cotação, carteiras, alertas de preço e widgets.
 
@@ -2338,6 +2346,11 @@ class AsyncStocksResource(AsyncAPIResource):
         O histórico disponível pode ser consultado mesmo quando o ticker não tem cotação
         atual.
 
+        Índices: `^BVSP` (Ibovespa), `IFIX` (ou `IFIX.SA`) e os índices da B3 pelo
+        código, como `IDIV`, `SMLL` e `IBXX` (lista em `/api/available`). Fora o
+        `^BVSP`, a B3 publica só o fechamento diário: `open`, `high`, `low` e `volume`
+        vêm `null`, e não há intervalos intradiários.
+
         Defina a janela com `range` e `interval`, por exemplo `range=1y&interval=1d`, ou
         com `startDate` e `endDate`. O padrão é `range=1mo` e `interval=1d`.
 
@@ -2742,6 +2755,9 @@ class AsyncStocksResource(AsyncAPIResource):
         """
         Preço, variação, volume, market cap, máxima e mínima do dia, faixa de 52 semanas
         e logo de ações, FIIs, BDRs, ETFs, units e índices brasileiros.
+
+        Os índices da B3 consultados pelo código, como `IDIV` e `SMLL`, trazem o último
+        fechamento.
 
         Use para telas de cotação, carteiras, alertas de preço e widgets.
 
