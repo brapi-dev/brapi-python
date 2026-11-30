@@ -11,6 +11,7 @@ from brapi import Brapi, AsyncBrapi
 from tests.utils import assert_matches_type
 from brapi.types.v2 import (
     OptionChainResponse,
+    OptionIvRankResponse,
     OptionStrikesResponse,
     OptionHistoricalResponse,
     OptionExpirationsResponse,
@@ -150,6 +151,45 @@ class TestOptions:
 
             option = response.parse()
             assert_matches_type(OptionHistoricalResponse, option, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    def test_method_iv_rank(self, client: Brapi) -> None:
+        option = client.v2.options.iv_rank(
+            underlying="PETR4,VALE3",
+        )
+        assert_matches_type(OptionIvRankResponse, option, path=["response"])
+
+    @parametrize
+    def test_method_iv_rank_with_all_params(self, client: Brapi) -> None:
+        option = client.v2.options.iv_rank(
+            underlying="PETR4,VALE3",
+            history="true",
+        )
+        assert_matches_type(OptionIvRankResponse, option, path=["response"])
+
+    @parametrize
+    def test_raw_response_iv_rank(self, client: Brapi) -> None:
+        response = client.v2.options.with_raw_response.iv_rank(
+            underlying="PETR4,VALE3",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        option = response.parse()
+        assert_matches_type(OptionIvRankResponse, option, path=["response"])
+
+    @parametrize
+    def test_streaming_response_iv_rank(self, client: Brapi) -> None:
+        with client.v2.options.with_streaming_response.iv_rank(
+            underlying="PETR4,VALE3",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            option = response.parse()
+            assert_matches_type(OptionIvRankResponse, option, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 
@@ -330,6 +370,45 @@ class TestAsyncOptions:
 
             option = await response.parse()
             assert_matches_type(OptionHistoricalResponse, option, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    async def test_method_iv_rank(self, async_client: AsyncBrapi) -> None:
+        option = await async_client.v2.options.iv_rank(
+            underlying="PETR4,VALE3",
+        )
+        assert_matches_type(OptionIvRankResponse, option, path=["response"])
+
+    @parametrize
+    async def test_method_iv_rank_with_all_params(self, async_client: AsyncBrapi) -> None:
+        option = await async_client.v2.options.iv_rank(
+            underlying="PETR4,VALE3",
+            history="true",
+        )
+        assert_matches_type(OptionIvRankResponse, option, path=["response"])
+
+    @parametrize
+    async def test_raw_response_iv_rank(self, async_client: AsyncBrapi) -> None:
+        response = await async_client.v2.options.with_raw_response.iv_rank(
+            underlying="PETR4,VALE3",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        option = await response.parse()
+        assert_matches_type(OptionIvRankResponse, option, path=["response"])
+
+    @parametrize
+    async def test_streaming_response_iv_rank(self, async_client: AsyncBrapi) -> None:
+        async with async_client.v2.options.with_streaming_response.iv_rank(
+            underlying="PETR4,VALE3",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            option = await response.parse()
+            assert_matches_type(OptionIvRankResponse, option, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 
