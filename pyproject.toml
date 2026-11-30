@@ -18,6 +18,20 @@ dependencies = [
 ]
 
 requires-python = ">= 3.9"
+keywords = [
+  "brapi",
+  "brazil",
+  "b3",
+  "bovespa",
+  "stock-market",
+  "stocks",
+  "financial-data",
+  "market-data",
+  "dividends",
+  "fiis",
+  "api",
+  "sdk",
+]
 classifiers = [
   "Typing :: Typed",
   "Intended Audience :: Developers",
