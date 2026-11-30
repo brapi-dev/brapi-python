@@ -133,6 +133,7 @@ from brapi.types.v2 import (
     StockQuoteResponse,
     StockScreenerResponse,
     StockShareholdersResponse,
+    StockSharesResponse,
     StockStatisticsResponse,
     StockTechnicalIndicatorsResponse,
     StockValueAddedResponse,
@@ -154,6 +155,7 @@ Methods:
 - <code title="get /api/v2/stocks/quote">client.v2.stocks.<a href="./src/brapi/resources/v2/stocks.py">quote</a>(\*\*<a href="src/brapi/types/v2/stock_quote_params.py">params</a>) -> <a href="./src/brapi/types/v2/stock_quote_response.py">StockQuoteResponse</a></code>
 - <code title="get /api/v2/stocks/screener">client.v2.stocks.<a href="./src/brapi/resources/v2/stocks.py">screener</a>(\*\*<a href="src/brapi/types/v2/stock_screener_params.py">params</a>) -> <a href="./src/brapi/types/v2/stock_screener_response.py">StockScreenerResponse</a></code>
 - <code title="get /api/v2/stocks/shareholders">client.v2.stocks.<a href="./src/brapi/resources/v2/stocks.py">shareholders</a>(\*\*<a href="src/brapi/types/v2/stock_shareholders_params.py">params</a>) -> <a href="./src/brapi/types/v2/stock_shareholders_response.py">StockShareholdersResponse</a></code>
+- <code title="get /api/v2/stocks/shares">client.v2.stocks.<a href="./src/brapi/resources/v2/stocks.py">shares</a>(\*\*<a href="src/brapi/types/v2/stock_shares_params.py">params</a>) -> <a href="./src/brapi/types/v2/stock_shares_response.py">StockSharesResponse</a></code>
 - <code title="get /api/v2/stocks/statistics">client.v2.stocks.<a href="./src/brapi/resources/v2/stocks.py">statistics</a>(\*\*<a href="src/brapi/types/v2/stock_statistics_params.py">params</a>) -> <a href="./src/brapi/types/v2/stock_statistics_response.py">StockStatisticsResponse</a></code>
 - <code title="get /api/v2/stocks/technical-indicators">client.v2.stocks.<a href="./src/brapi/resources/v2/stocks.py">technical_indicators</a>(\*\*<a href="src/brapi/types/v2/stock_technical_indicators_params.py">params</a>) -> <a href="./src/brapi/types/v2/stock_technical_indicators_response.py">StockTechnicalIndicatorsResponse</a></code>
 - <code title="get /api/v2/stocks/value-added">client.v2.stocks.<a href="./src/brapi/resources/v2/stocks.py">value_added</a>(\*\*<a href="src/brapi/types/v2/stock_value_added_params.py">params</a>) -> <a href="./src/brapi/types/v2/stock_value_added_response.py">StockValueAddedResponse</a></code>
