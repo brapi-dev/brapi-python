@@ -70,7 +70,7 @@ class InflationResource(SyncAPIResource):
         Sem filtros, devolve os últimos 12 meses. Filtre com `start` e `end` no formato
         `DD/MM/YYYY`. O IPCA de um mês sai no mês seguinte.
 
-        Planos Startup e Pro.
+        Planos Startup, Pro e Business.
 
         Args:
           end: Data final no formato DD/MM/YYYY. Padrão: hoje.
@@ -129,7 +129,8 @@ class InflationResource(SyncAPIResource):
         Hoje só `brazil`.
 
         Endpoint descontinuado. Use as
-        [séries macroeconômicas](https://brapi.dev/docs/macro). Planos Startup e Pro.
+        [séries macroeconômicas](https://brapi.dev/docs/macro). Planos Startup, Pro e
+        Business.
 
         Args:
           format: Formato da resposta. Só aceita json.
@@ -201,7 +202,7 @@ class AsyncInflationResource(AsyncAPIResource):
         Sem filtros, devolve os últimos 12 meses. Filtre com `start` e `end` no formato
         `DD/MM/YYYY`. O IPCA de um mês sai no mês seguinte.
 
-        Planos Startup e Pro.
+        Planos Startup, Pro e Business.
 
         Args:
           end: Data final no formato DD/MM/YYYY. Padrão: hoje.
@@ -260,7 +261,8 @@ class AsyncInflationResource(AsyncAPIResource):
         Hoje só `brazil`.
 
         Endpoint descontinuado. Use as
-        [séries macroeconômicas](https://brapi.dev/docs/macro). Planos Startup e Pro.
+        [séries macroeconômicas](https://brapi.dev/docs/macro). Planos Startup, Pro e
+        Business.
 
         Args:
           format: Formato da resposta. Só aceita json.

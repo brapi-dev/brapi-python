@@ -43,7 +43,7 @@ class Usage(BaseModel):
 
     plan_limit: int = FieldInfo(alias="planLimit")
 
-    plan_name: Literal["free", "startup", "pro"] = FieldInfo(alias="planName")
+    plan_name: Literal["free", "startup", "pro", "business"] = FieldInfo(alias="planName")
 
     remaining_usage: int = FieldInfo(alias="remainingUsage")
 

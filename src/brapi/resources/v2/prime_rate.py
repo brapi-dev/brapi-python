@@ -69,7 +69,7 @@ class PrimeRateResource(SyncAPIResource):
         `DD/MM/YYYY`. A meta só muda nas reuniões do Copom, então a série repete o mesmo
         valor entre uma reunião e outra.
 
-        Planos Startup e Pro.
+        Planos Startup, Pro e Business.
 
         Args:
           end: Data final no formato DD/MM/YYYY. Padrão: hoje.
@@ -128,7 +128,8 @@ class PrimeRateResource(SyncAPIResource):
         Hoje só `brazil`.
 
         Endpoint descontinuado. Use as
-        [séries macroeconômicas](https://brapi.dev/docs/macro). Planos Startup e Pro.
+        [séries macroeconômicas](https://brapi.dev/docs/macro). Planos Startup, Pro e
+        Business.
 
         Args:
           format: Formato da resposta. Só aceita json.
@@ -201,7 +202,7 @@ class AsyncPrimeRateResource(AsyncAPIResource):
         `DD/MM/YYYY`. A meta só muda nas reuniões do Copom, então a série repete o mesmo
         valor entre uma reunião e outra.
 
-        Planos Startup e Pro.
+        Planos Startup, Pro e Business.
 
         Args:
           end: Data final no formato DD/MM/YYYY. Padrão: hoje.
@@ -260,7 +261,8 @@ class AsyncPrimeRateResource(AsyncAPIResource):
         Hoje só `brazil`.
 
         Endpoint descontinuado. Use as
-        [séries macroeconômicas](https://brapi.dev/docs/macro). Planos Startup e Pro.
+        [séries macroeconômicas](https://brapi.dev/docs/macro). Planos Startup, Pro e
+        Business.
 
         Args:
           format: Formato da resposta. Só aceita json.
