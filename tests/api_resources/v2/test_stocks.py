@@ -12,6 +12,7 @@ from tests.utils import assert_matches_type
 from brapi._utils import parse_datetime
 from brapi.types.v2 import (
     StockQuoteResponse,
+    StockSharesResponse,
     StockProfileResponse,
     StockCashFlowResponse,
     StockScreenerResponse,
@@ -608,6 +609,47 @@ class TestStocks:
 
             stock = response.parse()
             assert_matches_type(StockShareholdersResponse, stock, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    def test_method_shares(self, client: Brapi) -> None:
+        stock = client.v2.stocks.shares(
+            symbols="PETR4,VALE3",
+        )
+        assert_matches_type(StockSharesResponse, stock, path=["response"])
+
+    @parametrize
+    def test_method_shares_with_all_params(self, client: Brapi) -> None:
+        stock = client.v2.stocks.shares(
+            symbols="PETR4,VALE3",
+            end_date="2026-12-31",
+            mode="current",
+            start_date="2020-01-01",
+        )
+        assert_matches_type(StockSharesResponse, stock, path=["response"])
+
+    @parametrize
+    def test_raw_response_shares(self, client: Brapi) -> None:
+        response = client.v2.stocks.with_raw_response.shares(
+            symbols="PETR4,VALE3",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        stock = response.parse()
+        assert_matches_type(StockSharesResponse, stock, path=["response"])
+
+    @parametrize
+    def test_streaming_response_shares(self, client: Brapi) -> None:
+        with client.v2.stocks.with_streaming_response.shares(
+            symbols="PETR4,VALE3",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            stock = response.parse()
+            assert_matches_type(StockSharesResponse, stock, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 
@@ -1316,6 +1358,47 @@ class TestAsyncStocks:
 
             stock = await response.parse()
             assert_matches_type(StockShareholdersResponse, stock, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    async def test_method_shares(self, async_client: AsyncBrapi) -> None:
+        stock = await async_client.v2.stocks.shares(
+            symbols="PETR4,VALE3",
+        )
+        assert_matches_type(StockSharesResponse, stock, path=["response"])
+
+    @parametrize
+    async def test_method_shares_with_all_params(self, async_client: AsyncBrapi) -> None:
+        stock = await async_client.v2.stocks.shares(
+            symbols="PETR4,VALE3",
+            end_date="2026-12-31",
+            mode="current",
+            start_date="2020-01-01",
+        )
+        assert_matches_type(StockSharesResponse, stock, path=["response"])
+
+    @parametrize
+    async def test_raw_response_shares(self, async_client: AsyncBrapi) -> None:
+        response = await async_client.v2.stocks.with_raw_response.shares(
+            symbols="PETR4,VALE3",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        stock = await response.parse()
+        assert_matches_type(StockSharesResponse, stock, path=["response"])
+
+    @parametrize
+    async def test_streaming_response_shares(self, async_client: AsyncBrapi) -> None:
+        async with async_client.v2.stocks.with_streaming_response.shares(
+            symbols="PETR4,VALE3",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            stock = await response.parse()
+            assert_matches_type(StockSharesResponse, stock, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 
