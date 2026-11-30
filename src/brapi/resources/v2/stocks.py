@@ -186,6 +186,13 @@ class StocksResource(SyncAPIResource):
         `freeCashFlow` soma o caixa operacional e o caixa de investimento. Ele é `null`
         quando um dos dois falta.
 
+        `capitalExpenditures` (CAPEX) é o caixa pago na compra de imobilizado e
+        intangível, com sinal negativo como na demonstração. Ativos de contrato de
+        concessão entram; compra de empresas, aplicações financeiras, propriedades para
+        investimento e venda de ativos não entram. O valor vem das linhas de
+        investimento da empresa. Ele é `null` quando nenhuma linha identifica a compra
+        com segurança, quando a linha tem valor positivo, e em BDRs.
+
         `depreciationAndAmortization` só vem preenchido para BDRs com demonstrações da
         SEC. Para empresas da CVM, use `depreciationAndAmortization` da
         [DVA](https://brapi.dev/docs/acoes/valor-adicionado).
@@ -1967,6 +1974,13 @@ class AsyncStocksResource(AsyncAPIResource):
 
         `freeCashFlow` soma o caixa operacional e o caixa de investimento. Ele é `null`
         quando um dos dois falta.
+
+        `capitalExpenditures` (CAPEX) é o caixa pago na compra de imobilizado e
+        intangível, com sinal negativo como na demonstração. Ativos de contrato de
+        concessão entram; compra de empresas, aplicações financeiras, propriedades para
+        investimento e venda de ativos não entram. O valor vem das linhas de
+        investimento da empresa. Ele é `null` quando nenhuma linha identifica a compra
+        com segurança, quando a linha tem valor positivo, e em BDRs.
 
         `depreciationAndAmortization` só vem preenchido para BDRs com demonstrações da
         SEC. Para empresas da CVM, use `depreciationAndAmortization` da
