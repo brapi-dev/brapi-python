@@ -82,8 +82,8 @@ class RevenueSourcesResource(SyncAPIResource):
         rede como receita de construção. Use `growthExConstruction` para comparar o
         crescimento sem ela.
 
-        Planos Startup e Pro. FIIs, Fiagros e fundos só no plano Pro. PETR4, MGLU3,
-        VALE3 e ITUB4 permitem testes gratuitos, sem token.
+        Planos Startup, Pro e Business. FIIs, Fiagros e fundos nos planos Pro e
+        Business. PETR4, MGLU3, VALE3 e ITUB4 permitem testes gratuitos, sem token.
 
         Args:
           cnpjs: CNPJs de fundos separados por vírgula, com ou sem pontuação. Use para fundos sem
@@ -200,8 +200,8 @@ class RevenueSourcesResource(SyncAPIResource):
         Bancos e seguradoras não entram: suas receitas não se comparam. Pedir essas
         atividades retorna erro 400.
 
-        Planos Startup e Pro. FIIs, Fiagros e fundos só no plano Pro. PETR4, MGLU3,
-        VALE3 e ITUB4 permitem testes gratuitos, sem token.
+        Planos Startup, Pro e Business. FIIs, Fiagros e fundos nos planos Pro e
+        Business. PETR4, MGLU3, VALE3 e ITUB4 permitem testes gratuitos, sem token.
 
         Args:
           activity: Código da atividade. Inclui as atividades filhas. Veja os códigos em
@@ -296,8 +296,8 @@ class AsyncRevenueSourcesResource(AsyncAPIResource):
         rede como receita de construção. Use `growthExConstruction` para comparar o
         crescimento sem ela.
 
-        Planos Startup e Pro. FIIs, Fiagros e fundos só no plano Pro. PETR4, MGLU3,
-        VALE3 e ITUB4 permitem testes gratuitos, sem token.
+        Planos Startup, Pro e Business. FIIs, Fiagros e fundos nos planos Pro e
+        Business. PETR4, MGLU3, VALE3 e ITUB4 permitem testes gratuitos, sem token.
 
         Args:
           cnpjs: CNPJs de fundos separados por vírgula, com ou sem pontuação. Use para fundos sem
@@ -414,8 +414,8 @@ class AsyncRevenueSourcesResource(AsyncAPIResource):
         Bancos e seguradoras não entram: suas receitas não se comparam. Pedir essas
         atividades retorna erro 400.
 
-        Planos Startup e Pro. FIIs, Fiagros e fundos só no plano Pro. PETR4, MGLU3,
-        VALE3 e ITUB4 permitem testes gratuitos, sem token.
+        Planos Startup, Pro e Business. FIIs, Fiagros e fundos nos planos Pro e
+        Business. PETR4, MGLU3, VALE3 e ITUB4 permitem testes gratuitos, sem token.
 
         Args:
           activity: Código da atividade. Inclui as atividades filhas. Veja os códigos em
