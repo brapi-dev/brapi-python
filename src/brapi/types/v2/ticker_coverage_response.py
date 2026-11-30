@@ -61,8 +61,10 @@ class Result(BaseModel):
     status: Literal["available", "renamed", "unknown", "wrong_endpoint"]
     """`available`: o ticker tem dados.
 
-    `renamed`: o ticker mudou e tem dados. `unknown`: o ticker não foi encontrado.
-    `wrong_endpoint`: o ticker é de uma opção.
+    `renamed`: o ticker mudou e tem dados. `unknown`: o ticker não está na lista
+    atual. Um ticker deslistado com histórico de preços vem com
+    `availableData.historical` igual a `true`. `wrong_endpoint`: o ticker é de uma
+    opção.
     """
 
     sub_type: Optional[str] = FieldInfo(alias="subType", default=None)

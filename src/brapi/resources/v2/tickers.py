@@ -158,8 +158,10 @@ class TickersResource(SyncAPIResource):
 
         Envie até 20 tickers em `symbols`. Um ticker antigo é trocado pelo atual e vem
         com `status` igual a `renamed`. Um ticker desconhecido não gera erro. Ele vem
-        com `status` igual a `unknown` e links de busca. Um ticker de opção vem com
-        `wrong_endpoint` e links para os endpoints de opções.
+        com `status` igual a `unknown` e links de busca. Se for um ticker deslistado com
+        histórico de preços, `availableData.historical` vem `true` e o link de histórico
+        usa `range=max`. Um ticker de opção vem com `wrong_endpoint` e links para os
+        endpoints de opções.
 
         Para ETFs e outros fundos listados, os links de proventos, taxas e cota apontam
         para os endpoints de fundos.
@@ -448,8 +450,10 @@ class AsyncTickersResource(AsyncAPIResource):
 
         Envie até 20 tickers em `symbols`. Um ticker antigo é trocado pelo atual e vem
         com `status` igual a `renamed`. Um ticker desconhecido não gera erro. Ele vem
-        com `status` igual a `unknown` e links de busca. Um ticker de opção vem com
-        `wrong_endpoint` e links para os endpoints de opções.
+        com `status` igual a `unknown` e links de busca. Se for um ticker deslistado com
+        histórico de preços, `availableData.historical` vem `true` e o link de histórico
+        usa `range=max`. Um ticker de opção vem com `wrong_endpoint` e links para os
+        endpoints de opções.
 
         Para ETFs e outros fundos listados, os links de proventos, taxas e cota apontam
         para os endpoints de fundos.
