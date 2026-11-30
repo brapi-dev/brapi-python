@@ -26,7 +26,13 @@ from .positions import (
     AsyncPositionsResourceWithStreamingResponse,
 )
 from ...._compat import cached_property
-from ....types.v2 import option_chain_params, option_strikes_params, option_historical_params, option_expirations_params
+from ....types.v2 import (
+    option_chain_params,
+    option_iv_rank_params,
+    option_strikes_params,
+    option_historical_params,
+    option_expirations_params,
+)
 from ...._resource import SyncAPIResource, AsyncAPIResource
 from ...._response import (
     to_raw_response_wrapper,
@@ -36,6 +42,7 @@ from ...._response import (
 )
 from ...._base_client import make_request_options
 from ....types.v2.option_chain_response import OptionChainResponse
+from ....types.v2.option_iv_rank_response import OptionIvRankResponse
 from ....types.v2.option_strikes_response import OptionStrikesResponse
 from ....types.v2.option_historical_response import OptionHistoricalResponse
 from ....types.v2.option_expirations_response import OptionExpirationsResponse
@@ -281,6 +288,68 @@ class OptionsResource(SyncAPIResource):
                 ),
             ),
             cast_to=OptionHistoricalResponse,
+        )
+
+    def iv_rank(
+        self,
+        *,
+        underlying: str,
+        history: Literal["true", "false"] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> OptionIvRankResponse:
+        """
+        Retorna, para cada ativo subjacente, a volatilidade implícita de 30 dias no
+        último pregão e onde ela está na faixa das últimas 52 semanas.
+
+        Use para saber se as opções de um ativo estão caras ou baratas em relação ao
+        último ano, antes de vender ou comprar volatilidade.
+
+        `iv` é a volatilidade implícita no dinheiro para 30 dias corridos, anual, em
+        decimal. Ela interpola os dois vencimentos em volta de 30 dias e usa só séries
+        com negócio no dia, perto do dinheiro. Pregão sem dados suficientes não tem
+        valor e fica fora da janela.
+
+        `ivRank` = `(iv - low) / (high - low)`. `ivPercentile` é a parte dos outros
+        pregões da janela com IV menor que a de hoje. Com menos de 120 pregões na
+        janela, os dois vêm `null` e `reason` diz o motivo. `windowDays` diz quantos
+        pregões a janela tem.
+
+        Disponível no plano Pro. Sem token, aceita só `underlying=PETR4`.
+
+        Args:
+          underlying: Um ou mais tickers do ativo subjacente, separados por vírgula. Máximo: 20.
+
+          history: `true` inclui a IV diária da janela em `history`. Padrão: `false`.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        return self._get(
+            "/api/v2/options/iv-rank",
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {
+                        "underlying": underlying,
+                        "history": history,
+                    },
+                    option_iv_rank_params.OptionIvRankParams,
+                ),
+            ),
+            cast_to=OptionIvRankResponse,
         )
 
     def strikes(
@@ -584,6 +653,68 @@ class AsyncOptionsResource(AsyncAPIResource):
             cast_to=OptionHistoricalResponse,
         )
 
+    async def iv_rank(
+        self,
+        *,
+        underlying: str,
+        history: Literal["true", "false"] | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> OptionIvRankResponse:
+        """
+        Retorna, para cada ativo subjacente, a volatilidade implícita de 30 dias no
+        último pregão e onde ela está na faixa das últimas 52 semanas.
+
+        Use para saber se as opções de um ativo estão caras ou baratas em relação ao
+        último ano, antes de vender ou comprar volatilidade.
+
+        `iv` é a volatilidade implícita no dinheiro para 30 dias corridos, anual, em
+        decimal. Ela interpola os dois vencimentos em volta de 30 dias e usa só séries
+        com negócio no dia, perto do dinheiro. Pregão sem dados suficientes não tem
+        valor e fica fora da janela.
+
+        `ivRank` = `(iv - low) / (high - low)`. `ivPercentile` é a parte dos outros
+        pregões da janela com IV menor que a de hoje. Com menos de 120 pregões na
+        janela, os dois vêm `null` e `reason` diz o motivo. `windowDays` diz quantos
+        pregões a janela tem.
+
+        Disponível no plano Pro. Sem token, aceita só `underlying=PETR4`.
+
+        Args:
+          underlying: Um ou mais tickers do ativo subjacente, separados por vírgula. Máximo: 20.
+
+          history: `true` inclui a IV diária da janela em `history`. Padrão: `false`.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        return await self._get(
+            "/api/v2/options/iv-rank",
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform(
+                    {
+                        "underlying": underlying,
+                        "history": history,
+                    },
+                    option_iv_rank_params.OptionIvRankParams,
+                ),
+            ),
+            cast_to=OptionIvRankResponse,
+        )
+
     async def strikes(
         self,
         *,
@@ -658,6 +789,9 @@ class OptionsResourceWithRawResponse:
         self.historical = to_raw_response_wrapper(
             options.historical,
         )
+        self.iv_rank = to_raw_response_wrapper(
+            options.iv_rank,
+        )
         self.strikes = to_raw_response_wrapper(
             options.strikes,
         )
@@ -685,6 +819,9 @@ class AsyncOptionsResourceWithRawResponse:
         )
         self.historical = async_to_raw_response_wrapper(
             options.historical,
+        )
+        self.iv_rank = async_to_raw_response_wrapper(
+            options.iv_rank,
         )
         self.strikes = async_to_raw_response_wrapper(
             options.strikes,
@@ -714,6 +851,9 @@ class OptionsResourceWithStreamingResponse:
         self.historical = to_streamed_response_wrapper(
             options.historical,
         )
+        self.iv_rank = to_streamed_response_wrapper(
+            options.iv_rank,
+        )
         self.strikes = to_streamed_response_wrapper(
             options.strikes,
         )
@@ -741,6 +881,9 @@ class AsyncOptionsResourceWithStreamingResponse:
         )
         self.historical = async_to_streamed_response_wrapper(
             options.historical,
+        )
+        self.iv_rank = async_to_streamed_response_wrapper(
+            options.iv_rank,
         )
         self.strikes = async_to_streamed_response_wrapper(
             options.strikes,
