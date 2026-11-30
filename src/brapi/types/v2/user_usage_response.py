@@ -8,7 +8,7 @@ from pydantic import Field as FieldInfo
 
 from ..._models import BaseModel
 
-__all__ = ["UserUsageResponse", "Usage", "UsageSubscriptionPeriod", "UsageUsageWindow"]
+__all__ = ["UserUsageResponse", "Usage", "UsageSubscriptionPeriod", "UsageUsageWindow", "UsageTrial"]
 
 
 class UsageSubscriptionPeriod(BaseModel):
@@ -28,6 +28,16 @@ class UsageUsageWindow(BaseModel):
     type: Literal["billing-cycle", "rolling-30d"]
 
 
+class UsageTrial(BaseModel):
+    """Requisições de teste do plano Pro. Só aparece no plano gratuito e não renova."""
+
+    limit: int
+
+    remaining: int
+
+    used: int
+
+
 class Usage(BaseModel):
     current_usage: int = FieldInfo(alias="currentUsage")
 
@@ -40,6 +50,9 @@ class Usage(BaseModel):
     subscription_period: UsageSubscriptionPeriod = FieldInfo(alias="subscriptionPeriod")
 
     usage_window: UsageUsageWindow = FieldInfo(alias="usageWindow")
+
+    trial: Optional[UsageTrial] = None
+    """Requisições de teste do plano Pro. Só aparece no plano gratuito e não renova."""
 
 
 class UserUsageResponse(BaseModel):

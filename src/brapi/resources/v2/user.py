@@ -62,7 +62,8 @@ class UserResource(SyncAPIResource):
         A resposta traz `planName` (`free`, `startup` ou `pro`), `planLimit` com o
         limite do plano, `currentUsage` com o consumo registrado, `remainingUsage` com o
         saldo, `usageWindow` indicando se a contagem é por ciclo de cobrança ou por 30
-        dias móveis, e `subscriptionPeriod` com o período atual da assinatura.
+        dias móveis, e `subscriptionPeriod` com o período atual da assinatura. No plano
+        gratuito, `trial` mostra as requisições de teste do plano Pro.
 
         A contagem vem do mesmo cache que o limitador usa, então ela pode ficar alguns
         segundos atrás do consumo real.
@@ -134,7 +135,8 @@ class AsyncUserResource(AsyncAPIResource):
         A resposta traz `planName` (`free`, `startup` ou `pro`), `planLimit` com o
         limite do plano, `currentUsage` com o consumo registrado, `remainingUsage` com o
         saldo, `usageWindow` indicando se a contagem é por ciclo de cobrança ou por 30
-        dias móveis, e `subscriptionPeriod` com o período atual da assinatura.
+        dias móveis, e `subscriptionPeriod` com o período atual da assinatura. No plano
+        gratuito, `trial` mostra as requisições de teste do plano Pro.
 
         A contagem vem do mesmo cache que o limitador usa, então ela pode ficar alguns
         segundos atrás do consumo real.
