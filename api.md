@@ -402,6 +402,7 @@ from brapi.types.v2 import (
     OptionChainResponse,
     OptionExpirationsResponse,
     OptionHistoricalResponse,
+    OptionIvRankResponse,
     OptionStrikesResponse,
 )
 ```
@@ -411,6 +412,7 @@ Methods:
 - <code title="get /api/v2/options/chain">client.v2.options.<a href="./src/brapi/resources/v2/options/options.py">chain</a>(\*\*<a href="src/brapi/types/v2/option_chain_params.py">params</a>) -> <a href="./src/brapi/types/v2/option_chain_response.py">OptionChainResponse</a></code>
 - <code title="get /api/v2/options/expirations">client.v2.options.<a href="./src/brapi/resources/v2/options/options.py">expirations</a>(\*\*<a href="src/brapi/types/v2/option_expirations_params.py">params</a>) -> <a href="./src/brapi/types/v2/option_expirations_response.py">OptionExpirationsResponse</a></code>
 - <code title="get /api/v2/options/historical">client.v2.options.<a href="./src/brapi/resources/v2/options/options.py">historical</a>(\*\*<a href="src/brapi/types/v2/option_historical_params.py">params</a>) -> <a href="./src/brapi/types/v2/option_historical_response.py">OptionHistoricalResponse</a></code>
+- <code title="get /api/v2/options/iv-rank">client.v2.options.<a href="./src/brapi/resources/v2/options/options.py">iv_rank</a>(\*\*<a href="src/brapi/types/v2/option_iv_rank_params.py">params</a>) -> <a href="./src/brapi/types/v2/option_iv_rank_response.py">OptionIvRankResponse</a></code>
 - <code title="get /api/v2/options/strikes">client.v2.options.<a href="./src/brapi/resources/v2/options/options.py">strikes</a>(\*\*<a href="src/brapi/types/v2/option_strikes_params.py">params</a>) -> <a href="./src/brapi/types/v2/option_strikes_response.py">OptionStrikesResponse</a></code>
 
 ### Positions
