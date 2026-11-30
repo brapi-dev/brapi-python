@@ -33,11 +33,17 @@ class ResultHistoricalDataPrice(BaseModel):
     date: int
     """Data do ponto em Unix timestamp, em segundos."""
 
-    high: float
-    """Preço máximo no intervalo."""
+    high: Optional[float] = None
+    """Preço máximo no intervalo.
 
-    low: float
-    """Preço mínimo no intervalo."""
+    Nulo nos índices da B3 com só o fechamento diário, como `IDIV`.
+    """
+
+    low: Optional[float] = None
+    """Preço mínimo no intervalo.
+
+    Nulo nos índices da B3 com só o fechamento diário, como `IDIV`.
+    """
 
     open: Optional[float] = None
     """Preço de abertura no intervalo.
@@ -45,8 +51,11 @@ class ResultHistoricalDataPrice(BaseModel):
     Nulo quando a bolsa não publica a abertura, como nos ETFs de renda fixa.
     """
 
-    volume: int
-    """Volume negociado no intervalo."""
+    volume: Optional[int] = None
+    """Volume negociado no intervalo.
+
+    Nulo nos índices da B3 com só o fechamento diário, como `IDIV`.
+    """
 
     raw_close: Optional[float] = FieldInfo(alias="rawClose", default=None)
     """Preço de fechamento original, sem ajuste.
