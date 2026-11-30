@@ -56,6 +56,14 @@ from .crypto import (
     CryptoResourceWithStreamingResponse,
     AsyncCryptoResourceWithStreamingResponse,
 )
+from .market import (
+    MarketResource,
+    AsyncMarketResource,
+    MarketResourceWithRawResponse,
+    AsyncMarketResourceWithRawResponse,
+    MarketResourceWithStreamingResponse,
+    AsyncMarketResourceWithStreamingResponse,
+)
 from .stocks import (
     StocksResource,
     AsyncStocksResource,
@@ -184,6 +192,12 @@ __all__ = [
     "AsyncDictionaryResourceWithRawResponse",
     "DictionaryResourceWithStreamingResponse",
     "AsyncDictionaryResourceWithStreamingResponse",
+    "MarketResource",
+    "AsyncMarketResource",
+    "MarketResourceWithRawResponse",
+    "AsyncMarketResourceWithRawResponse",
+    "MarketResourceWithStreamingResponse",
+    "AsyncMarketResourceWithStreamingResponse",
     "StocksResource",
     "AsyncStocksResource",
     "StocksResourceWithRawResponse",
