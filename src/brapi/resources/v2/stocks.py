@@ -13,6 +13,7 @@ from ..._utils import maybe_transform, async_maybe_transform
 from ..._compat import cached_property
 from ...types.v2 import (
     stock_quote_params,
+    stock_shares_params,
     stock_profile_params,
     stock_screener_params,
     stock_cash_flow_params,
@@ -38,6 +39,7 @@ from ..._response import (
 )
 from ..._base_client import make_request_options
 from ...types.v2.stock_quote_response import StockQuoteResponse
+from ...types.v2.stock_shares_response import StockSharesResponse
 from ...types.v2.stock_profile_response import StockProfileResponse
 from ...types.v2.stock_screener_response import StockScreenerResponse
 from ...types.v2.stock_cash_flow_response import StockCashFlowResponse
@@ -112,6 +114,12 @@ class StocksResource(SyncAPIResource):
         controladora. Empresas sem controladas entregam só o individual. Cada período
         usa o consolidado quando ele existe.
 
+        `filingDate` é o dia em que a empresa entregou pela primeira vez as
+        demonstrações do período à CVM (ou à SEC, para BDRs). Use essa data, e não
+        `endDate`, para saber quando o dado ficou público. Os valores podem vir de uma
+        reapresentação posterior. Vem `null` quando a data não é conhecida, por exemplo
+        em ETFs e em períodos antes de 2011.
+
         Args:
           symbols: Tickers separados por vírgula. Ex.: PETR4,VALE3. `requestedSymbol` identifica o
               ticker enviado e `symbol` identifica os dados retornados.
@@ -179,7 +187,8 @@ class StocksResource(SyncAPIResource):
         quando um dos dois falta.
 
         `depreciationAndAmortization` só vem preenchido para BDRs com demonstrações da
-        SEC. Para empresas da CVM, a depreciação está na DVA.
+        SEC. Para empresas da CVM, use `depreciationAndAmortization` da
+        [DVA](https://brapi.dev/docs/acoes/valor-adicionado).
 
         `consolidationType` informa a base de cada período: `consolidated` para o
         demonstrativo consolidado ou `individual` para o demonstrativo só da
@@ -189,6 +198,12 @@ class StocksResource(SyncAPIResource):
         do mesmo ano. Sem relatório anual, a base é a que tem o trimestre mais recente.
         Em empate, a consolidada vale. Lacunas não são preenchidas com a outra base. Um
         período sem os dados necessários para o cálculo retorna `null`.
+
+        `filingDate` é o dia em que a empresa entregou pela primeira vez as
+        demonstrações do período à CVM (ou à SEC, para BDRs). Use essa data, e não
+        `endDate`, para saber quando o dado ficou público. Os valores podem vir de uma
+        reapresentação posterior. Vem `null` quando a data não é conhecida, por exemplo
+        em ETFs e em períodos antes de 2011.
 
         Args:
           symbols: Tickers separados por vírgula. Ex.: PETR4,VALE3. `requestedSymbol` identifica o
@@ -637,6 +652,10 @@ class StocksResource(SyncAPIResource):
         Cada trimestre traz o valor do trimestre isolado, sem somar os trimestres
         anteriores do ano.
 
+        `financialExpenses` traz as despesas financeiras, com os juros da dívida, e
+        `financialResult` o resultado financeiro líquido. `interestExpense` só vem
+        preenchido para BDRs com demonstrações da SEC.
+
         Em ETFs, `netIncome` é o resultado do fundo, `sellingGeneralAdministrative` são
         as taxas e despesas do fundo e `totalRevenue` é o resultado da carteira antes
         delas. Um período só aparece quando o resultado de cada mês confere com a
@@ -650,6 +669,12 @@ class StocksResource(SyncAPIResource):
         do mesmo ano. Sem relatório anual, a base é a que tem o trimestre mais recente.
         Em empate, a consolidada vale. Lacunas não são preenchidas com a outra base. Um
         período sem os dados necessários para o cálculo retorna `null`.
+
+        `filingDate` é o dia em que a empresa entregou pela primeira vez as
+        demonstrações do período à CVM (ou à SEC, para BDRs). Use essa data, e não
+        `endDate`, para saber quando o dado ficou público. Os valores podem vir de uma
+        reapresentação posterior. Vem `null` quando a data não é conhecida, por exemplo
+        em ETFs e em períodos antes de 2011.
 
         Args:
           symbols: Tickers separados por vírgula. Ex.: PETR4,VALE3. `requestedSymbol` identifica o
@@ -1505,6 +1530,79 @@ class StocksResource(SyncAPIResource):
             cast_to=StockShareholdersResponse,
         )
 
+    def shares(
+        self,
+        *,
+        symbols: str,
+        end_date: str | Omit = omit,
+        mode: Literal["current", "history"] | Omit = omit,
+        start_date: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> StockSharesResponse:
+        """
+        Quantidade de ações da empresa por espécie: ordinárias (ON), preferenciais (PN)
+        e total.
+
+        Use para calcular valor de mercado por classe, acompanhar emissões e recompras,
+        e montar séries por ação sem viés.
+
+        A contagem é da empresa, não do ticker: PETR3 e PETR4 trazem os mesmos números.
+        Units não são contadas à parte.
+
+        O padrão `mode=current` traz a contagem mais recente. `mode=history` traz todas
+        as contagens, da mais recente para a mais antiga, filtradas por `startDate` e
+        `endDate`.
+
+        `date` é a data a que a contagem se refere: o fim de cada trimestre a partir de
+        2020, e o formulário de referência anual nos anos anteriores. Os números são os
+        que a empresa informou na data, sem ajuste por desdobramentos ou grupamentos
+        posteriores. Uma contagem com data futura só aparece a partir dessa data.
+
+        Args:
+          symbols: Tickers separados por vírgula. Ex.: PETR4,VALE3. `requestedSymbol` identifica o
+              ticker enviado e `symbol` identifica os dados retornados.
+
+          end_date: Data final no formato YYYY-MM-DD. Filtra pela data da contagem em
+              `mode=history`.
+
+          mode: `current` traz o valor atual. `history` traz a série definida por `period`.
+
+          start_date: Data inicial no formato YYYY-MM-DD. Filtra pela data da contagem em
+              `mode=history`.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        return self._get(
+            "/api/v2/stocks/shares",
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {
+                        "symbols": symbols,
+                        "end_date": end_date,
+                        "mode": mode,
+                        "start_date": start_date,
+                    },
+                    stock_shares_params.StockSharesParams,
+                ),
+            ),
+            cast_to=StockSharesResponse,
+        )
+
     def statistics(
         self,
         *,
@@ -1683,6 +1781,9 @@ class StocksResource(SyncAPIResource):
         Use para ver quanto a empresa paga de salários, impostos e juros, e quanto fica
         com os acionistas.
 
+        `depreciationAndAmortization` traz a depreciação, a amortização e a exaustão do
+        período.
+
         O padrão é `period=annual`. Use `period=quarterly` para trimestres. `startDate`
         e `endDate` filtram pela data de encerramento do período.
 
@@ -1694,6 +1795,12 @@ class StocksResource(SyncAPIResource):
         do mesmo ano. Sem relatório anual, a base é a que tem o trimestre mais recente.
         Em empate, a consolidada vale. Lacunas não são preenchidas com a outra base. Um
         período sem os dados necessários para o cálculo retorna `null`.
+
+        `filingDate` é o dia em que a empresa entregou pela primeira vez as
+        demonstrações do período à CVM (ou à SEC, para BDRs). Use essa data, e não
+        `endDate`, para saber quando o dado ficou público. Os valores podem vir de uma
+        reapresentação posterior. Vem `null` quando a data não é conhecida, por exemplo
+        em ETFs e em períodos antes de 2011.
 
         Args:
           symbols: Tickers separados por vírgula. Ex.: PETR4,VALE3. `requestedSymbol` identifica o
@@ -1789,6 +1896,12 @@ class AsyncStocksResource(AsyncAPIResource):
         controladora. Empresas sem controladas entregam só o individual. Cada período
         usa o consolidado quando ele existe.
 
+        `filingDate` é o dia em que a empresa entregou pela primeira vez as
+        demonstrações do período à CVM (ou à SEC, para BDRs). Use essa data, e não
+        `endDate`, para saber quando o dado ficou público. Os valores podem vir de uma
+        reapresentação posterior. Vem `null` quando a data não é conhecida, por exemplo
+        em ETFs e em períodos antes de 2011.
+
         Args:
           symbols: Tickers separados por vírgula. Ex.: PETR4,VALE3. `requestedSymbol` identifica o
               ticker enviado e `symbol` identifica os dados retornados.
@@ -1856,7 +1969,8 @@ class AsyncStocksResource(AsyncAPIResource):
         quando um dos dois falta.
 
         `depreciationAndAmortization` só vem preenchido para BDRs com demonstrações da
-        SEC. Para empresas da CVM, a depreciação está na DVA.
+        SEC. Para empresas da CVM, use `depreciationAndAmortization` da
+        [DVA](https://brapi.dev/docs/acoes/valor-adicionado).
 
         `consolidationType` informa a base de cada período: `consolidated` para o
         demonstrativo consolidado ou `individual` para o demonstrativo só da
@@ -1866,6 +1980,12 @@ class AsyncStocksResource(AsyncAPIResource):
         do mesmo ano. Sem relatório anual, a base é a que tem o trimestre mais recente.
         Em empate, a consolidada vale. Lacunas não são preenchidas com a outra base. Um
         período sem os dados necessários para o cálculo retorna `null`.
+
+        `filingDate` é o dia em que a empresa entregou pela primeira vez as
+        demonstrações do período à CVM (ou à SEC, para BDRs). Use essa data, e não
+        `endDate`, para saber quando o dado ficou público. Os valores podem vir de uma
+        reapresentação posterior. Vem `null` quando a data não é conhecida, por exemplo
+        em ETFs e em períodos antes de 2011.
 
         Args:
           symbols: Tickers separados por vírgula. Ex.: PETR4,VALE3. `requestedSymbol` identifica o
@@ -2314,6 +2434,10 @@ class AsyncStocksResource(AsyncAPIResource):
         Cada trimestre traz o valor do trimestre isolado, sem somar os trimestres
         anteriores do ano.
 
+        `financialExpenses` traz as despesas financeiras, com os juros da dívida, e
+        `financialResult` o resultado financeiro líquido. `interestExpense` só vem
+        preenchido para BDRs com demonstrações da SEC.
+
         Em ETFs, `netIncome` é o resultado do fundo, `sellingGeneralAdministrative` são
         as taxas e despesas do fundo e `totalRevenue` é o resultado da carteira antes
         delas. Um período só aparece quando o resultado de cada mês confere com a
@@ -2327,6 +2451,12 @@ class AsyncStocksResource(AsyncAPIResource):
         do mesmo ano. Sem relatório anual, a base é a que tem o trimestre mais recente.
         Em empate, a consolidada vale. Lacunas não são preenchidas com a outra base. Um
         período sem os dados necessários para o cálculo retorna `null`.
+
+        `filingDate` é o dia em que a empresa entregou pela primeira vez as
+        demonstrações do período à CVM (ou à SEC, para BDRs). Use essa data, e não
+        `endDate`, para saber quando o dado ficou público. Os valores podem vir de uma
+        reapresentação posterior. Vem `null` quando a data não é conhecida, por exemplo
+        em ETFs e em períodos antes de 2011.
 
         Args:
           symbols: Tickers separados por vírgula. Ex.: PETR4,VALE3. `requestedSymbol` identifica o
@@ -3184,6 +3314,79 @@ class AsyncStocksResource(AsyncAPIResource):
             cast_to=StockShareholdersResponse,
         )
 
+    async def shares(
+        self,
+        *,
+        symbols: str,
+        end_date: str | Omit = omit,
+        mode: Literal["current", "history"] | Omit = omit,
+        start_date: str | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> StockSharesResponse:
+        """
+        Quantidade de ações da empresa por espécie: ordinárias (ON), preferenciais (PN)
+        e total.
+
+        Use para calcular valor de mercado por classe, acompanhar emissões e recompras,
+        e montar séries por ação sem viés.
+
+        A contagem é da empresa, não do ticker: PETR3 e PETR4 trazem os mesmos números.
+        Units não são contadas à parte.
+
+        O padrão `mode=current` traz a contagem mais recente. `mode=history` traz todas
+        as contagens, da mais recente para a mais antiga, filtradas por `startDate` e
+        `endDate`.
+
+        `date` é a data a que a contagem se refere: o fim de cada trimestre a partir de
+        2020, e o formulário de referência anual nos anos anteriores. Os números são os
+        que a empresa informou na data, sem ajuste por desdobramentos ou grupamentos
+        posteriores. Uma contagem com data futura só aparece a partir dessa data.
+
+        Args:
+          symbols: Tickers separados por vírgula. Ex.: PETR4,VALE3. `requestedSymbol` identifica o
+              ticker enviado e `symbol` identifica os dados retornados.
+
+          end_date: Data final no formato YYYY-MM-DD. Filtra pela data da contagem em
+              `mode=history`.
+
+          mode: `current` traz o valor atual. `history` traz a série definida por `period`.
+
+          start_date: Data inicial no formato YYYY-MM-DD. Filtra pela data da contagem em
+              `mode=history`.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        return await self._get(
+            "/api/v2/stocks/shares",
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform(
+                    {
+                        "symbols": symbols,
+                        "end_date": end_date,
+                        "mode": mode,
+                        "start_date": start_date,
+                    },
+                    stock_shares_params.StockSharesParams,
+                ),
+            ),
+            cast_to=StockSharesResponse,
+        )
+
     async def statistics(
         self,
         *,
@@ -3362,6 +3565,9 @@ class AsyncStocksResource(AsyncAPIResource):
         Use para ver quanto a empresa paga de salários, impostos e juros, e quanto fica
         com os acionistas.
 
+        `depreciationAndAmortization` traz a depreciação, a amortização e a exaustão do
+        período.
+
         O padrão é `period=annual`. Use `period=quarterly` para trimestres. `startDate`
         e `endDate` filtram pela data de encerramento do período.
 
@@ -3373,6 +3579,12 @@ class AsyncStocksResource(AsyncAPIResource):
         do mesmo ano. Sem relatório anual, a base é a que tem o trimestre mais recente.
         Em empate, a consolidada vale. Lacunas não são preenchidas com a outra base. Um
         período sem os dados necessários para o cálculo retorna `null`.
+
+        `filingDate` é o dia em que a empresa entregou pela primeira vez as
+        demonstrações do período à CVM (ou à SEC, para BDRs). Use essa data, e não
+        `endDate`, para saber quando o dado ficou público. Os valores podem vir de uma
+        reapresentação posterior. Vem `null` quando a data não é conhecida, por exemplo
+        em ETFs e em períodos antes de 2011.
 
         Args:
           symbols: Tickers separados por vírgula. Ex.: PETR4,VALE3. `requestedSymbol` identifica o
@@ -3456,6 +3668,9 @@ class StocksResourceWithRawResponse:
         self.shareholders = to_raw_response_wrapper(
             stocks.shareholders,
         )
+        self.shares = to_raw_response_wrapper(
+            stocks.shares,
+        )
         self.statistics = to_raw_response_wrapper(
             stocks.statistics,
         )
@@ -3509,6 +3724,9 @@ class AsyncStocksResourceWithRawResponse:
         )
         self.shareholders = async_to_raw_response_wrapper(
             stocks.shareholders,
+        )
+        self.shares = async_to_raw_response_wrapper(
+            stocks.shares,
         )
         self.statistics = async_to_raw_response_wrapper(
             stocks.statistics,
@@ -3564,6 +3782,9 @@ class StocksResourceWithStreamingResponse:
         self.shareholders = to_streamed_response_wrapper(
             stocks.shareholders,
         )
+        self.shares = to_streamed_response_wrapper(
+            stocks.shares,
+        )
         self.statistics = to_streamed_response_wrapper(
             stocks.statistics,
         )
@@ -3617,6 +3838,9 @@ class AsyncStocksResourceWithStreamingResponse:
         )
         self.shareholders = async_to_streamed_response_wrapper(
             stocks.shareholders,
+        )
+        self.shares = async_to_streamed_response_wrapper(
+            stocks.shares,
         )
         self.statistics = async_to_streamed_response_wrapper(
             stocks.statistics,
