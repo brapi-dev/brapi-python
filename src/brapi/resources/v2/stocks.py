@@ -270,8 +270,9 @@ class StocksResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> StockDividendsResponse:
         """
-        Proventos de ações brasileiras: dividendos, JCP, bonificações, desdobramentos e
-        grupamentos, com valor por ação, data-com, data ex e data de pagamento.
+        Proventos de ações brasileiras: dividendos, JCP, bonificações, desdobramentos,
+        grupamentos e direitos de subscrição, com valor por ação, data-com, data ex e
+        data de pagamento.
 
         Use para calcular dividend yield, montar calendários de proventos e registrar
         proventos em carteiras.
@@ -2069,8 +2070,9 @@ class AsyncStocksResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> StockDividendsResponse:
         """
-        Proventos de ações brasileiras: dividendos, JCP, bonificações, desdobramentos e
-        grupamentos, com valor por ação, data-com, data ex e data de pagamento.
+        Proventos de ações brasileiras: dividendos, JCP, bonificações, desdobramentos,
+        grupamentos e direitos de subscrição, com valor por ação, data-com, data ex e
+        data de pagamento.
 
         Use para calcular dividend yield, montar calendários de proventos e registrar
         proventos em carteiras.
