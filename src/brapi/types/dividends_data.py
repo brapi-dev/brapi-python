@@ -154,4 +154,7 @@ class DividendsData(BaseModel):
     """Eventos em ações: desdobramentos, grupamentos e bonificações."""
 
     subscriptions: List[Optional[object]]
-    """Direitos de subscrição."""
+    """Reservado para direitos de subscrição.
+
+    Hoje vem sempre vazio: a brapi ainda não traz esses eventos.
+    """
