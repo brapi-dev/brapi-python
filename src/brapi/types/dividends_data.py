@@ -6,7 +6,7 @@ from pydantic import Field as FieldInfo
 
 from .._models import BaseModel
 
-__all__ = ["DividendsData", "CashDividend", "CashDividendBdr", "StockDividend"]
+__all__ = ["DividendsData", "CashDividend", "CashDividendBdr", "StockDividend", "Subscription"]
 
 
 class CashDividendBdr(BaseModel):
@@ -141,6 +141,47 @@ class StockDividend(BaseModel):
     """Observações."""
 
 
+class Subscription(BaseModel):
+    approved_on: Optional[str] = FieldInfo(alias="approvedOn", default=None)
+    """Data de aprovação."""
+
+    asset_issued: str = FieldInfo(alias="assetIssued")
+    """Código ISIN do ativo recebido na subscrição."""
+
+    isin_code: str = FieldInfo(alias="isinCode")
+    """Código ISIN do ativo que dá o direito."""
+
+    label: str
+    """
+    Tipo do evento: SUBSCRICAO, PRIORIDADE SUBS (direito de prioridade) ou SUBS C/
+    RENUNC (subscrição com renúncia).
+    """
+
+    last_date_prior: Optional[str] = FieldInfo(alias="lastDatePrior", default=None)
+    """Data-com, o último dia para comprar o ativo e ter direito à subscrição."""
+
+    percentage: float
+    """Direito em % da posição na data-com.
+
+    Ex.: 23,19 = 23,19 novos ativos para cada 100.
+    """
+
+    price_unit: float = FieldInfo(alias="priceUnit")
+    """Preço de subscrição por ativo, em reais."""
+
+    remarks: str
+    """Observações."""
+
+    subscription_date: Optional[str] = FieldInfo(alias="subscriptionDate", default=None)
+    """Data da subscrição. Pode ser nula."""
+
+    trading_period_end: Optional[str] = FieldInfo(alias="tradingPeriodEnd", default=None)
+    """Fim da negociação do direito. Pode ser nulo."""
+
+    trading_period_start: Optional[str] = FieldInfo(alias="tradingPeriodStart", default=None)
+    """Início da negociação do direito. Pode ser nulo."""
+
+
 class DividendsData(BaseModel):
     """Proventos.
 
@@ -153,8 +194,5 @@ class DividendsData(BaseModel):
     stock_dividends: List[StockDividend] = FieldInfo(alias="stockDividends")
     """Eventos em ações: desdobramentos, grupamentos e bonificações."""
 
-    subscriptions: List[Optional[object]]
-    """Reservado para direitos de subscrição.
-
-    Hoje vem sempre vazio: a brapi ainda não traz esses eventos.
-    """
+    subscriptions: List[Subscription]
+    """Direitos de subscrição de ações e fundos."""
