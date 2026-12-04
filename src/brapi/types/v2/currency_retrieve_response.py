@@ -30,6 +30,7 @@ class Currency(BaseModel):
     to_currency: str = FieldInfo(alias="toCurrency")
 
     updated_at_date: str = FieldInfo(alias="updatedAtDate")
+    """Data e hora do último boletim, em UTC (AAAA-MM-DD HH:MM:SS)."""
 
     updated_at_timestamp: str = FieldInfo(alias="updatedAtTimestamp")
 
