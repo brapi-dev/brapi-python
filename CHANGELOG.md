@@ -1,5 +1,37 @@
 # Changelog
 
+## [1.16.0](https://github.com/brapi-dev/brapi-python/compare/v1.15.1...v1.16.0) (2026-12-04)
+
+
+### Features
+
+* **api:** add ROIC and EV/EBIT computed from stored indicators ([6f378e4](https://github.com/brapi-dev/brapi-python/commit/6f378e4dc8c06ea17d40dedfc20b96df18e68a14))
+* **api:** B3 trading calendar, market status and technical indicators ([a3bd500](https://github.com/brapi-dev/brapi-python/commit/a3bd5006356c86f4bdbec5bd241539d261360e18))
+* **api:** one-time Pro trial requests for free accounts ([254ab2c](https://github.com/brapi-dev/brapi-python/commit/254ab2cc495f73a883fc6734a4e169ce678233ec))
+* **bulk:** full-history files for yearly Pro and Business ([f0ee7d7](https://github.com/brapi-dev/brapi-python/commit/f0ee7d78fc189ff187950ee019f8900aa3eb8299))
+* **bulk:** list the full-history file endpoints in the API spec ([3caf5f0](https://github.com/brapi-dev/brapi-python/commit/3caf5f02c480e4e9816df9176d77cb3138595785))
+* **cash-flow:** CAPEX from CVM investing line names ([b579c26](https://github.com/brapi-dev/brapi-python/commit/b579c2667c5a14e3ff7761bef9caa345aae44dfd))
+* **dividends:** return B3 subscription rights in dividends subscriptions ([8685378](https://github.com/brapi-dev/brapi-python/commit/86853780921e2ab0fee4f32c87761948d7b53cc3))
+* **indexes:** IFIX and B3 index daily history from B3 ([f9daba2](https://github.com/brapi-dev/brapi-python/commit/f9daba27546144068ae6e814c256e5488bc4c204))
+* **plans:** put the Business plan on sale ([312bc66](https://github.com/brapi-dev/brapi-python/commit/312bc667ad9c4358ea367df15489224217453d82))
+
+
+### Bug Fixes
+
+* **api:** add the missing fields to the related news example ([1159524](https://github.com/brapi-dev/brapi-python/commit/11595244fa7b02185e162788693c190512a3820f))
+* **api:** report price history for delisted tickers in coverage ([c8c2b87](https://github.com/brapi-dev/brapi-python/commit/c8c2b875f0b603d0da89f028483028dfc18ccf99))
+
+
+### Chores
+
+* **package:** add PyPI keywords ([#27](https://github.com/brapi-dev/brapi-python/issues/27)) ([5d320df](https://github.com/brapi-dev/brapi-python/commit/5d320dfd50f8b0b33c233e85d6d2d60c0b4ead20))
+
+
+### Documentation
+
+* **api:** say that dividends subscriptions is always empty ([1c28a6d](https://github.com/brapi-dev/brapi-python/commit/1c28a6dbe48a419f2271724b2b4202bcc48dd667))
+* **api:** say when the PTAX stops and that updatedAtDate is UTC ([f49465a](https://github.com/brapi-dev/brapi-python/commit/f49465a4d17d2fe6cb35d2df60fcdef36425a2e1))
+
 ## [1.15.1](https://github.com/brapi-dev/brapi-python/compare/v1.15.0...v1.15.1) (2026-11-26)
 
 
