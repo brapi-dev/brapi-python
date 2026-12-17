@@ -470,8 +470,8 @@ class StocksResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> StockFinancialDataResponse:
         """
-        Receita, lucro, EBITDA, margens, ROE, ROIC, dívida, caixa e fluxo de caixa livre
-        de uma empresa, em um único objeto.
+        Receita, lucro, EBITDA, margens, ROE, ROIC, dívida, dívida líquida/EBITDA, caixa
+        e fluxo de caixa livre de uma empresa, em um único objeto.
 
         Use para ver o resumo financeiro sem ler cada demonstração.
 
@@ -484,6 +484,13 @@ class StocksResource(SyncAPIResource):
         capital investido é zero ou negativo, quando falta algum dado, ou, em
         `mode=current`, quando o último balanço tem mais de 16 meses. Um ROIC negativo
         indica prejuízo operacional.
+
+        `netDebtToEbitda` e `netDebtToEquity` dividem a dívida líquida (dívida bruta −
+        caixa e aplicações de curto prazo) pelo EBITDA dos últimos 4 trimestres e pelo
+        patrimônio líquido do mesmo balanço. Um valor negativo indica caixa maior que a
+        dívida. Eles vêm `null` para bancos e seguradoras, quando o EBITDA ou o
+        patrimônio líquido é zero ou negativo, quando falta algum dado, ou, em
+        `mode=current`, quando o último balanço tem mais de 16 meses.
 
         Para as linhas completas, use
         [balanço patrimonial](https://brapi.dev/docs/acoes/balanco-patrimonial),
@@ -2270,8 +2277,8 @@ class AsyncStocksResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> StockFinancialDataResponse:
         """
-        Receita, lucro, EBITDA, margens, ROE, ROIC, dívida, caixa e fluxo de caixa livre
-        de uma empresa, em um único objeto.
+        Receita, lucro, EBITDA, margens, ROE, ROIC, dívida, dívida líquida/EBITDA, caixa
+        e fluxo de caixa livre de uma empresa, em um único objeto.
 
         Use para ver o resumo financeiro sem ler cada demonstração.
 
@@ -2284,6 +2291,13 @@ class AsyncStocksResource(AsyncAPIResource):
         capital investido é zero ou negativo, quando falta algum dado, ou, em
         `mode=current`, quando o último balanço tem mais de 16 meses. Um ROIC negativo
         indica prejuízo operacional.
+
+        `netDebtToEbitda` e `netDebtToEquity` dividem a dívida líquida (dívida bruta −
+        caixa e aplicações de curto prazo) pelo EBITDA dos últimos 4 trimestres e pelo
+        patrimônio líquido do mesmo balanço. Um valor negativo indica caixa maior que a
+        dívida. Eles vêm `null` para bancos e seguradoras, quando o EBITDA ou o
+        patrimônio líquido é zero ou negativo, quando falta algum dado, ou, em
+        `mode=current`, quando o último balanço tem mais de 16 meses.
 
         Para as linhas completas, use
         [balanço patrimonial](https://brapi.dev/docs/acoes/balanco-patrimonial),
