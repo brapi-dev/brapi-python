@@ -55,7 +55,7 @@ class ResultLookThroughActivity(BaseModel):
 
 class ResultLookThrough(BaseModel):
     """
-    Só para fundos com carteira mensal na CVM: exposição da carteira às atividades das empresas, FIIs e BDRs que o fundo tem. `null` para ETFs.
+    Só para fundos e ETFs com carteira mensal na CVM: exposição da carteira às atividades das empresas, FIIs e BDRs que o fundo tem. `null` quando o fundo não tem carteira na CVM.
     """
 
     activities: List[ResultLookThroughActivity]
@@ -401,8 +401,9 @@ class Result(BaseModel):
 
     look_through: Optional[ResultLookThrough] = FieldInfo(alias="lookThrough", default=None)
     """
-    Só para fundos com carteira mensal na CVM: exposição da carteira às atividades
-    das empresas, FIIs e BDRs que o fundo tem. `null` para ETFs.
+    Só para fundos e ETFs com carteira mensal na CVM: exposição da carteira às
+    atividades das empresas, FIIs e BDRs que o fundo tem. `null` quando o fundo não
+    tem carteira na CVM.
     """
 
     name: Optional[str] = None
