@@ -106,6 +106,23 @@ class FinancialDataEntry(BaseModel):
     updated_at: Optional[str] = FieldInfo(alias="updatedAt", default=None)
     """Data de atualização"""
 
+    net_debt_to_ebitda: Optional[float] = FieldInfo(alias="netDebtToEbitda", default=None)
+    """
+    Dívida líquida/EBITDA: dívida bruta − caixa e aplicações de curto prazo,
+    dividida pelo EBITDA dos últimos 4 trimestres. Negativo quando o caixa supera a
+    dívida. `null` para bancos e seguradoras, sem algum dado, com EBITDA zero ou
+    negativo, ou, nos valores atuais, quando o último balanço tem mais de 16 meses.
+    """
+
+    net_debt_to_equity: Optional[float] = FieldInfo(alias="netDebtToEquity", default=None)
+    """
+    Dívida líquida/PL: dívida bruta − caixa e aplicações de curto prazo, dividida
+    pelo patrimônio líquido do mesmo balanço. Negativo quando o caixa supera a
+    dívida. `null` para bancos e seguradoras, sem algum dado, com patrimônio líquido
+    zero ou negativo, ou, nos valores atuais, quando o último balanço tem mais de 16
+    meses.
+    """
+
     return_on_invested_capital: Optional[float] = FieldInfo(alias="returnOnInvestedCapital", default=None)
     """
     ROIC: EBIT dos últimos 4 trimestres × (1 − 34%), dividido por patrimônio
