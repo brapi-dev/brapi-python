@@ -8,7 +8,7 @@ from pydantic import Field as FieldInfo
 
 from ..._models import BaseModel
 
-__all__ = ["TickerListResponse", "Facets", "Index", "Pagination", "Result", "ResultQuote"]
+__all__ = ["TickerListResponse", "Facets", "Index", "Pagination", "Result", "ResultB3Classification", "ResultQuote"]
 
 
 class Facets(BaseModel):
@@ -47,6 +47,22 @@ class Pagination(BaseModel):
     total_pages: float = FieldInfo(alias="totalPages")
 
 
+class ResultB3Classification(BaseModel):
+    """Classificação setorial da B3, em português.
+
+    Vem `null` em fundos, ETFs e empresas sem classificação na B3.
+    """
+
+    sector: str
+    """Setor econômico."""
+
+    segment: str
+    """Segmento."""
+
+    subsector: str
+    """Subsetor."""
+
+
 class ResultQuote(BaseModel):
     change_percent: Optional[float] = FieldInfo(alias="changePercent", default=None)
     """Variação no dia, em porcentagem."""
@@ -64,6 +80,12 @@ class ResultQuote(BaseModel):
 class Result(BaseModel):
     asset_type: Optional[Literal["stock", "fund", "bdr"]] = FieldInfo(alias="assetType", default=None)
     """Tipo do ativo."""
+
+    b3_classification: Optional[ResultB3Classification] = FieldInfo(alias="b3Classification", default=None)
+    """Classificação setorial da B3, em português.
+
+    Vem `null` em fundos, ETFs e empresas sem classificação na B3.
+    """
 
     bdr_ratio: Optional[float] = FieldInfo(alias="bdrRatio", default=None)
     """Quantidade de ações (ou de ADRs ou cotas de ETF) que um BDR representa.
