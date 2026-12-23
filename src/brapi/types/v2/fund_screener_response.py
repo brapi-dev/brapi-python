@@ -179,6 +179,13 @@ class ResultFundScreenerItem(BaseModel):
     asset_type: Optional[Literal["stock", "fund", "bdr"]] = FieldInfo(alias="assetType", default=None)
     """Tipo do ativo."""
 
+    bdr_ratio: Optional[float] = FieldInfo(alias="bdrRatio", default=None)
+    """Quantidade de ações (ou de ADRs ou cotas de ETF) que um BDR representa.
+
+    Em AAPL34, `0.05` indica que 20 BDRs equivalem a 1 ação. Vem `null` nos outros
+    ativos e nos BDRs sem paridade confirmada.
+    """
+
     currency: Literal["BRL"]
     """Moeda."""
 
