@@ -76,6 +76,7 @@ class TestNews:
             sentiment="positive",
             tickers="PETR4,VALE3",
             to="2026-11-06",
+            updated_since="2026-11-06T12:00:00Z",
         )
         assert_matches_type(NewsListResponse, news, path=["response"])
 
@@ -115,6 +116,7 @@ class TestNews:
             min_importance=3,
             sentiment="positive",
             to="2026-11-06",
+            updated_since="2026-11-06T12:00:00Z",
         )
         assert_matches_type(NewsMarketResponse, news, path=["response"])
 
@@ -199,6 +201,7 @@ class TestAsyncNews:
             sentiment="positive",
             tickers="PETR4,VALE3",
             to="2026-11-06",
+            updated_since="2026-11-06T12:00:00Z",
         )
         assert_matches_type(NewsListResponse, news, path=["response"])
 
@@ -238,6 +241,7 @@ class TestAsyncNews:
             min_importance=3,
             sentiment="positive",
             to="2026-11-06",
+            updated_since="2026-11-06T12:00:00Z",
         )
         assert_matches_type(NewsMarketResponse, news, path=["response"])
 

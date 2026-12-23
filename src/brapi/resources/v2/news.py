@@ -116,6 +116,7 @@ class NewsResource(SyncAPIResource):
         sentiment: Literal["positive", "negative", "neutral", "mixed"] | Omit = omit,
         tickers: str | Omit = omit,
         to: str | Omit = omit,
+        updated_since: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -166,6 +167,10 @@ class NewsResource(SyncAPIResource):
           to: Publicadas até esta data (inclui o dia inteiro) ou até esta data e hora
               ISO 8601. Sem fuso, vale o horário de Brasília.
 
+          updated_since: Notícias novas ou alteradas a partir desta data ou data e hora ISO 8601, pelo
+              campo `updatedAt`. Use para sincronizar sem reler o que não mudou. Sem fuso,
+              vale o horário de Brasília.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -192,6 +197,7 @@ class NewsResource(SyncAPIResource):
                         "sentiment": sentiment,
                         "tickers": tickers,
                         "to": to,
+                        "updated_since": updated_since,
                     },
                     news_list_params.NewsListParams,
                 ),
@@ -226,6 +232,7 @@ class NewsResource(SyncAPIResource):
         min_importance: int | Omit = omit,
         sentiment: Literal["positive", "negative", "neutral", "mixed"] | Omit = omit,
         to: str | Omit = omit,
+        updated_since: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -271,6 +278,10 @@ class NewsResource(SyncAPIResource):
           to: Publicadas até esta data (inclui o dia inteiro) ou até esta data e hora
               ISO 8601. Sem fuso, vale o horário de Brasília.
 
+          updated_since: Notícias novas ou alteradas a partir desta data ou data e hora ISO 8601, pelo
+              campo `updatedAt`. Use para sincronizar sem reler o que não mudou. Sem fuso,
+              vale o horário de Brasília.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -296,6 +307,7 @@ class NewsResource(SyncAPIResource):
                         "min_importance": min_importance,
                         "sentiment": sentiment,
                         "to": to,
+                        "updated_since": updated_since,
                     },
                     news_market_params.NewsMarketParams,
                 ),
@@ -395,6 +407,7 @@ class AsyncNewsResource(AsyncAPIResource):
         sentiment: Literal["positive", "negative", "neutral", "mixed"] | Omit = omit,
         tickers: str | Omit = omit,
         to: str | Omit = omit,
+        updated_since: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -445,6 +458,10 @@ class AsyncNewsResource(AsyncAPIResource):
           to: Publicadas até esta data (inclui o dia inteiro) ou até esta data e hora
               ISO 8601. Sem fuso, vale o horário de Brasília.
 
+          updated_since: Notícias novas ou alteradas a partir desta data ou data e hora ISO 8601, pelo
+              campo `updatedAt`. Use para sincronizar sem reler o que não mudou. Sem fuso,
+              vale o horário de Brasília.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -471,6 +488,7 @@ class AsyncNewsResource(AsyncAPIResource):
                         "sentiment": sentiment,
                         "tickers": tickers,
                         "to": to,
+                        "updated_since": updated_since,
                     },
                     news_list_params.NewsListParams,
                 ),
@@ -505,6 +523,7 @@ class AsyncNewsResource(AsyncAPIResource):
         min_importance: int | Omit = omit,
         sentiment: Literal["positive", "negative", "neutral", "mixed"] | Omit = omit,
         to: str | Omit = omit,
+        updated_since: str | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
         extra_headers: Headers | None = None,
@@ -550,6 +569,10 @@ class AsyncNewsResource(AsyncAPIResource):
           to: Publicadas até esta data (inclui o dia inteiro) ou até esta data e hora
               ISO 8601. Sem fuso, vale o horário de Brasília.
 
+          updated_since: Notícias novas ou alteradas a partir desta data ou data e hora ISO 8601, pelo
+              campo `updatedAt`. Use para sincronizar sem reler o que não mudou. Sem fuso,
+              vale o horário de Brasília.
+
           extra_headers: Send extra headers
 
           extra_query: Add additional query parameters to the request
@@ -575,6 +598,7 @@ class AsyncNewsResource(AsyncAPIResource):
                         "min_importance": min_importance,
                         "sentiment": sentiment,
                         "to": to,
+                        "updated_since": updated_since,
                     },
                     news_market_params.NewsMarketParams,
                 ),
