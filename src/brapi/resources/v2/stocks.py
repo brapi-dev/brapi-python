@@ -296,6 +296,10 @@ class StocksResource(SyncAPIResource):
         `includeRaw=true` exige o plano Pro. Ele adiciona `rawRate`, o valor por ação na
         escala dos preços sem ajuste.
 
+        Uma ação sem proventos registrados volta em `results` com as listas vazias. Um
+        ticker desconhecido não aparece em `results`. Se nenhum ticker for conhecido, a
+        resposta é 404.
+
         FIIs não entram aqui. Um ticker de FII retorna erro 400. Use
         [dividendos de FIIs](https://brapi.dev/docs/fiis/dividendos).
 
@@ -2102,6 +2106,10 @@ class AsyncStocksResource(AsyncAPIResource):
 
         `includeRaw=true` exige o plano Pro. Ele adiciona `rawRate`, o valor por ação na
         escala dos preços sem ajuste.
+
+        Uma ação sem proventos registrados volta em `results` com as listas vazias. Um
+        ticker desconhecido não aparece em `results`. Se nenhum ticker for conhecido, a
+        resposta é 404.
 
         FIIs não entram aqui. Um ticker de FII retorna erro 400. Use
         [dividendos de FIIs](https://brapi.dev/docs/fiis/dividendos).
