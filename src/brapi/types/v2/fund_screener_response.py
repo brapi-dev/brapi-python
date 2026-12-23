@@ -190,6 +190,13 @@ class ResultFundScreenerItem(BaseModel):
     is_active: bool = FieldInfo(alias="isActive")
     """`true` quando o ativo está em negociação."""
 
+    isin: Optional[str] = None
+    """Código ISIN.
+
+    O ticker fracionário tem o mesmo ISIN do lote padrão. Pode ser nulo, por exemplo
+    em ETFs de renda fixa.
+    """
+
     logo_url: Optional[str] = FieldInfo(alias="logoUrl", default=None)
     """URL do logo."""
 
