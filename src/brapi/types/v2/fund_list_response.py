@@ -112,6 +112,10 @@ class Fund(BaseModel):
     """
 
     status: Optional[str] = None
+    """Situação do fundo no cadastro da CVM.
+
+    Um fundo encerrado aparece como `Cancelado`.
+    """
 
     symbol: Optional[str] = None
 
