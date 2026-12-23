@@ -950,6 +950,10 @@ class StocksResource(SyncAPIResource):
         BDR representa. Em AAPL34, `0.05` indica que 20 BDRs equivalem a 1 ação. Vem
         `null` nos outros ativos e nos BDRs sem paridade confirmada.
 
+        `b3Classification` é a classificação setorial da B3, em português: setor
+        econômico (`sector`), subsetor (`subsector`) e segmento (`segment`). Vem `null`
+        em empresas sem classificação na B3.
+
         Esses dados quase não mudam. Guarde a resposta e consulte de novo poucas vezes.
 
         Args:
@@ -2778,6 +2782,10 @@ class AsyncStocksResource(AsyncAPIResource):
         Em BDRs, `bdrRatio` é a quantidade de ações (ou de ADRs ou cotas de ETF) que um
         BDR representa. Em AAPL34, `0.05` indica que 20 BDRs equivalem a 1 ação. Vem
         `null` nos outros ativos e nos BDRs sem paridade confirmada.
+
+        `b3Classification` é a classificação setorial da B3, em português: setor
+        econômico (`sector`), subsetor (`subsector`) e segmento (`segment`). Vem `null`
+        em empresas sem classificação na B3.
 
         Esses dados quase não mudam. Guarde a resposta e consulte de novo poucas vezes.
 
