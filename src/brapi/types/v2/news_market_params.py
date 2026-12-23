@@ -74,3 +74,10 @@ class NewsMarketParams(TypedDict, total=False):
 
     Sem fuso, vale o horário de Brasília.
     """
+
+    updated_since: Annotated[str, PropertyInfo(alias="updatedSince")]
+    """
+    Notícias novas ou alteradas a partir desta data ou data e hora ISO 8601, pelo
+    campo `updatedAt`. Use para sincronizar sem reler o que não mudou. Sem fuso,
+    vale o horário de Brasília.
+    """
