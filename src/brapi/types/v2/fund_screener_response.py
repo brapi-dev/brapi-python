@@ -217,10 +217,13 @@ class ResultFundScreenerItem(BaseModel):
     subsector: Optional[str] = None
     """Subsetor. Pode ser nulo."""
 
-    sub_type: Optional[Literal["stock", "unit", "fii", "etf", "fi-infra", "fi-agro", "fip", "fidc", "bdr"]] = FieldInfo(
-        alias="subType", default=None
-    )
-    """Subtipo do ativo: stock, unit, fii, etf, fi-infra, fi-agro, fip, fidc ou bdr."""
+    sub_type: Optional[
+        Literal["stock", "unit", "fii", "etf", "fi-infra", "fi-agro", "fip", "fidc", "bdr", "warrant"]
+    ] = FieldInfo(alias="subType", default=None)
+    """
+    Subtipo do ativo: stock, unit, fii, etf, fi-infra, fi-agro, fip, fidc, bdr ou
+    warrant (bônus de subscrição).
+    """
 
     symbol: str
     """Ticker do ativo."""
