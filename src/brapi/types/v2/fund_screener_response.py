@@ -13,6 +13,7 @@ __all__ = [
     "Pagination",
     "Result",
     "ResultFundScreenerItem",
+    "ResultFundScreenerItemB3Classification",
     "ResultFundScreenerItemFund",
     "ResultFundScreenerItemMetrics",
     "ResultFundScreenerItemQuote",
@@ -31,6 +32,22 @@ class Pagination(BaseModel):
     total_items: float = FieldInfo(alias="totalItems")
 
     total_pages: float = FieldInfo(alias="totalPages")
+
+
+class ResultFundScreenerItemB3Classification(BaseModel):
+    """Classificação setorial da B3, em português.
+
+    Vem `null` em fundos, ETFs e empresas sem classificação na B3.
+    """
+
+    sector: str
+    """Setor econômico."""
+
+    segment: str
+    """Segmento."""
+
+    subsector: str
+    """Subsetor."""
 
 
 class ResultFundScreenerItemFund(BaseModel):
@@ -178,6 +195,14 @@ class ResultFundScreenerItemQuote(BaseModel):
 class ResultFundScreenerItem(BaseModel):
     asset_type: Optional[Literal["stock", "fund", "bdr"]] = FieldInfo(alias="assetType", default=None)
     """Tipo do ativo."""
+
+    b3_classification: Optional[ResultFundScreenerItemB3Classification] = FieldInfo(
+        alias="b3Classification", default=None
+    )
+    """Classificação setorial da B3, em português.
+
+    Vem `null` em fundos, ETFs e empresas sem classificação na B3.
+    """
 
     bdr_ratio: Optional[float] = FieldInfo(alias="bdrRatio", default=None)
     """Quantidade de ações (ou de ADRs ou cotas de ETF) que um BDR representa.
