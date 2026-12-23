@@ -37,10 +37,13 @@ class TickerListParams(TypedDict, total=False):
     """Subsetor."""
 
     sub_type: Annotated[
-        Literal["stock", "unit", "fii", "etf", "fi-infra", "fi-agro", "fip", "fidc", "bdr"],
+        Literal["stock", "unit", "fii", "etf", "fi-infra", "fi-agro", "fip", "fidc", "bdr", "warrant"],
         PropertyInfo(alias="subType"),
     ]
-    """Subtipo do ativo: stock, unit, fii, etf, fi-infra, fi-agro, fip, fidc ou bdr."""
+    """
+    Subtipo do ativo: stock, unit, fii, etf, fi-infra, fi-agro, fip, fidc, bdr ou
+    warrant (bônus de subscrição).
+    """
 
     type: Literal["stock", "fund", "bdr"]
     """Tipo do ativo. Índices não entram neste filtro."""
