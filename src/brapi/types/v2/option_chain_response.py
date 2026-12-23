@@ -86,7 +86,7 @@ class Series(BaseModel):
     """Preço de exercício da opção."""
 
     symbol: str
-    """Código da série de opção. Ex.: PETRF783."""
+    """Código da série de opção. Ex.: PETRX550."""
 
     trades: Optional[float] = None
     """Número de negócios."""

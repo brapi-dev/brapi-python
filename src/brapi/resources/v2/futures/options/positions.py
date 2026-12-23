@@ -88,7 +88,7 @@ class PositionsResource(SyncAPIResource):
           expiration_date: Data de vencimento, no formato YYYY-MM-DD. Veja os vencimentos em
               `/expirations`.
 
-          underlying: Código do ativo do futuro. Ex.: `BGI`.
+          underlying: Código do ativo do futuro. Ex.: `CCM`.
 
           date: Data do pregão, no formato YYYY-MM-DD. Padrão: último pregão disponível.
 
@@ -255,7 +255,7 @@ class AsyncPositionsResource(AsyncAPIResource):
           expiration_date: Data de vencimento, no formato YYYY-MM-DD. Veja os vencimentos em
               `/expirations`.
 
-          underlying: Código do ativo do futuro. Ex.: `BGI`.
+          underlying: Código do ativo do futuro. Ex.: `CCM`.
 
           date: Data do pregão, no formato YYYY-MM-DD. Padrão: último pregão disponível.
 

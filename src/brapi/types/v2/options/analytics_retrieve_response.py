@@ -115,7 +115,7 @@ class Analytics(BaseModel):
     """Preço de exercício da opção."""
 
     symbol: str
-    """Código da série de opção. Ex.: PETRF783."""
+    """Código da série de opção. Ex.: PETRX550."""
 
     theta: Optional[float] = None
     """Variação do prêmio com a passagem do tempo, por ano."""

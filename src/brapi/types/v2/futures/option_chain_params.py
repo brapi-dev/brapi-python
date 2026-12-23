@@ -18,7 +18,7 @@ class OptionChainParams(TypedDict, total=False):
     """
 
     underlying: Required[str]
-    """Código do ativo do futuro. Ex.: `BGI`."""
+    """Código do ativo do futuro. Ex.: `CCM`."""
 
     date: str
     """Data do pregão, no formato YYYY-MM-DD. Padrão: último pregão disponível."""
