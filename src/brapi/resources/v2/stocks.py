@@ -1135,7 +1135,8 @@ class StocksResource(SyncAPIResource):
         | Omit = omit,
         sort_order: Literal["asc", "desc"] | Omit = omit,
         subsector: str | Omit = omit,
-        sub_type: Literal["stock", "unit", "fii", "etf", "fi-infra", "fi-agro", "fip", "fidc", "bdr"] | Omit = omit,
+        sub_type: Literal["stock", "unit", "fii", "etf", "fi-infra", "fi-agro", "fip", "fidc", "bdr", "warrant"]
+        | Omit = omit,
         total_cash_max: float | Omit = omit,
         total_cash_min: float | Omit = omit,
         total_debt_max: float | Omit = omit,
@@ -1384,7 +1385,8 @@ class StocksResource(SyncAPIResource):
 
           subsector: Subsetor. Nome exato.
 
-          sub_type: Subtipo do ativo: stock, unit, fii, etf, fi-infra, fi-agro, fip, fidc ou bdr.
+          sub_type: Subtipo do ativo: stock, unit, fii, etf, fi-infra, fi-agro, fip, fidc, bdr ou
+              warrant (bônus de subscrição).
 
           total_cash_max: Caixa: valor máximo, inclusive. Unidade: reais. Plano mínimo: Pro.
 
@@ -2946,7 +2948,8 @@ class AsyncStocksResource(AsyncAPIResource):
         | Omit = omit,
         sort_order: Literal["asc", "desc"] | Omit = omit,
         subsector: str | Omit = omit,
-        sub_type: Literal["stock", "unit", "fii", "etf", "fi-infra", "fi-agro", "fip", "fidc", "bdr"] | Omit = omit,
+        sub_type: Literal["stock", "unit", "fii", "etf", "fi-infra", "fi-agro", "fip", "fidc", "bdr", "warrant"]
+        | Omit = omit,
         total_cash_max: float | Omit = omit,
         total_cash_min: float | Omit = omit,
         total_debt_max: float | Omit = omit,
@@ -3195,7 +3198,8 @@ class AsyncStocksResource(AsyncAPIResource):
 
           subsector: Subsetor. Nome exato.
 
-          sub_type: Subtipo do ativo: stock, unit, fii, etf, fi-infra, fi-agro, fip, fidc ou bdr.
+          sub_type: Subtipo do ativo: stock, unit, fii, etf, fi-infra, fi-agro, fip, fidc, bdr ou
+              warrant (bônus de subscrição).
 
           total_cash_max: Caixa: valor máximo, inclusive. Unidade: reais. Plano mínimo: Pro.
 
