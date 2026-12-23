@@ -112,7 +112,7 @@ class OptionsResource(SyncAPIResource):
           expiration_date: Data de vencimento, no formato YYYY-MM-DD. Veja os vencimentos em
               `/expirations`.
 
-          underlying: Código do ativo do futuro. Ex.: `BGI`.
+          underlying: Código do ativo do futuro. Ex.: `CCM`.
 
           date: Data do pregão, no formato YYYY-MM-DD. Padrão: último pregão disponível.
 
@@ -180,7 +180,7 @@ class OptionsResource(SyncAPIResource):
         Disponível no plano Pro. Sem token, aceita só `underlying=BGI`.
 
         Args:
-          underlying: Código do ativo do futuro. Ex.: `BGI`, `ICF`.
+          underlying: Código do ativo do futuro. Ex.: `CCM`, `ICF`.
 
           include_expired: `true` inclui vencimentos passados. Padrão: `false`, só vencimentos futuros.
 
@@ -306,7 +306,7 @@ class OptionsResource(SyncAPIResource):
           expiration_date: Data de vencimento, no formato YYYY-MM-DD. Veja os vencimentos em
               `/expirations`.
 
-          underlying: Código do ativo do futuro. Ex.: `BGI`.
+          underlying: Código do ativo do futuro. Ex.: `CCM`.
 
           side: Filtra por `call` ou `put`. Sem o filtro, retorna os dois.
 
@@ -402,7 +402,7 @@ class AsyncOptionsResource(AsyncAPIResource):
           expiration_date: Data de vencimento, no formato YYYY-MM-DD. Veja os vencimentos em
               `/expirations`.
 
-          underlying: Código do ativo do futuro. Ex.: `BGI`.
+          underlying: Código do ativo do futuro. Ex.: `CCM`.
 
           date: Data do pregão, no formato YYYY-MM-DD. Padrão: último pregão disponível.
 
@@ -470,7 +470,7 @@ class AsyncOptionsResource(AsyncAPIResource):
         Disponível no plano Pro. Sem token, aceita só `underlying=BGI`.
 
         Args:
-          underlying: Código do ativo do futuro. Ex.: `BGI`, `ICF`.
+          underlying: Código do ativo do futuro. Ex.: `CCM`, `ICF`.
 
           include_expired: `true` inclui vencimentos passados. Padrão: `false`, só vencimentos futuros.
 
@@ -596,7 +596,7 @@ class AsyncOptionsResource(AsyncAPIResource):
           expiration_date: Data de vencimento, no formato YYYY-MM-DD. Veja os vencimentos em
               `/expirations`.
 
-          underlying: Código do ativo do futuro. Ex.: `BGI`.
+          underlying: Código do ativo do futuro. Ex.: `CCM`.
 
           side: Filtra por `call` ou `put`. Sem o filtro, retorna os dois.
 

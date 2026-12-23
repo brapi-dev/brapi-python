@@ -23,16 +23,16 @@ class TestPositions:
     @parametrize
     def test_method_retrieve(self, client: Brapi) -> None:
         position = client.v2.futures.options.positions.retrieve(
-            expiration_date="2027-08-31",
-            underlying="BGI",
+            expiration_date="2027-09-15",
+            underlying="CCM",
         )
         assert_matches_type(PositionRetrieveResponse, position, path=["response"])
 
     @parametrize
     def test_method_retrieve_with_all_params(self, client: Brapi) -> None:
         position = client.v2.futures.options.positions.retrieve(
-            expiration_date="2027-08-31",
-            underlying="BGI",
+            expiration_date="2027-09-15",
+            underlying="CCM",
             date="date",
             max_strike=0,
             min_strike=0,
@@ -43,8 +43,8 @@ class TestPositions:
     @parametrize
     def test_raw_response_retrieve(self, client: Brapi) -> None:
         response = client.v2.futures.options.positions.with_raw_response.retrieve(
-            expiration_date="2027-08-31",
-            underlying="BGI",
+            expiration_date="2027-09-15",
+            underlying="CCM",
         )
 
         assert response.is_closed is True
@@ -55,8 +55,8 @@ class TestPositions:
     @parametrize
     def test_streaming_response_retrieve(self, client: Brapi) -> None:
         with client.v2.futures.options.positions.with_streaming_response.retrieve(
-            expiration_date="2027-08-31",
-            underlying="BGI",
+            expiration_date="2027-09-15",
+            underlying="CCM",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -69,24 +69,24 @@ class TestPositions:
     @parametrize
     def test_method_history(self, client: Brapi) -> None:
         position = client.v2.futures.options.positions.history(
-            symbol="BGIM26C028000",
+            symbol="CCMU27P006200",
         )
         assert_matches_type(PositionHistoryResponse, position, path=["response"])
 
     @parametrize
     def test_method_history_with_all_params(self, client: Brapi) -> None:
         position = client.v2.futures.options.positions.history(
-            symbol="BGIM26C028000",
-            end_date="2026-06-01",
+            symbol="CCMU27P006200",
+            end_date="2026-12-21",
             sort_order="asc",
-            start_date="2026-05-01",
+            start_date="2026-12-01",
         )
         assert_matches_type(PositionHistoryResponse, position, path=["response"])
 
     @parametrize
     def test_raw_response_history(self, client: Brapi) -> None:
         response = client.v2.futures.options.positions.with_raw_response.history(
-            symbol="BGIM26C028000",
+            symbol="CCMU27P006200",
         )
 
         assert response.is_closed is True
@@ -97,7 +97,7 @@ class TestPositions:
     @parametrize
     def test_streaming_response_history(self, client: Brapi) -> None:
         with client.v2.futures.options.positions.with_streaming_response.history(
-            symbol="BGIM26C028000",
+            symbol="CCMU27P006200",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -116,16 +116,16 @@ class TestAsyncPositions:
     @parametrize
     async def test_method_retrieve(self, async_client: AsyncBrapi) -> None:
         position = await async_client.v2.futures.options.positions.retrieve(
-            expiration_date="2027-08-31",
-            underlying="BGI",
+            expiration_date="2027-09-15",
+            underlying="CCM",
         )
         assert_matches_type(PositionRetrieveResponse, position, path=["response"])
 
     @parametrize
     async def test_method_retrieve_with_all_params(self, async_client: AsyncBrapi) -> None:
         position = await async_client.v2.futures.options.positions.retrieve(
-            expiration_date="2027-08-31",
-            underlying="BGI",
+            expiration_date="2027-09-15",
+            underlying="CCM",
             date="date",
             max_strike=0,
             min_strike=0,
@@ -136,8 +136,8 @@ class TestAsyncPositions:
     @parametrize
     async def test_raw_response_retrieve(self, async_client: AsyncBrapi) -> None:
         response = await async_client.v2.futures.options.positions.with_raw_response.retrieve(
-            expiration_date="2027-08-31",
-            underlying="BGI",
+            expiration_date="2027-09-15",
+            underlying="CCM",
         )
 
         assert response.is_closed is True
@@ -148,8 +148,8 @@ class TestAsyncPositions:
     @parametrize
     async def test_streaming_response_retrieve(self, async_client: AsyncBrapi) -> None:
         async with async_client.v2.futures.options.positions.with_streaming_response.retrieve(
-            expiration_date="2027-08-31",
-            underlying="BGI",
+            expiration_date="2027-09-15",
+            underlying="CCM",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -162,24 +162,24 @@ class TestAsyncPositions:
     @parametrize
     async def test_method_history(self, async_client: AsyncBrapi) -> None:
         position = await async_client.v2.futures.options.positions.history(
-            symbol="BGIM26C028000",
+            symbol="CCMU27P006200",
         )
         assert_matches_type(PositionHistoryResponse, position, path=["response"])
 
     @parametrize
     async def test_method_history_with_all_params(self, async_client: AsyncBrapi) -> None:
         position = await async_client.v2.futures.options.positions.history(
-            symbol="BGIM26C028000",
-            end_date="2026-06-01",
+            symbol="CCMU27P006200",
+            end_date="2026-12-21",
             sort_order="asc",
-            start_date="2026-05-01",
+            start_date="2026-12-01",
         )
         assert_matches_type(PositionHistoryResponse, position, path=["response"])
 
     @parametrize
     async def test_raw_response_history(self, async_client: AsyncBrapi) -> None:
         response = await async_client.v2.futures.options.positions.with_raw_response.history(
-            symbol="BGIM26C028000",
+            symbol="CCMU27P006200",
         )
 
         assert response.is_closed is True
@@ -190,7 +190,7 @@ class TestAsyncPositions:
     @parametrize
     async def test_streaming_response_history(self, async_client: AsyncBrapi) -> None:
         async with async_client.v2.futures.options.positions.with_streaming_response.history(
-            symbol="BGIM26C028000",
+            symbol="CCMU27P006200",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"

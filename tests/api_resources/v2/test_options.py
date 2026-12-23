@@ -26,7 +26,7 @@ class TestOptions:
     @parametrize
     def test_method_chain(self, client: Brapi) -> None:
         option = client.v2.options.chain(
-            expiration_date="2026-12-18",
+            expiration_date="2027-12-17",
             underlying="PETR4",
         )
         assert_matches_type(OptionChainResponse, option, path=["response"])
@@ -34,9 +34,9 @@ class TestOptions:
     @parametrize
     def test_method_chain_with_all_params(self, client: Brapi) -> None:
         option = client.v2.options.chain(
-            expiration_date="2026-12-18",
+            expiration_date="2027-12-17",
             underlying="PETR4",
-            date="2026-06-01",
+            date="2026-12-22",
             max_strike=0,
             min_strike=0,
             side="call",
@@ -46,7 +46,7 @@ class TestOptions:
     @parametrize
     def test_raw_response_chain(self, client: Brapi) -> None:
         response = client.v2.options.with_raw_response.chain(
-            expiration_date="2026-12-18",
+            expiration_date="2027-12-17",
             underlying="PETR4",
         )
 
@@ -58,7 +58,7 @@ class TestOptions:
     @parametrize
     def test_streaming_response_chain(self, client: Brapi) -> None:
         with client.v2.options.with_streaming_response.chain(
-            expiration_date="2026-12-18",
+            expiration_date="2027-12-17",
             underlying="PETR4",
         ) as response:
             assert not response.is_closed
@@ -111,28 +111,28 @@ class TestOptions:
     @parametrize
     def test_method_historical(self, client: Brapi) -> None:
         option = client.v2.options.historical(
-            expiration_date="2026-12-18",
-            symbol="PETRF783",
+            expiration_date="2027-12-17",
+            symbol="PETRX550",
         )
         assert_matches_type(OptionHistoricalResponse, option, path=["response"])
 
     @parametrize
     def test_method_historical_with_all_params(self, client: Brapi) -> None:
         option = client.v2.options.historical(
-            expiration_date="2026-12-18",
-            symbol="PETRF783",
-            end_date="2026-06-01",
+            expiration_date="2027-12-17",
+            symbol="PETRX550",
+            end_date="2026-12-22",
             sort_order="asc",
-            start_date="2026-05-01",
-            strike=7.29,
+            start_date="2026-12-01",
+            strike=50.59,
         )
         assert_matches_type(OptionHistoricalResponse, option, path=["response"])
 
     @parametrize
     def test_raw_response_historical(self, client: Brapi) -> None:
         response = client.v2.options.with_raw_response.historical(
-            expiration_date="2026-12-18",
-            symbol="PETRF783",
+            expiration_date="2027-12-17",
+            symbol="PETRX550",
         )
 
         assert response.is_closed is True
@@ -143,8 +143,8 @@ class TestOptions:
     @parametrize
     def test_streaming_response_historical(self, client: Brapi) -> None:
         with client.v2.options.with_streaming_response.historical(
-            expiration_date="2026-12-18",
-            symbol="PETRF783",
+            expiration_date="2027-12-17",
+            symbol="PETRX550",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -196,7 +196,7 @@ class TestOptions:
     @parametrize
     def test_method_strikes(self, client: Brapi) -> None:
         option = client.v2.options.strikes(
-            expiration_date="2026-12-18",
+            expiration_date="2027-12-17",
             underlying="PETR4",
         )
         assert_matches_type(OptionStrikesResponse, option, path=["response"])
@@ -204,7 +204,7 @@ class TestOptions:
     @parametrize
     def test_method_strikes_with_all_params(self, client: Brapi) -> None:
         option = client.v2.options.strikes(
-            expiration_date="2026-12-18",
+            expiration_date="2027-12-17",
             underlying="PETR4",
             side="call",
         )
@@ -213,7 +213,7 @@ class TestOptions:
     @parametrize
     def test_raw_response_strikes(self, client: Brapi) -> None:
         response = client.v2.options.with_raw_response.strikes(
-            expiration_date="2026-12-18",
+            expiration_date="2027-12-17",
             underlying="PETR4",
         )
 
@@ -225,7 +225,7 @@ class TestOptions:
     @parametrize
     def test_streaming_response_strikes(self, client: Brapi) -> None:
         with client.v2.options.with_streaming_response.strikes(
-            expiration_date="2026-12-18",
+            expiration_date="2027-12-17",
             underlying="PETR4",
         ) as response:
             assert not response.is_closed
@@ -245,7 +245,7 @@ class TestAsyncOptions:
     @parametrize
     async def test_method_chain(self, async_client: AsyncBrapi) -> None:
         option = await async_client.v2.options.chain(
-            expiration_date="2026-12-18",
+            expiration_date="2027-12-17",
             underlying="PETR4",
         )
         assert_matches_type(OptionChainResponse, option, path=["response"])
@@ -253,9 +253,9 @@ class TestAsyncOptions:
     @parametrize
     async def test_method_chain_with_all_params(self, async_client: AsyncBrapi) -> None:
         option = await async_client.v2.options.chain(
-            expiration_date="2026-12-18",
+            expiration_date="2027-12-17",
             underlying="PETR4",
-            date="2026-06-01",
+            date="2026-12-22",
             max_strike=0,
             min_strike=0,
             side="call",
@@ -265,7 +265,7 @@ class TestAsyncOptions:
     @parametrize
     async def test_raw_response_chain(self, async_client: AsyncBrapi) -> None:
         response = await async_client.v2.options.with_raw_response.chain(
-            expiration_date="2026-12-18",
+            expiration_date="2027-12-17",
             underlying="PETR4",
         )
 
@@ -277,7 +277,7 @@ class TestAsyncOptions:
     @parametrize
     async def test_streaming_response_chain(self, async_client: AsyncBrapi) -> None:
         async with async_client.v2.options.with_streaming_response.chain(
-            expiration_date="2026-12-18",
+            expiration_date="2027-12-17",
             underlying="PETR4",
         ) as response:
             assert not response.is_closed
@@ -330,28 +330,28 @@ class TestAsyncOptions:
     @parametrize
     async def test_method_historical(self, async_client: AsyncBrapi) -> None:
         option = await async_client.v2.options.historical(
-            expiration_date="2026-12-18",
-            symbol="PETRF783",
+            expiration_date="2027-12-17",
+            symbol="PETRX550",
         )
         assert_matches_type(OptionHistoricalResponse, option, path=["response"])
 
     @parametrize
     async def test_method_historical_with_all_params(self, async_client: AsyncBrapi) -> None:
         option = await async_client.v2.options.historical(
-            expiration_date="2026-12-18",
-            symbol="PETRF783",
-            end_date="2026-06-01",
+            expiration_date="2027-12-17",
+            symbol="PETRX550",
+            end_date="2026-12-22",
             sort_order="asc",
-            start_date="2026-05-01",
-            strike=7.29,
+            start_date="2026-12-01",
+            strike=50.59,
         )
         assert_matches_type(OptionHistoricalResponse, option, path=["response"])
 
     @parametrize
     async def test_raw_response_historical(self, async_client: AsyncBrapi) -> None:
         response = await async_client.v2.options.with_raw_response.historical(
-            expiration_date="2026-12-18",
-            symbol="PETRF783",
+            expiration_date="2027-12-17",
+            symbol="PETRX550",
         )
 
         assert response.is_closed is True
@@ -362,8 +362,8 @@ class TestAsyncOptions:
     @parametrize
     async def test_streaming_response_historical(self, async_client: AsyncBrapi) -> None:
         async with async_client.v2.options.with_streaming_response.historical(
-            expiration_date="2026-12-18",
-            symbol="PETRF783",
+            expiration_date="2027-12-17",
+            symbol="PETRX550",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -415,7 +415,7 @@ class TestAsyncOptions:
     @parametrize
     async def test_method_strikes(self, async_client: AsyncBrapi) -> None:
         option = await async_client.v2.options.strikes(
-            expiration_date="2026-12-18",
+            expiration_date="2027-12-17",
             underlying="PETR4",
         )
         assert_matches_type(OptionStrikesResponse, option, path=["response"])
@@ -423,7 +423,7 @@ class TestAsyncOptions:
     @parametrize
     async def test_method_strikes_with_all_params(self, async_client: AsyncBrapi) -> None:
         option = await async_client.v2.options.strikes(
-            expiration_date="2026-12-18",
+            expiration_date="2027-12-17",
             underlying="PETR4",
             side="call",
         )
@@ -432,7 +432,7 @@ class TestAsyncOptions:
     @parametrize
     async def test_raw_response_strikes(self, async_client: AsyncBrapi) -> None:
         response = await async_client.v2.options.with_raw_response.strikes(
-            expiration_date="2026-12-18",
+            expiration_date="2027-12-17",
             underlying="PETR4",
         )
 
@@ -444,7 +444,7 @@ class TestAsyncOptions:
     @parametrize
     async def test_streaming_response_strikes(self, async_client: AsyncBrapi) -> None:
         async with async_client.v2.options.with_streaming_response.strikes(
-            expiration_date="2026-12-18",
+            expiration_date="2027-12-17",
             underlying="PETR4",
         ) as response:
             assert not response.is_closed

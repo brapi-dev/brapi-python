@@ -17,7 +17,7 @@ class OptionStrikesParams(TypedDict, total=False):
     """
 
     underlying: Required[str]
-    """Código do ativo do futuro. Ex.: `BGI`."""
+    """Código do ativo do futuro. Ex.: `CCM`."""
 
     side: Literal["call", "put"]
     """Filtra por `call` ou `put`. Sem o filtro, retorna os dois."""
