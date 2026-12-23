@@ -62,7 +62,8 @@ class TickersResource(SyncAPIResource):
         sort_by: Literal["symbol", "name", "close", "change", "volume", "marketCap"] | Omit = omit,
         sort_order: Literal["asc", "desc"] | Omit = omit,
         subsector: str | Omit = omit,
-        sub_type: Literal["stock", "unit", "fii", "etf", "fi-infra", "fi-agro", "fip", "fidc", "bdr"] | Omit = omit,
+        sub_type: Literal["stock", "unit", "fii", "etf", "fi-infra", "fi-agro", "fip", "fidc", "bdr", "warrant"]
+        | Omit = omit,
         type: Literal["stock", "fund", "bdr"] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -104,7 +105,8 @@ class TickersResource(SyncAPIResource):
 
           subsector: Subsetor.
 
-          sub_type: Subtipo do ativo: stock, unit, fii, etf, fi-infra, fi-agro, fip, fidc ou bdr.
+          sub_type: Subtipo do ativo: stock, unit, fii, etf, fi-infra, fi-agro, fip, fidc, bdr ou
+              warrant (bônus de subscrição).
 
           type: Tipo do ativo. Índices não entram neste filtro.
 
@@ -358,7 +360,8 @@ class AsyncTickersResource(AsyncAPIResource):
         sort_by: Literal["symbol", "name", "close", "change", "volume", "marketCap"] | Omit = omit,
         sort_order: Literal["asc", "desc"] | Omit = omit,
         subsector: str | Omit = omit,
-        sub_type: Literal["stock", "unit", "fii", "etf", "fi-infra", "fi-agro", "fip", "fidc", "bdr"] | Omit = omit,
+        sub_type: Literal["stock", "unit", "fii", "etf", "fi-infra", "fi-agro", "fip", "fidc", "bdr", "warrant"]
+        | Omit = omit,
         type: Literal["stock", "fund", "bdr"] | Omit = omit,
         # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
         # The extra values given here take precedence over values defined on the client or passed to this method.
@@ -400,7 +403,8 @@ class AsyncTickersResource(AsyncAPIResource):
 
           subsector: Subsetor.
 
-          sub_type: Subtipo do ativo: stock, unit, fii, etf, fi-infra, fi-agro, fip, fidc ou bdr.
+          sub_type: Subtipo do ativo: stock, unit, fii, etf, fi-infra, fi-agro, fip, fidc, bdr ou
+              warrant (bônus de subscrição).
 
           type: Tipo do ativo. Índices não entram neste filtro.
 

@@ -41,7 +41,10 @@ class Stock(BaseModel):
     """Subsetor."""
 
     sub_type: Optional[str] = FieldInfo(alias="subType", default=None)
-    """Subtipo do ativo: stock, unit, fii, etf, fi-infra, fi-agro, fip, fidc ou bdr."""
+    """
+    Subtipo do ativo: stock, unit, fii, etf, fi-infra, fi-agro, fip, fidc, bdr ou
+    warrant (bônus de subscrição).
+    """
 
     type: Optional[str] = None
     """Tipo do ativo."""
