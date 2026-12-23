@@ -219,7 +219,9 @@ class FundsResource(SyncAPIResource):
 
           sort_order: Ordem crescente (`asc`) ou decrescente (`desc`).
 
-          status: Situação do fundo no cadastro.
+          status: Situação do fundo no cadastro da CVM: `Em Funcionamento Normal`,
+              `Fase Pré-Operacional`, `Em Liquidação` ou `Cancelado`. Um fundo encerrado
+              aparece como `Cancelado`.
 
           symbols: Tickers separados por vírgula, até 20. Ex.: JURO11,XPCA11.
 
@@ -1357,7 +1359,9 @@ class AsyncFundsResource(AsyncAPIResource):
 
           sort_order: Ordem crescente (`asc`) ou decrescente (`desc`).
 
-          status: Situação do fundo no cadastro.
+          status: Situação do fundo no cadastro da CVM: `Em Funcionamento Normal`,
+              `Fase Pré-Operacional`, `Em Liquidação` ou `Cancelado`. Um fundo encerrado
+              aparece como `Cancelado`.
 
           symbols: Tickers separados por vírgula, até 20. Ex.: JURO11,XPCA11.
 
