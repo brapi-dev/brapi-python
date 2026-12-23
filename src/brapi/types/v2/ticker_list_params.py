@@ -10,6 +10,9 @@ __all__ = ["TickerListParams"]
 
 
 class TickerListParams(TypedDict, total=False):
+    isin: str
+    """Código ISIN completo. Traz os tickers com esse ISIN, inclusive o fracionário."""
+
     limit: int
     """Itens por página. Máximo: 2000."""
 

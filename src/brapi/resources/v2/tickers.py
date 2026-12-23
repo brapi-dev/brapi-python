@@ -54,6 +54,7 @@ class TickersResource(SyncAPIResource):
     def list(
         self,
         *,
+        isin: str | Omit = omit,
         limit: int | Omit = omit,
         page: int | Omit = omit,
         search: str | Omit = omit,
@@ -71,14 +72,14 @@ class TickersResource(SyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> TickerListResponse:
         """
-        Lista de tickers brasileiros com nome, tipo, setor, logo e um resumo da cotação:
-        ações, FIIs, ETFs, BDRs e units. Os índices vêm em `indexes`.
+        Lista de tickers brasileiros com ISIN, nome, tipo, setor, logo e um resumo da
+        cotação: ações, FIIs, ETFs, BDRs e units. Os índices vêm em `indexes`.
 
         Use para busca, autocomplete, validação de tickers e screeners.
 
-        `search` busca por parte do ticker, do nome da empresa ou de um ticker antigo. O
-        filtro `type` aceita `stock`, `fund` e `bdr`. `facets` lista os valores aceitos
-        nos filtros.
+        `search` busca por parte do ticker, do nome da empresa ou de um ticker antigo.
+        `isin` busca pelo código ISIN completo. O filtro `type` aceita `stock`, `fund` e
+        `bdr`. `facets` lista os valores aceitos nos filtros.
 
         A lista não tem opções, futuros, Tesouro Direto, criptomoedas, câmbio nem
         indicadores econômicos. Esses dados têm endpoints próprios.
@@ -87,6 +88,8 @@ class TickersResource(SyncAPIResource):
         [cotação de ações](https://brapi.dev/docs/acoes/cotacao).
 
         Args:
+          isin: Código ISIN completo. Traz os tickers com esse ISIN, inclusive o fracionário.
+
           limit: Itens por página. Máximo: 2000.
 
           page: Número da página. Começa em 1.
@@ -122,6 +125,7 @@ class TickersResource(SyncAPIResource):
                 timeout=timeout,
                 query=maybe_transform(
                     {
+                        "isin": isin,
                         "limit": limit,
                         "page": page,
                         "search": search,
@@ -346,6 +350,7 @@ class AsyncTickersResource(AsyncAPIResource):
     async def list(
         self,
         *,
+        isin: str | Omit = omit,
         limit: int | Omit = omit,
         page: int | Omit = omit,
         search: str | Omit = omit,
@@ -363,14 +368,14 @@ class AsyncTickersResource(AsyncAPIResource):
         timeout: float | httpx.Timeout | None | NotGiven = not_given,
     ) -> TickerListResponse:
         """
-        Lista de tickers brasileiros com nome, tipo, setor, logo e um resumo da cotação:
-        ações, FIIs, ETFs, BDRs e units. Os índices vêm em `indexes`.
+        Lista de tickers brasileiros com ISIN, nome, tipo, setor, logo e um resumo da
+        cotação: ações, FIIs, ETFs, BDRs e units. Os índices vêm em `indexes`.
 
         Use para busca, autocomplete, validação de tickers e screeners.
 
-        `search` busca por parte do ticker, do nome da empresa ou de um ticker antigo. O
-        filtro `type` aceita `stock`, `fund` e `bdr`. `facets` lista os valores aceitos
-        nos filtros.
+        `search` busca por parte do ticker, do nome da empresa ou de um ticker antigo.
+        `isin` busca pelo código ISIN completo. O filtro `type` aceita `stock`, `fund` e
+        `bdr`. `facets` lista os valores aceitos nos filtros.
 
         A lista não tem opções, futuros, Tesouro Direto, criptomoedas, câmbio nem
         indicadores econômicos. Esses dados têm endpoints próprios.
@@ -379,6 +384,8 @@ class AsyncTickersResource(AsyncAPIResource):
         [cotação de ações](https://brapi.dev/docs/acoes/cotacao).
 
         Args:
+          isin: Código ISIN completo. Traz os tickers com esse ISIN, inclusive o fracionário.
+
           limit: Itens por página. Máximo: 2000.
 
           page: Número da página. Começa em 1.
@@ -414,6 +421,7 @@ class AsyncTickersResource(AsyncAPIResource):
                 timeout=timeout,
                 query=await async_maybe_transform(
                     {
+                        "isin": isin,
                         "limit": limit,
                         "page": page,
                         "search": search,
