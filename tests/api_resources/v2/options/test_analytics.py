@@ -23,7 +23,7 @@ class TestAnalytics:
     @parametrize
     def test_method_retrieve(self, client: Brapi) -> None:
         analytics = client.v2.options.analytics.retrieve(
-            expiration_date="2026-12-18",
+            expiration_date="2027-12-17",
             underlying="PETR4",
         )
         assert_matches_type(AnalyticsRetrieveResponse, analytics, path=["response"])
@@ -31,9 +31,9 @@ class TestAnalytics:
     @parametrize
     def test_method_retrieve_with_all_params(self, client: Brapi) -> None:
         analytics = client.v2.options.analytics.retrieve(
-            expiration_date="2026-12-18",
+            expiration_date="2027-12-17",
             underlying="PETR4",
-            date="2026-06-01",
+            date="2026-12-22",
             limit=50,
             max_strike=0,
             min_strike=0,
@@ -44,7 +44,7 @@ class TestAnalytics:
     @parametrize
     def test_raw_response_retrieve(self, client: Brapi) -> None:
         response = client.v2.options.analytics.with_raw_response.retrieve(
-            expiration_date="2026-12-18",
+            expiration_date="2027-12-17",
             underlying="PETR4",
         )
 
@@ -56,7 +56,7 @@ class TestAnalytics:
     @parametrize
     def test_streaming_response_retrieve(self, client: Brapi) -> None:
         with client.v2.options.analytics.with_streaming_response.retrieve(
-            expiration_date="2026-12-18",
+            expiration_date="2027-12-17",
             underlying="PETR4",
         ) as response:
             assert not response.is_closed
@@ -70,28 +70,28 @@ class TestAnalytics:
     @parametrize
     def test_method_history(self, client: Brapi) -> None:
         analytics = client.v2.options.analytics.history(
-            expiration_date="2026-12-18",
-            symbol="PETRF783",
+            expiration_date="2027-12-17",
+            symbol="PETRX550",
         )
         assert_matches_type(AnalyticsHistoryResponse, analytics, path=["response"])
 
     @parametrize
     def test_method_history_with_all_params(self, client: Brapi) -> None:
         analytics = client.v2.options.analytics.history(
-            expiration_date="2026-12-18",
-            symbol="PETRF783",
-            end_date="2026-06-01",
+            expiration_date="2027-12-17",
+            symbol="PETRX550",
+            end_date="2026-12-22",
             sort_order="asc",
-            start_date="2026-05-01",
-            strike=7.29,
+            start_date="2026-12-01",
+            strike=50.59,
         )
         assert_matches_type(AnalyticsHistoryResponse, analytics, path=["response"])
 
     @parametrize
     def test_raw_response_history(self, client: Brapi) -> None:
         response = client.v2.options.analytics.with_raw_response.history(
-            expiration_date="2026-12-18",
-            symbol="PETRF783",
+            expiration_date="2027-12-17",
+            symbol="PETRX550",
         )
 
         assert response.is_closed is True
@@ -102,8 +102,8 @@ class TestAnalytics:
     @parametrize
     def test_streaming_response_history(self, client: Brapi) -> None:
         with client.v2.options.analytics.with_streaming_response.history(
-            expiration_date="2026-12-18",
-            symbol="PETRF783",
+            expiration_date="2027-12-17",
+            symbol="PETRX550",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -122,7 +122,7 @@ class TestAsyncAnalytics:
     @parametrize
     async def test_method_retrieve(self, async_client: AsyncBrapi) -> None:
         analytics = await async_client.v2.options.analytics.retrieve(
-            expiration_date="2026-12-18",
+            expiration_date="2027-12-17",
             underlying="PETR4",
         )
         assert_matches_type(AnalyticsRetrieveResponse, analytics, path=["response"])
@@ -130,9 +130,9 @@ class TestAsyncAnalytics:
     @parametrize
     async def test_method_retrieve_with_all_params(self, async_client: AsyncBrapi) -> None:
         analytics = await async_client.v2.options.analytics.retrieve(
-            expiration_date="2026-12-18",
+            expiration_date="2027-12-17",
             underlying="PETR4",
-            date="2026-06-01",
+            date="2026-12-22",
             limit=50,
             max_strike=0,
             min_strike=0,
@@ -143,7 +143,7 @@ class TestAsyncAnalytics:
     @parametrize
     async def test_raw_response_retrieve(self, async_client: AsyncBrapi) -> None:
         response = await async_client.v2.options.analytics.with_raw_response.retrieve(
-            expiration_date="2026-12-18",
+            expiration_date="2027-12-17",
             underlying="PETR4",
         )
 
@@ -155,7 +155,7 @@ class TestAsyncAnalytics:
     @parametrize
     async def test_streaming_response_retrieve(self, async_client: AsyncBrapi) -> None:
         async with async_client.v2.options.analytics.with_streaming_response.retrieve(
-            expiration_date="2026-12-18",
+            expiration_date="2027-12-17",
             underlying="PETR4",
         ) as response:
             assert not response.is_closed
@@ -169,28 +169,28 @@ class TestAsyncAnalytics:
     @parametrize
     async def test_method_history(self, async_client: AsyncBrapi) -> None:
         analytics = await async_client.v2.options.analytics.history(
-            expiration_date="2026-12-18",
-            symbol="PETRF783",
+            expiration_date="2027-12-17",
+            symbol="PETRX550",
         )
         assert_matches_type(AnalyticsHistoryResponse, analytics, path=["response"])
 
     @parametrize
     async def test_method_history_with_all_params(self, async_client: AsyncBrapi) -> None:
         analytics = await async_client.v2.options.analytics.history(
-            expiration_date="2026-12-18",
-            symbol="PETRF783",
-            end_date="2026-06-01",
+            expiration_date="2027-12-17",
+            symbol="PETRX550",
+            end_date="2026-12-22",
             sort_order="asc",
-            start_date="2026-05-01",
-            strike=7.29,
+            start_date="2026-12-01",
+            strike=50.59,
         )
         assert_matches_type(AnalyticsHistoryResponse, analytics, path=["response"])
 
     @parametrize
     async def test_raw_response_history(self, async_client: AsyncBrapi) -> None:
         response = await async_client.v2.options.analytics.with_raw_response.history(
-            expiration_date="2026-12-18",
-            symbol="PETRF783",
+            expiration_date="2027-12-17",
+            symbol="PETRX550",
         )
 
         assert response.is_closed is True
@@ -201,8 +201,8 @@ class TestAsyncAnalytics:
     @parametrize
     async def test_streaming_response_history(self, async_client: AsyncBrapi) -> None:
         async with async_client.v2.options.analytics.with_streaming_response.history(
-            expiration_date="2026-12-18",
-            symbol="PETRF783",
+            expiration_date="2027-12-17",
+            symbol="PETRX550",
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"

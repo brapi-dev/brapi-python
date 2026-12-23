@@ -43,7 +43,7 @@ class OptionSeries(BaseModel):
     """Preço de exercício da opção."""
 
     symbol: str
-    """Código da série de opção. Ex.: PETRF783."""
+    """Código da série de opção. Ex.: PETRX550."""
 
     underlying_symbol: Optional[str] = FieldInfo(alias="underlyingSymbol", default=None)
     """Ativo subjacente da opção. Ex.: PETR4."""
