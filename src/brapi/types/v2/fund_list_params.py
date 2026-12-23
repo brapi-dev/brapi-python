@@ -39,7 +39,11 @@ class FundListParams(TypedDict, total=False):
     """Ordem crescente (`asc`) ou decrescente (`desc`)."""
 
     status: str
-    """Situação do fundo no cadastro."""
+    """
+    Situação do fundo no cadastro da CVM: `Em Funcionamento Normal`,
+    `Fase Pré-Operacional`, `Em Liquidação` ou `Cancelado`. Um fundo encerrado
+    aparece como `Cancelado`.
+    """
 
     symbols: str
     """Tickers separados por vírgula, até 20. Ex.: JURO11,XPCA11."""
