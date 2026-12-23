@@ -11,7 +11,7 @@ __all__ = ["OptionExpirationsParams"]
 
 class OptionExpirationsParams(TypedDict, total=False):
     underlying: Required[str]
-    """Código do ativo do futuro. Ex.: `BGI`, `ICF`."""
+    """Código do ativo do futuro. Ex.: `CCM`, `ICF`."""
 
     include_expired: Annotated[Literal["true", "false"], PropertyInfo(alias="includeExpired")]
     """`true` inclui vencimentos passados. Padrão: `false`, só vencimentos futuros."""

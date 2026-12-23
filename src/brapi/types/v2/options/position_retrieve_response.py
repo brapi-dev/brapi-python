@@ -104,7 +104,7 @@ class Position(BaseModel):
     """Preço de exercício da opção."""
 
     symbol: str
-    """Código da série de opção. Ex.: PETRF783."""
+    """Código da série de opção. Ex.: PETRX550."""
 
     total_position_quantity: Optional[float] = FieldInfo(alias="totalPositionQuantity", default=None)
     """Total de contratos em posição.
