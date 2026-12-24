@@ -32,9 +32,9 @@ class Result(BaseModel):
     """Ticker atual. Use este nas próximas consultas."""
 
     conversion_ratio: Optional[float] = FieldInfo(alias="conversionRatio", default=None)
-    """Quantidade de ações novas por ação antiga.
+    """Quantidade de ações ou cotas novas para cada antiga.
 
-    Presente quando houve conversão de ações.
+    É 1 quando só o código mudou. Ausente quando a proporção não foi confirmada.
     """
 
 
