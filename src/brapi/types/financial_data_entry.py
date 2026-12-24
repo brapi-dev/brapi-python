@@ -106,6 +106,13 @@ class FinancialDataEntry(BaseModel):
     updated_at: Optional[str] = FieldInfo(alias="updatedAt", default=None)
     """Data de atualização"""
 
+    end_date: Optional[str] = FieldInfo(alias="endDate", default=None)
+    """Fim do último trimestre incluído nos valores de 12 meses, em AAAA-MM-DD.
+
+    É também a data do balanço usado. Nas séries históricas, é a data de cada
+    período.
+    """
+
     net_debt_to_ebitda: Optional[float] = FieldInfo(alias="netDebtToEbitda", default=None)
     """
     Dívida líquida/EBITDA: dívida bruta − caixa e aplicações de curto prazo,
