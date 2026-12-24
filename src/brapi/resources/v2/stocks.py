@@ -954,6 +954,11 @@ class StocksResource(SyncAPIResource):
         econômico (`sector`), subsetor (`subsector`) e segmento (`segment`). Vem `null`
         em empresas sem classificação na B3.
 
+        A B3 não classifica quase nenhum BDR. Por isso, `bdrClassification` traz o
+        setor, o subsetor e o segmento da empresa por trás do BDR, com os nomes da B3. É
+        uma classificação da brapi, não oficial. Vem `null` em BDRs de ETF e nos outros
+        ativos.
+
         Esses dados quase não mudam. Guarde a resposta e consulte de novo poucas vezes.
 
         Args:
@@ -2786,6 +2791,11 @@ class AsyncStocksResource(AsyncAPIResource):
         `b3Classification` é a classificação setorial da B3, em português: setor
         econômico (`sector`), subsetor (`subsector`) e segmento (`segment`). Vem `null`
         em empresas sem classificação na B3.
+
+        A B3 não classifica quase nenhum BDR. Por isso, `bdrClassification` traz o
+        setor, o subsetor e o segmento da empresa por trás do BDR, com os nomes da B3. É
+        uma classificação da brapi, não oficial. Vem `null` em BDRs de ETF e nos outros
+        ativos.
 
         Esses dados quase não mudam. Guarde a resposta e consulte de novo poucas vezes.
 
