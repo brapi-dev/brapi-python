@@ -8,7 +8,16 @@ from pydantic import Field as FieldInfo
 
 from ..._models import BaseModel
 
-__all__ = ["TickerListResponse", "Facets", "Index", "Pagination", "Result", "ResultB3Classification", "ResultQuote"]
+__all__ = [
+    "TickerListResponse",
+    "Facets",
+    "Index",
+    "Pagination",
+    "Result",
+    "ResultB3Classification",
+    "ResultBdrClassification",
+    "ResultQuote",
+]
 
 
 class Facets(BaseModel):
@@ -63,6 +72,22 @@ class ResultB3Classification(BaseModel):
     """Subsetor."""
 
 
+class ResultBdrClassification(BaseModel):
+    """Setor da empresa por trás do BDR, com os nomes da B3.
+
+    É uma classificação da brapi, não oficial, porque a B3 não classifica quase nenhum BDR. Vem `null` em BDRs de ETF e nos outros ativos.
+    """
+
+    sector: str
+    """Setor econômico."""
+
+    segment: str
+    """Segmento."""
+
+    subsector: str
+    """Subsetor."""
+
+
 class ResultQuote(BaseModel):
     change_percent: Optional[float] = FieldInfo(alias="changePercent", default=None)
     """Variação no dia, em porcentagem."""
@@ -85,6 +110,13 @@ class Result(BaseModel):
     """Classificação setorial da B3, em português.
 
     Vem `null` em fundos, ETFs e empresas sem classificação na B3.
+    """
+
+    bdr_classification: Optional[ResultBdrClassification] = FieldInfo(alias="bdrClassification", default=None)
+    """Setor da empresa por trás do BDR, com os nomes da B3.
+
+    É uma classificação da brapi, não oficial, porque a B3 não classifica quase
+    nenhum BDR. Vem `null` em BDRs de ETF e nos outros ativos.
     """
 
     bdr_ratio: Optional[float] = FieldInfo(alias="bdrRatio", default=None)
