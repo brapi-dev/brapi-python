@@ -14,6 +14,7 @@ __all__ = [
     "Result",
     "ResultFundScreenerItem",
     "ResultFundScreenerItemB3Classification",
+    "ResultFundScreenerItemBdrClassification",
     "ResultFundScreenerItemFund",
     "ResultFundScreenerItemMetrics",
     "ResultFundScreenerItemQuote",
@@ -38,6 +39,22 @@ class ResultFundScreenerItemB3Classification(BaseModel):
     """Classificação setorial da B3, em português.
 
     Vem `null` em fundos, ETFs e empresas sem classificação na B3.
+    """
+
+    sector: str
+    """Setor econômico."""
+
+    segment: str
+    """Segmento."""
+
+    subsector: str
+    """Subsetor."""
+
+
+class ResultFundScreenerItemBdrClassification(BaseModel):
+    """Setor da empresa por trás do BDR, com os nomes da B3.
+
+    É uma classificação da brapi, não oficial, porque a B3 não classifica quase nenhum BDR. Vem `null` em BDRs de ETF e nos outros ativos.
     """
 
     sector: str
@@ -202,6 +219,15 @@ class ResultFundScreenerItem(BaseModel):
     """Classificação setorial da B3, em português.
 
     Vem `null` em fundos, ETFs e empresas sem classificação na B3.
+    """
+
+    bdr_classification: Optional[ResultFundScreenerItemBdrClassification] = FieldInfo(
+        alias="bdrClassification", default=None
+    )
+    """Setor da empresa por trás do BDR, com os nomes da B3.
+
+    É uma classificação da brapi, não oficial, porque a B3 não classifica quase
+    nenhum BDR. Vem `null` em BDRs de ETF e nos outros ativos.
     """
 
     bdr_ratio: Optional[float] = FieldInfo(alias="bdrRatio", default=None)
