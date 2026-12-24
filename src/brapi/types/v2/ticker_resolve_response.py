@@ -16,7 +16,11 @@ class Result(BaseModel):
     """`true` quando o ticker enviado foi trocado pelo ticker atual."""
 
     effective_date: Optional[str] = FieldInfo(alias="effectiveDate", default=None)
-    """Data de início da negociação do novo ticker. Nulo quando não há mudança."""
+    """Data de início da negociação do novo ticker.
+
+    Na incorporação de um fundo, é a data de entrega das cotas novas. Nulo quando
+    não há mudança.
+    """
 
     requested_symbol: str = FieldInfo(alias="requestedSymbol")
     """Ticker enviado na requisição."""

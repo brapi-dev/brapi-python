@@ -223,8 +223,8 @@ class TickersResource(SyncAPIResource):
 
         `conversionRatio` traz a quantidade de ações ou cotas novas para cada antiga. O
         valor é 1 quando só o código mudou, e o campo não aparece quando a proporção não
-        foi confirmada. Nas conversões de ações, o histórico de cada classe permanece
-        separado.
+        foi confirmada. Nas conversões de ações e nas incorporações de fundos, o
+        histórico de cada ticker permanece separado.
 
         Use para explicar por que um ticker antigo leva a outro e para corrigir séries
         salvas com o ticker antigo.
@@ -298,9 +298,10 @@ class TickersResource(SyncAPIResource):
         renome conhecido e `unknown` quando o ticker não está na lista de tickers da
         brapi.
 
-        Conversões também retornam `renamed`. Nelas, use o ticker original para
-        consultar o histórico. `conversionRatio` informa a quantidade de ações ou cotas
-        novas para cada antiga, e é 1 quando só o código mudou.
+        Conversões de ações e incorporações de fundos também retornam `renamed`. Nelas,
+        use o ticker original para consultar o histórico. `conversionRatio` informa a
+        quantidade de ações ou cotas novas para cada antiga, e é 1 quando só o código
+        mudou.
 
         Para saber quais dados existem para cada ticker, use a
         [cobertura por ticker](https://brapi.dev/docs/tickers/cobertura).
@@ -528,8 +529,8 @@ class AsyncTickersResource(AsyncAPIResource):
 
         `conversionRatio` traz a quantidade de ações ou cotas novas para cada antiga. O
         valor é 1 quando só o código mudou, e o campo não aparece quando a proporção não
-        foi confirmada. Nas conversões de ações, o histórico de cada classe permanece
-        separado.
+        foi confirmada. Nas conversões de ações e nas incorporações de fundos, o
+        histórico de cada ticker permanece separado.
 
         Use para explicar por que um ticker antigo leva a outro e para corrigir séries
         salvas com o ticker antigo.
@@ -603,9 +604,10 @@ class AsyncTickersResource(AsyncAPIResource):
         renome conhecido e `unknown` quando o ticker não está na lista de tickers da
         brapi.
 
-        Conversões também retornam `renamed`. Nelas, use o ticker original para
-        consultar o histórico. `conversionRatio` informa a quantidade de ações ou cotas
-        novas para cada antiga, e é 1 quando só o código mudou.
+        Conversões de ações e incorporações de fundos também retornam `renamed`. Nelas,
+        use o ticker original para consultar o histórico. `conversionRatio` informa a
+        quantidade de ações ou cotas novas para cada antiga, e é 1 quando só o código
+        mudou.
 
         Para saber quais dados existem para cada ticker, use a
         [cobertura por ticker](https://brapi.dev/docs/tickers/cobertura).
