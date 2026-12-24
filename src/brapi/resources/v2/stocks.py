@@ -482,6 +482,10 @@ class StocksResource(SyncAPIResource):
         O padrão `mode=current` traz os últimos 12 meses. `mode=history` traz a série
         anual ou trimestral, conforme `period`, filtrada por `startDate` e `endDate`.
 
+        Em `mode=current`, `endDate` é o fim do último trimestre incluído nos 12 meses.
+        Compare com a data das demonstrações para saber se um balanço novo já entrou nos
+        valores.
+
         `returnOnInvestedCapital` (ROIC) é o EBIT dos últimos 4 trimestres × (1 − 34%),
         dividido pelo capital investido: patrimônio líquido + dívida bruta − caixa e
         aplicações de curto prazo. Ele vem `null` para bancos e seguradoras, quando o
@@ -2319,6 +2323,10 @@ class AsyncStocksResource(AsyncAPIResource):
 
         O padrão `mode=current` traz os últimos 12 meses. `mode=history` traz a série
         anual ou trimestral, conforme `period`, filtrada por `startDate` e `endDate`.
+
+        Em `mode=current`, `endDate` é o fim do último trimestre incluído nos 12 meses.
+        Compare com a data das demonstrações para saber se um balanço novo já entrou nos
+        valores.
 
         `returnOnInvestedCapital` (ROIC) é o EBIT dos últimos 4 trimestres × (1 − 34%),
         dividido pelo capital investido: patrimônio líquido + dívida bruta − caixa e
