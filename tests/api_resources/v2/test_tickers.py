@@ -30,6 +30,7 @@ class TestTickers:
     @parametrize
     def test_method_list_with_all_params(self, client: Brapi) -> None:
         ticker = client.v2.tickers.list(
+            bdr_type="reit",
             isin="BRPETRACNPR6",
             limit=20,
             page=1,
@@ -174,6 +175,7 @@ class TestAsyncTickers:
     @parametrize
     async def test_method_list_with_all_params(self, async_client: AsyncBrapi) -> None:
         ticker = await async_client.v2.tickers.list(
+            bdr_type="reit",
             isin="BRPETRACNPR6",
             limit=20,
             page=1,

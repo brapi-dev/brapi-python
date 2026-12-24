@@ -54,6 +54,7 @@ class TickersResource(SyncAPIResource):
     def list(
         self,
         *,
+        bdr_type: Literal["stock", "reit", "etf"] | Omit = omit,
         isin: str | Omit = omit,
         limit: int | Omit = omit,
         page: int | Omit = omit,
@@ -89,6 +90,8 @@ class TickersResource(SyncAPIResource):
         [cotação de ações](https://brapi.dev/docs/acoes/cotacao).
 
         Args:
+          bdr_type: Tipo do BDR: `stock` (ações), `reit` (REITs) ou `etf` (ETFs). Traz só BDRs.
+
           isin: Código ISIN completo. Traz os tickers com esse ISIN, inclusive o fracionário.
 
           limit: Itens por página. Máximo: 2000.
@@ -127,6 +130,7 @@ class TickersResource(SyncAPIResource):
                 timeout=timeout,
                 query=maybe_transform(
                     {
+                        "bdr_type": bdr_type,
                         "isin": isin,
                         "limit": limit,
                         "page": page,
@@ -352,6 +356,7 @@ class AsyncTickersResource(AsyncAPIResource):
     async def list(
         self,
         *,
+        bdr_type: Literal["stock", "reit", "etf"] | Omit = omit,
         isin: str | Omit = omit,
         limit: int | Omit = omit,
         page: int | Omit = omit,
@@ -387,6 +392,8 @@ class AsyncTickersResource(AsyncAPIResource):
         [cotação de ações](https://brapi.dev/docs/acoes/cotacao).
 
         Args:
+          bdr_type: Tipo do BDR: `stock` (ações), `reit` (REITs) ou `etf` (ETFs). Traz só BDRs.
+
           isin: Código ISIN completo. Traz os tickers com esse ISIN, inclusive o fracionário.
 
           limit: Itens por página. Máximo: 2000.
@@ -425,6 +432,7 @@ class AsyncTickersResource(AsyncAPIResource):
                 timeout=timeout,
                 query=await async_maybe_transform(
                     {
+                        "bdr_type": bdr_type,
                         "isin": isin,
                         "limit": limit,
                         "page": page,
