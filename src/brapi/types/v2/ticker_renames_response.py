@@ -15,7 +15,10 @@ class Result(BaseModel):
     """Ticker atual. Se o ativo mudou de ticker mais de uma vez, é o último."""
 
     effective_date: str = FieldInfo(alias="effectiveDate")
-    """Data de início da negociação do novo ticker no formato YYYY-MM-DD."""
+    """Data de início da negociação do novo ticker no formato YYYY-MM-DD.
+
+    Na incorporação de um fundo, é a data de entrega das cotas novas.
+    """
 
     new_symbol: str = FieldInfo(alias="newSymbol")
     """Ticker novo divulgado no evento."""
