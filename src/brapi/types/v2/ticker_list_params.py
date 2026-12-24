@@ -10,6 +10,9 @@ __all__ = ["TickerListParams"]
 
 
 class TickerListParams(TypedDict, total=False):
+    bdr_type: Annotated[Literal["stock", "reit", "etf"], PropertyInfo(alias="bdrType")]
+    """Tipo do BDR: `stock` (ações), `reit` (REITs) ou `etf` (ETFs). Traz só BDRs."""
+
     isin: str
     """Código ISIN completo. Traz os tickers com esse ISIN, inclusive o fracionário."""
 
