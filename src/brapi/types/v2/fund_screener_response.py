@@ -211,6 +211,12 @@ class ResultFundScreenerItem(BaseModel):
     ativos e nos BDRs sem paridade confirmada.
     """
 
+    bdr_type: Optional[Literal["stock", "reit", "etf"]] = FieldInfo(alias="bdrType", default=None)
+    """O que o BDR representa: `stock` (ações), `reit` (REITs) ou `etf` (ETFs).
+
+    Vem `null` nos outros ativos.
+    """
+
     currency: Literal["BRL"]
     """Moeda."""
 
