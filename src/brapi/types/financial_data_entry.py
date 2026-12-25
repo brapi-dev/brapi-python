@@ -106,6 +106,25 @@ class FinancialDataEntry(BaseModel):
     updated_at: Optional[str] = FieldInfo(alias="updatedAt", default=None)
     """Data de atualização"""
 
+    basel_ratio: Optional[float] = FieldInfo(alias="baselRatio", default=None)
+    """Índice de Basileia do conglomerado prudencial do banco, em fração (0.15 = 15%).
+
+    Só em `/api/v2/stocks/financial-data` com `mode=current`. `null` para empresas
+    que não são bancos.
+    """
+
+    capital_ratios_date: Optional[str] = FieldInfo(alias="capitalRatiosDate", default=None)
+    """Fim do trimestre dos índices de capital, em AAAA-MM-DD.
+
+    Pode ser anterior a `endDate`. `null` para empresas que não são bancos.
+    """
+
+    common_equity_tier1_ratio: Optional[float] = FieldInfo(alias="commonEquityTier1Ratio", default=None)
+    """Índice de Capital Principal do banco, em fração.
+
+    `null` para empresas que não são bancos.
+    """
+
     end_date: Optional[str] = FieldInfo(alias="endDate", default=None)
     """Fim do último trimestre incluído nos valores de 12 meses, em AAAA-MM-DD.
 
@@ -136,4 +155,10 @@ class FinancialDataEntry(BaseModel):
     líquido + dívida bruta − caixa e aplicações de curto prazo. `null` para bancos e
     seguradoras, sem algum dado, com capital investido zero ou negativo, ou, nos
     valores atuais, quando o último balanço tem mais de 16 meses.
+    """
+
+    tier1_ratio: Optional[float] = FieldInfo(alias="tier1Ratio", default=None)
+    """Índice de Capital Nível I do banco, em fração.
+
+    `null` para empresas que não são bancos.
     """
