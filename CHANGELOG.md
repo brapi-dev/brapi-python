@@ -1,5 +1,58 @@
 # Changelog
 
+## [1.16.0](https://github.com/brapi-dev/brapi-python/compare/v1.15.1...v1.16.0) (2026-12-25)
+
+
+### Features
+
+* **api:** add ROIC and EV/EBIT computed from stored indicators ([6f378e4](https://github.com/brapi-dev/brapi-python/commit/6f378e4dc8c06ea17d40dedfc20b96df18e68a14))
+* **api:** add the Basel ratios of banks to financial data ([e2bd0e2](https://github.com/brapi-dev/brapi-python/commit/e2bd0e22c10c1ccc788b18c3d4bba7e103738b6b))
+* **api:** add the end date of the 12-month financial data ([40e7044](https://github.com/brapi-dev/brapi-python/commit/40e70449047d9f345ee02bf7d6b54e5e8ab11360))
+* **api:** B3 trading calendar, market status and technical indicators ([a3bd500](https://github.com/brapi-dev/brapi-python/commit/a3bd5006356c86f4bdbec5bd241539d261360e18))
+* **api:** classify the companies behind BDRs by sector ([3a06180](https://github.com/brapi-dev/brapi-python/commit/3a0618057f9261196b5065e98637c4cc5e0128ef))
+* **api:** filter news by update time ([71da97f](https://github.com/brapi-dev/brapi-python/commit/71da97f83a00717c384b9fa2a19ba6a34fd103fa))
+* **api:** give the conversion ratio of pure ticker changes ([1365f99](https://github.com/brapi-dev/brapi-python/commit/1365f9991a500183fa4e43982d589153a34ea826))
+* **api:** list the IRDM11 and RBRF11 fund mergers in ticker renames ([3ca6f2a](https://github.com/brapi-dev/brapi-python/commit/3ca6f2abab0b482c082cbe4cf018dd7a00152f94))
+* **api:** one-time Pro trial requests for free accounts ([254ab2c](https://github.com/brapi-dev/brapi-python/commit/254ab2cc495f73a883fc6734a4e169ce678233ec))
+* **api:** return the B3 sector classification ([ab41db3](https://github.com/brapi-dev/brapi-python/commit/ab41db3e66fc0cb9f9b4a03dcb76fec4b77b6c56))
+* **api:** return the BDR ratio as a number ([1540d1e](https://github.com/brapi-dev/brapi-python/commit/1540d1ef2779c8b68553442ddacd8e74add5f730))
+* **api:** return the ISIN in the ticker list and find tickers by ISIN ([ed6ccd0](https://github.com/brapi-dev/brapi-python/commit/ed6ccd009a6754dee9ae19e3329fb0cce00ec26a))
+* **api:** tell if a BDR is of shares, a REIT or an ETF ([1dfd0ee](https://github.com/brapi-dev/brapi-python/commit/1dfd0eeb04f4a4555dca101ef563afd35ad98f91))
+* **bulk:** full-history files for yearly Pro and Business ([f0ee7d7](https://github.com/brapi-dev/brapi-python/commit/f0ee7d78fc189ff187950ee019f8900aa3eb8299))
+* **bulk:** list the full-history file endpoints in the API spec ([3caf5f0](https://github.com/brapi-dev/brapi-python/commit/3caf5f02c480e4e9816df9176d77cb3138595785))
+* **cash-flow:** CAPEX from CVM investing line names ([b579c26](https://github.com/brapi-dev/brapi-python/commit/b579c2667c5a14e3ff7761bef9caa345aae44dfd))
+* **dividends:** return B3 subscription rights in dividends subscriptions ([8685378](https://github.com/brapi-dev/brapi-python/commit/86853780921e2ab0fee4f32c87761948d7b53cc3))
+* **indexes:** IFIX and B3 index daily history from B3 ([f9daba2](https://github.com/brapi-dev/brapi-python/commit/f9daba27546144068ae6e814c256e5488bc4c204))
+* open derivatives of every listed company, from the notes of the annual statements ([7110038](https://github.com/brapi-dev/brapi-python/commit/711003883f74817c2c49a4bfb4c9f010fa3c0876))
+* **plans:** put the Business plan on sale ([312bc66](https://github.com/brapi-dev/brapi-python/commit/312bc667ad9c4358ea367df15489224217453d82))
+
+
+### Bug Fixes
+
+* **api:** add the missing fields to the related news example ([1159524](https://github.com/brapi-dev/brapi-python/commit/11595244fa7b02185e162788693c190512a3820f))
+* **api:** fill the equity split for industrial balance sheets ([d177264](https://github.com/brapi-dev/brapi-python/commit/d1772640e923800bbb1eb52799258001232a4c52))
+* **api:** report price history for delisted tickers in coverage ([c8c2b87](https://github.com/brapi-dev/brapi-python/commit/c8c2b875f0b603d0da89f028483028dfc18ccf99))
+* **api:** say what cleanEbit and cleanEbitda hold ([eaed713](https://github.com/brapi-dev/brapi-python/commit/eaed7132ae840d695941d8f9929855602ea07b47))
+* **api:** tell a stock without payouts from an unknown ticker ([101699c](https://github.com/brapi-dev/brapi-python/commit/101699c56001f7e291c1253492cacccb6476e3a3))
+* **etl:** drop supplier and loan splits filed as zero under a total ([2f9d071](https://github.com/brapi-dev/brapi-python/commit/2f9d0716c267ec1cf591df01c7056874c735fcb2))
+* **etl:** set the status of closed funds from the CVM fund registry ([e17e0f2](https://github.com/brapi-dev/brapi-python/commit/e17e0f2d8cb9b17c79521119e70ae0c22f3dc537))
+* type subscription warrants as warrant, not stock ([5b4fe64](https://github.com/brapi-dev/brapi-python/commit/5b4fe64be600a378489a664f7e55ddb48235b744))
+
+
+### Chores
+
+* **package:** add PyPI keywords ([#27](https://github.com/brapi-dev/brapi-python/issues/27)) ([5d320df](https://github.com/brapi-dev/brapi-python/commit/5d320dfd50f8b0b33c233e85d6d2d60c0b4ead20))
+
+
+### Documentation
+
+* **api:** explain the price and yield rules of stock statistics ([3db16b4](https://github.com/brapi-dev/brapi-python/commit/3db16b4b6f11f80f326a26da6063295439582a0a))
+* **api:** point FII dividends docs to the quote route for splits and subscriptions ([c85cd56](https://github.com/brapi-dev/brapi-python/commit/c85cd56f2b5cde3ceb3fae6fa12beb2c35cd5302))
+* **api:** replace expired option examples with contracts that return data ([0edec6b](https://github.com/brapi-dev/brapi-python/commit/0edec6b1c63983e403cdd1b50382148fc1baa013))
+* **api:** say that dividends subscriptions is always empty ([1c28a6d](https://github.com/brapi-dev/brapi-python/commit/1c28a6dbe48a419f2271724b2b4202bcc48dd667))
+* **api:** say that revenue-sources lookThrough covers ETFs ([f7c920e](https://github.com/brapi-dev/brapi-python/commit/f7c920e787da27f2364ecf02b462f6ef14d5c35e))
+* **api:** say when the PTAX stops and that updatedAtDate is UTC ([f49465a](https://github.com/brapi-dev/brapi-python/commit/f49465a4d17d2fe6cb35d2df60fcdef36425a2e1))
+
 ## [1.15.1](https://github.com/brapi-dev/brapi-python/compare/v1.15.0...v1.15.1) (2026-11-26)
 
 
