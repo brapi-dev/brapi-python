@@ -500,6 +500,13 @@ class StocksResource(SyncAPIResource):
         patrimônio líquido é zero ou negativo, quando falta algum dado, ou, em
         `mode=current`, quando o último balanço tem mais de 16 meses.
 
+        Para bancos, `mode=current` traz também o Índice de Basileia (`baselRatio`), o
+        Índice de Capital Nível I (`tier1Ratio`) e o Índice de Capital Principal
+        (`commonEquityTier1Ratio`), em fração (0.15 = 15%). São os valores do
+        conglomerado prudencial no último trimestre publicado pelo Banco Central, na
+        data de `capitalRatiosDate`. Eles vêm `null` para empresas que não são bancos ou
+        quando o Banco Central não publicou o valor.
+
         Para as linhas completas, use
         [balanço patrimonial](https://brapi.dev/docs/acoes/balanco-patrimonial),
         [DRE](https://brapi.dev/docs/acoes/dre) e
@@ -2347,6 +2354,13 @@ class AsyncStocksResource(AsyncAPIResource):
         dívida. Eles vêm `null` para bancos e seguradoras, quando o EBITDA ou o
         patrimônio líquido é zero ou negativo, quando falta algum dado, ou, em
         `mode=current`, quando o último balanço tem mais de 16 meses.
+
+        Para bancos, `mode=current` traz também o Índice de Basileia (`baselRatio`), o
+        Índice de Capital Nível I (`tier1Ratio`) e o Índice de Capital Principal
+        (`commonEquityTier1Ratio`), em fração (0.15 = 15%). São os valores do
+        conglomerado prudencial no último trimestre publicado pelo Banco Central, na
+        data de `capitalRatiosDate`. Eles vêm `null` para empresas que não são bancos ou
+        quando o Banco Central não publicou o valor.
 
         Para as linhas completas, use
         [balanço patrimonial](https://brapi.dev/docs/acoes/balanco-patrimonial),
