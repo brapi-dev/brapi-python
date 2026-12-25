@@ -20,6 +20,7 @@ from brapi.types.v2 import (
     StockHistoricalResponse,
     StockStatisticsResponse,
     StockValueAddedResponse,
+    StockDerivativesResponse,
     StockBalanceSheetResponse,
     StockShareholdersResponse,
     StockFinancialDataResponse,
@@ -115,6 +116,46 @@ class TestStocks:
 
             stock = response.parse()
             assert_matches_type(StockCashFlowResponse, stock, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    def test_method_derivatives(self, client: Brapi) -> None:
+        stock = client.v2.stocks.derivatives(
+            symbols="PETR4",
+        )
+        assert_matches_type(StockDerivativesResponse, stock, path=["response"])
+
+    @parametrize
+    def test_method_derivatives_with_all_params(self, client: Brapi) -> None:
+        stock = client.v2.stocks.derivatives(
+            symbols="PETR4",
+            end_year=2025,
+            start_year=2025,
+        )
+        assert_matches_type(StockDerivativesResponse, stock, path=["response"])
+
+    @parametrize
+    def test_raw_response_derivatives(self, client: Brapi) -> None:
+        response = client.v2.stocks.with_raw_response.derivatives(
+            symbols="PETR4",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        stock = response.parse()
+        assert_matches_type(StockDerivativesResponse, stock, path=["response"])
+
+    @parametrize
+    def test_streaming_response_derivatives(self, client: Brapi) -> None:
+        with client.v2.stocks.with_streaming_response.derivatives(
+            symbols="PETR4",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            stock = response.parse()
+            assert_matches_type(StockDerivativesResponse, stock, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 
@@ -864,6 +905,46 @@ class TestAsyncStocks:
 
             stock = await response.parse()
             assert_matches_type(StockCashFlowResponse, stock, path=["response"])
+
+        assert cast(Any, response.is_closed) is True
+
+    @parametrize
+    async def test_method_derivatives(self, async_client: AsyncBrapi) -> None:
+        stock = await async_client.v2.stocks.derivatives(
+            symbols="PETR4",
+        )
+        assert_matches_type(StockDerivativesResponse, stock, path=["response"])
+
+    @parametrize
+    async def test_method_derivatives_with_all_params(self, async_client: AsyncBrapi) -> None:
+        stock = await async_client.v2.stocks.derivatives(
+            symbols="PETR4",
+            end_year=2025,
+            start_year=2025,
+        )
+        assert_matches_type(StockDerivativesResponse, stock, path=["response"])
+
+    @parametrize
+    async def test_raw_response_derivatives(self, async_client: AsyncBrapi) -> None:
+        response = await async_client.v2.stocks.with_raw_response.derivatives(
+            symbols="PETR4",
+        )
+
+        assert response.is_closed is True
+        assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+        stock = await response.parse()
+        assert_matches_type(StockDerivativesResponse, stock, path=["response"])
+
+    @parametrize
+    async def test_streaming_response_derivatives(self, async_client: AsyncBrapi) -> None:
+        async with async_client.v2.stocks.with_streaming_response.derivatives(
+            symbols="PETR4",
+        ) as response:
+            assert not response.is_closed
+            assert response.http_request.headers.get("X-Stainless-Lang") == "python"
+
+            stock = await response.parse()
+            assert_matches_type(StockDerivativesResponse, stock, path=["response"])
 
         assert cast(Any, response.is_closed) is True
 

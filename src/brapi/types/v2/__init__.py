@@ -101,6 +101,7 @@ from .macro_series_observation import MacroSeriesObservation as MacroSeriesObser
 from .market_calendar_response import MarketCalendarResponse as MarketCalendarResponse
 from .option_historical_params import OptionHistoricalParams as OptionHistoricalParams
 from .stock_cash_flow_response import StockCashFlowResponse as StockCashFlowResponse
+from .stock_derivatives_params import StockDerivativesParams as StockDerivativesParams
 from .stock_dividends_response import StockDividendsResponse as StockDividendsResponse
 from .stock_value_added_params import StockValueAddedParams as StockValueAddedParams
 from .ticker_coverage_response import TickerCoverageResponse as TickerCoverageResponse
@@ -121,6 +122,7 @@ from .macro_series_alias_warning import MacroSeriesAliasWarning as MacroSeriesAl
 from .option_historical_response import OptionHistoricalResponse as OptionHistoricalResponse
 from .prime_rate_retrieve_params import PrimeRateRetrieveParams as PrimeRateRetrieveParams
 from .stock_balance_sheet_params import StockBalanceSheetParams as StockBalanceSheetParams
+from .stock_derivatives_response import StockDerivativesResponse as StockDerivativesResponse
 from .stock_value_added_response import StockValueAddedResponse as StockValueAddedResponse
 from .fii_annual_reports_response import FiiAnnualReportsResponse as FiiAnnualReportsResponse
 from .inflation_retrieve_response import InflationRetrieveResponse as InflationRetrieveResponse
