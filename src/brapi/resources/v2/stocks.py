@@ -20,6 +20,7 @@ from ...types.v2 import (
     stock_dividends_params,
     stock_historical_params,
     stock_statistics_params,
+    stock_derivatives_params,
     stock_value_added_params,
     stock_shareholders_params,
     stock_balance_sheet_params,
@@ -46,6 +47,7 @@ from ...types.v2.stock_cash_flow_response import StockCashFlowResponse
 from ...types.v2.stock_dividends_response import StockDividendsResponse
 from ...types.v2.stock_historical_response import StockHistoricalResponse
 from ...types.v2.stock_statistics_response import StockStatisticsResponse
+from ...types.v2.stock_derivatives_response import StockDerivativesResponse
 from ...types.v2.stock_value_added_response import StockValueAddedResponse
 from ...types.v2.stock_shareholders_response import StockShareholdersResponse
 from ...types.v2.stock_balance_sheet_response import StockBalanceSheetResponse
@@ -251,6 +253,74 @@ class StocksResource(SyncAPIResource):
                 ),
             ),
             cast_to=StockCashFlowResponse,
+        )
+
+    def derivatives(
+        self,
+        *,
+        symbols: str,
+        end_year: int | Omit = omit,
+        start_year: int | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> StockDerivativesResponse:
+        """
+        Contratos de derivativos que cada empresa tinha em aberto no fim do exercício:
+        swaps, termos, opções e futuros usados para proteger a empresa de câmbio, juros,
+        inflação e preço de mercadorias.
+
+        Cada contrato traz o valor nocional, o valor justo em R$, o tipo de risco e a
+        página do relatório onde está o número.
+
+        Os valores vêm das notas explicativas das demonstrações anuais entregues à CVM,
+        a partir de 2022. Só aparecem os relatórios em que a soma dos contratos confere
+        com o balanço ou com o total da própria nota. Os outros ficam com `status` igual
+        a `under_review`.
+
+        O nível de detalhe é o que a empresa publica: algumas listam cada contrato,
+        outras só o total por tipo.
+
+        Estes são os derivativos da própria empresa. Para opções e futuros negociados na
+        B3, use os endpoints de opções e de futuros.
+
+        Plano Pro. PETR4, MGLU3, VALE3 e ITUB4 permitem testes gratuitos, sem token.
+
+        Args:
+          symbols: Tickers separados por vírgula. Máximo de 20.
+
+          end_year: Último exercício social. Padrão: o mais recente disponível.
+
+          start_year: Primeiro exercício social. Padrão: o mais antigo disponível.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        return self._get(
+            "/api/v2/stocks/derivatives",
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=maybe_transform(
+                    {
+                        "symbols": symbols,
+                        "end_year": end_year,
+                        "start_year": start_year,
+                    },
+                    stock_derivatives_params.StockDerivativesParams,
+                ),
+            ),
+            cast_to=StockDerivativesResponse,
         )
 
     def dividends(
@@ -2108,6 +2178,74 @@ class AsyncStocksResource(AsyncAPIResource):
             cast_to=StockCashFlowResponse,
         )
 
+    async def derivatives(
+        self,
+        *,
+        symbols: str,
+        end_year: int | Omit = omit,
+        start_year: int | Omit = omit,
+        # Use the following arguments if you need to pass additional parameters to the API that aren't available via kwargs.
+        # The extra values given here take precedence over values defined on the client or passed to this method.
+        extra_headers: Headers | None = None,
+        extra_query: Query | None = None,
+        extra_body: Body | None = None,
+        timeout: float | httpx.Timeout | None | NotGiven = not_given,
+    ) -> StockDerivativesResponse:
+        """
+        Contratos de derivativos que cada empresa tinha em aberto no fim do exercício:
+        swaps, termos, opções e futuros usados para proteger a empresa de câmbio, juros,
+        inflação e preço de mercadorias.
+
+        Cada contrato traz o valor nocional, o valor justo em R$, o tipo de risco e a
+        página do relatório onde está o número.
+
+        Os valores vêm das notas explicativas das demonstrações anuais entregues à CVM,
+        a partir de 2022. Só aparecem os relatórios em que a soma dos contratos confere
+        com o balanço ou com o total da própria nota. Os outros ficam com `status` igual
+        a `under_review`.
+
+        O nível de detalhe é o que a empresa publica: algumas listam cada contrato,
+        outras só o total por tipo.
+
+        Estes são os derivativos da própria empresa. Para opções e futuros negociados na
+        B3, use os endpoints de opções e de futuros.
+
+        Plano Pro. PETR4, MGLU3, VALE3 e ITUB4 permitem testes gratuitos, sem token.
+
+        Args:
+          symbols: Tickers separados por vírgula. Máximo de 20.
+
+          end_year: Último exercício social. Padrão: o mais recente disponível.
+
+          start_year: Primeiro exercício social. Padrão: o mais antigo disponível.
+
+          extra_headers: Send extra headers
+
+          extra_query: Add additional query parameters to the request
+
+          extra_body: Add additional JSON properties to the request
+
+          timeout: Override the client-level default timeout for this request, in seconds
+        """
+        return await self._get(
+            "/api/v2/stocks/derivatives",
+            options=make_request_options(
+                extra_headers=extra_headers,
+                extra_query=extra_query,
+                extra_body=extra_body,
+                timeout=timeout,
+                query=await async_maybe_transform(
+                    {
+                        "symbols": symbols,
+                        "end_year": end_year,
+                        "start_year": start_year,
+                    },
+                    stock_derivatives_params.StockDerivativesParams,
+                ),
+            ),
+            cast_to=StockDerivativesResponse,
+        )
+
     async def dividends(
         self,
         *,
@@ -3781,6 +3919,9 @@ class StocksResourceWithRawResponse:
         self.cash_flow = to_raw_response_wrapper(
             stocks.cash_flow,
         )
+        self.derivatives = to_raw_response_wrapper(
+            stocks.derivatives,
+        )
         self.dividends = to_raw_response_wrapper(
             stocks.dividends,
         )
@@ -3837,6 +3978,9 @@ class AsyncStocksResourceWithRawResponse:
         )
         self.cash_flow = async_to_raw_response_wrapper(
             stocks.cash_flow,
+        )
+        self.derivatives = async_to_raw_response_wrapper(
+            stocks.derivatives,
         )
         self.dividends = async_to_raw_response_wrapper(
             stocks.dividends,
@@ -3895,6 +4039,9 @@ class StocksResourceWithStreamingResponse:
         self.cash_flow = to_streamed_response_wrapper(
             stocks.cash_flow,
         )
+        self.derivatives = to_streamed_response_wrapper(
+            stocks.derivatives,
+        )
         self.dividends = to_streamed_response_wrapper(
             stocks.dividends,
         )
@@ -3951,6 +4098,9 @@ class AsyncStocksResourceWithStreamingResponse:
         )
         self.cash_flow = async_to_streamed_response_wrapper(
             stocks.cash_flow,
+        )
+        self.derivatives = async_to_streamed_response_wrapper(
+            stocks.derivatives,
         )
         self.dividends = async_to_streamed_response_wrapper(
             stocks.dividends,
