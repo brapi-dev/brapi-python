@@ -95,7 +95,10 @@ class FinancialDataEntry(BaseModel):
     """Caixa por ação"""
 
     total_debt: Optional[float] = FieldInfo(alias="totalDebt", default=None)
-    """Dívida total"""
+    """Dívida bruta: loansAndFinancing + longTermLoansAndFinancing do balanço.
+
+    Inclui as debêntures e os arrendamentos que a empresa informa nesse grupo.
+    """
 
     total_revenue: Optional[float] = FieldInfo(alias="totalRevenue", default=None)
     """Receita total"""
