@@ -78,6 +78,10 @@ class PropertiesResource(SyncAPIResource):
         Leia `vacancyRate` junto com `revenueShare`. Um imóvel vago com 2% da receita
         pesa menos que um com 30%.
 
+        `vacancyRate` vem `null` quando o informe se contradiz, como um imóvel 100% vago
+        que gera receita. `summary.vacancyRate` também vem `null` quando esses imóveis
+        somam metade ou mais da área.
+
         Sem `referenceDate`, retorna o trimestre mais recente de cada fundo. O padrão
         retorna a versão mais recente do informe, e `allVersions=true` retorna todas.
         Para a série no tempo, use o
@@ -257,6 +261,10 @@ class AsyncPropertiesResource(AsyncAPIResource):
 
         Leia `vacancyRate` junto com `revenueShare`. Um imóvel vago com 2% da receita
         pesa menos que um com 30%.
+
+        `vacancyRate` vem `null` quando o informe se contradiz, como um imóvel 100% vago
+        que gera receita. `summary.vacancyRate` também vem `null` quando esses imóveis
+        somam metade ou mais da área.
 
         Sem `referenceDate`, retorna o trimestre mais recente de cada fundo. O padrão
         retorna a versão mais recente do informe, e `allVersions=true` retorna todas.
