@@ -675,8 +675,15 @@ class StocksResource(SyncAPIResource):
 
         O plano define os valores aceitos em `range` e `interval`, o tamanho máximo da
         janela por data e quantos dias de intervalos intradiários a consulta alcança. Um
-        pedido acima do limite do plano retorna erro. Com `interval=1m` e início há mais
-        de 7 dias, a consulta aceita até 10 símbolos.
+        pedido acima do limite do plano retorna erro, com uma exceção: em intervalos
+        intradiários sem `startDate`, um `range` longo é aceito e a série começa no
+        primeiro dia que o plano alcança. Nesse caso, `usedRange` vem como `custom`. Com
+        `interval=1m` e início há mais de 7 dias, a consulta aceita até 10 símbolos.
+
+        Em intervalos intradiários, `date` é o início da barra, no horário dos negócios.
+        As barras vêm de uma leitura por minuto do mercado: `high` e `low` trazem os
+        preços lidos e cada nova máxima ou mínima do dia. Um pico curto dentro do
+        minuto, que não muda a máxima nem a mínima do dia, pode não aparecer.
 
         Em intervalos diários, `open`, `high`, `low` e `close` podem vir ajustados.
         Nesses pontos, `close` coincide com `adjustedClose`. Outros pontos podem trazer
@@ -2605,8 +2612,15 @@ class AsyncStocksResource(AsyncAPIResource):
 
         O plano define os valores aceitos em `range` e `interval`, o tamanho máximo da
         janela por data e quantos dias de intervalos intradiários a consulta alcança. Um
-        pedido acima do limite do plano retorna erro. Com `interval=1m` e início há mais
-        de 7 dias, a consulta aceita até 10 símbolos.
+        pedido acima do limite do plano retorna erro, com uma exceção: em intervalos
+        intradiários sem `startDate`, um `range` longo é aceito e a série começa no
+        primeiro dia que o plano alcança. Nesse caso, `usedRange` vem como `custom`. Com
+        `interval=1m` e início há mais de 7 dias, a consulta aceita até 10 símbolos.
+
+        Em intervalos intradiários, `date` é o início da barra, no horário dos negócios.
+        As barras vêm de uma leitura por minuto do mercado: `high` e `low` trazem os
+        preços lidos e cada nova máxima ou mínima do dia. Um pico curto dentro do
+        minuto, que não muda a máxima nem a mínima do dia, pode não aparecer.
 
         Em intervalos diários, `open`, `high`, `low` e `close` podem vir ajustados.
         Nesses pontos, `close` coincide com `adjustedClose`. Outros pontos podem trazer

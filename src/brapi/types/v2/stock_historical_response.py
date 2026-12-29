@@ -57,7 +57,11 @@ class ResultData(BaseModel):
     used_interval: str = FieldInfo(alias="usedInterval")
 
     used_range: str = FieldInfo(alias="usedRange")
-    """Janela usada. Vem como `custom` quando `startDate` é informado."""
+    """Janela usada.
+
+    Vem como `custom` quando `startDate` é informado ou quando o plano corta o
+    início de uma série intradiária.
+    """
 
 
 class Result(BaseModel):
