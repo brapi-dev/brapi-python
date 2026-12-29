@@ -44,8 +44,17 @@ class Fii(BaseModel):
     cnpj: Optional[str] = None
 
     dividend_yield12m: Optional[float] = FieldInfo(alias="dividendYield12m", default=None)
+    """Rendimentos pagos nos últimos 12 meses, sem amortizações, divididos por `price`.
+
+    É uma fração: `0.13` é 13%. Em um fundo que devolve o capital aos cotistas, o
+    preço cai a cada amortização e o valor pode passar de `1`.
+    """
 
     dividend_yield1m: Optional[float] = FieldInfo(alias="dividendYield1m", default=None)
+    """Rendimentos pagos no último mês, sem amortizações, divididos por `price`.
+
+    É uma fração: `0.01` é 1%.
+    """
 
     equity: Optional[float] = None
 
