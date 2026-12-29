@@ -254,7 +254,8 @@ class Result(BaseModel):
     used_range: Optional[str] = FieldInfo(alias="usedRange", default=None)
     """Janela usada na série de preços.
 
-    Vem como `custom` quando `startDate` é informado.
+    Vem como `custom` quando `startDate` é informado ou quando o plano corta o
+    início de uma série intradiária.
     """
 
     balance_sheet_history: Optional[List[BalanceSheetEntry]] = FieldInfo(alias="balanceSheetHistory", default=None)
