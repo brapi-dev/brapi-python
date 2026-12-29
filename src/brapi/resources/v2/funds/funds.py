@@ -183,13 +183,14 @@ class FundsResource(SyncAPIResource):
         presença no catálogo de tickers não garante indicadores de fundos.
 
         `updatedAt` informa a atualização do cadastro. `priceDate` informa a data do
-        preço. Consulte `asOfDate` em `/api/v2/funds/indicators` para a data da cota e
-        do patrimônio. Os indicadores não têm a mesma frequência das cotações.
+        preço. `asOfDate` informa a data da cota e do patrimônio. Os indicadores não têm
+        a mesma frequência das cotações.
 
         Use para descobrir o tipo de um fundo, achar um CNPJ ou filtrar fundos por tipo.
 
         Busque por `symbols`, `cnpjs` ou `search`. O `search` procura no ticker, no
-        nome, na razão social, no ISIN e no CNPJ.
+        nome, na razão social, no ISIN e no CNPJ. Acentos não fazem diferença:
+        `previdencia` encontra `Previdência`.
 
         Os tipos `fiinfra` e `fiagro` equivalem a `fi-infra` e `fi-agro` no catálogo de
         tickers.
@@ -632,6 +633,11 @@ class FundsResource(SyncAPIResource):
 
         `priceDate` é a data do último fechamento. `asOfDate` é a data do informe com a
         cota e o patrimônio, que costuma chegar dias depois do pregão.
+
+        Um fundo com subclasses tem uma cota para cada uma. Use `subclasses`, que traz o
+        código da CVM, o nome e a última cota de cada subclasse. Nesses fundos,
+        `navPerShare` fica na última cota única, com a data em `asOfDate`, ou vem
+        `null`.
 
         Informe `symbols` ou `cnpjs`. Se você não tem o identificador, use a
         [lista de fundos](https://brapi.dev/docs/fundos/listagem).
@@ -1323,13 +1329,14 @@ class AsyncFundsResource(AsyncAPIResource):
         presença no catálogo de tickers não garante indicadores de fundos.
 
         `updatedAt` informa a atualização do cadastro. `priceDate` informa a data do
-        preço. Consulte `asOfDate` em `/api/v2/funds/indicators` para a data da cota e
-        do patrimônio. Os indicadores não têm a mesma frequência das cotações.
+        preço. `asOfDate` informa a data da cota e do patrimônio. Os indicadores não têm
+        a mesma frequência das cotações.
 
         Use para descobrir o tipo de um fundo, achar um CNPJ ou filtrar fundos por tipo.
 
         Busque por `symbols`, `cnpjs` ou `search`. O `search` procura no ticker, no
-        nome, na razão social, no ISIN e no CNPJ.
+        nome, na razão social, no ISIN e no CNPJ. Acentos não fazem diferença:
+        `previdencia` encontra `Previdência`.
 
         Os tipos `fiinfra` e `fiagro` equivalem a `fi-infra` e `fi-agro` no catálogo de
         tickers.
@@ -1772,6 +1779,11 @@ class AsyncFundsResource(AsyncAPIResource):
 
         `priceDate` é a data do último fechamento. `asOfDate` é a data do informe com a
         cota e o patrimônio, que costuma chegar dias depois do pregão.
+
+        Um fundo com subclasses tem uma cota para cada uma. Use `subclasses`, que traz o
+        código da CVM, o nome e a última cota de cada subclasse. Nesses fundos,
+        `navPerShare` fica na última cota única, com a data em `asOfDate`, ou vem
+        `null`.
 
         Informe `symbols` ou `cnpjs`. Se você não tem o identificador, use a
         [lista de fundos](https://brapi.dev/docs/fundos/listagem).
