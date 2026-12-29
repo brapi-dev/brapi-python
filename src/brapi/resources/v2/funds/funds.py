@@ -634,6 +634,11 @@ class FundsResource(SyncAPIResource):
         `priceDate` é a data do último fechamento. `asOfDate` é a data do informe com a
         cota e o patrimônio, que costuma chegar dias depois do pregão.
 
+        Um fundo com subclasses tem uma cota para cada uma. Use `subclasses`, que traz o
+        código da CVM, o nome e a última cota de cada subclasse. Nesses fundos,
+        `navPerShare` fica na última cota única, com a data em `asOfDate`, ou vem
+        `null`.
+
         Informe `symbols` ou `cnpjs`. Se você não tem o identificador, use a
         [lista de fundos](https://brapi.dev/docs/fundos/listagem).
 
@@ -1774,6 +1779,11 @@ class AsyncFundsResource(AsyncAPIResource):
 
         `priceDate` é a data do último fechamento. `asOfDate` é a data do informe com a
         cota e o patrimônio, que costuma chegar dias depois do pregão.
+
+        Um fundo com subclasses tem uma cota para cada uma. Use `subclasses`, que traz o
+        código da CVM, o nome e a última cota de cada subclasse. Nesses fundos,
+        `navPerShare` fica na última cota única, com a data em `asOfDate`, ou vem
+        `null`.
 
         Informe `symbols` ou `cnpjs`. Se você não tem o identificador, use a
         [lista de fundos](https://brapi.dev/docs/fundos/listagem).

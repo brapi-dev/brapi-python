@@ -68,7 +68,9 @@ class NavResource(SyncAPIResource):
         Série do valor patrimonial por cota, com patrimônio, ativos, cotistas,
         aplicações e resgates. FI e FIF podem ter pontos diários. A cobertura varia por
         CNPJ. Alguns fundos não têm histórico disponível. FIDC tem pontos mensais por
-        classe ou série, com a rentabilidade do mês em `monthlyReturn`.
+        classe ou série, com a rentabilidade do mês em `monthlyReturn`. Um fundo com
+        subclasses tem uma linha por dia para cada uma, com o código em `subclassId` e o
+        nome em `classOrSeries`.
 
         Use para gráficos de valor da cota, cálculo de rentabilidade e acompanhamento do
         patrimônio.
@@ -172,7 +174,9 @@ class AsyncNavResource(AsyncAPIResource):
         Série do valor patrimonial por cota, com patrimônio, ativos, cotistas,
         aplicações e resgates. FI e FIF podem ter pontos diários. A cobertura varia por
         CNPJ. Alguns fundos não têm histórico disponível. FIDC tem pontos mensais por
-        classe ou série, com a rentabilidade do mês em `monthlyReturn`.
+        classe ou série, com a rentabilidade do mês em `monthlyReturn`. Um fundo com
+        subclasses tem uma linha por dia para cada uma, com o código em `subclassId` e o
+        nome em `classOrSeries`.
 
         Use para gráficos de valor da cota, cálculo de rentabilidade e acompanhamento do
         patrimônio.
