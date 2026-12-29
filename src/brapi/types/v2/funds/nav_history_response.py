@@ -13,6 +13,10 @@ __all__ = ["NavHistoryResponse", "History"]
 
 class History(BaseModel):
     class_or_series: Optional[str] = FieldInfo(alias="classOrSeries", default=None)
+    """Classe ou série do FIDC, ou nome da subclasse do fundo.
+
+    É `null` quando a cota vale para o fundo todo.
+    """
 
     cnpj: str
 
@@ -29,7 +33,7 @@ class History(BaseModel):
     nav_per_share: Optional[float] = FieldInfo(alias="navPerShare", default=None)
     """
     Valor da cota na base de cotas dos preços: desdobramentos e grupamentos depois
-    de `date` já estão aplicados, como em `close`. As linhas por classe de FIDC
+    de `date` já estão aplicados, como em `close`. As linhas por classe ou subclasse
     (`classOrSeries`) trazem o valor do informe.
     """
 
@@ -37,6 +41,12 @@ class History(BaseModel):
     """
     Valor patrimonial por cota como o informe declara, sem desdobramentos e
     grupamentos posteriores.
+    """
+
+    subclass_id: Optional[str] = FieldInfo(alias="subclassId", default=None)
+    """Código da subclasse na CVM (`ID_SUBCLASSE`).
+
+    Cada subclasse tem uma cota diferente.
     """
 
     symbol: Optional[str] = None
