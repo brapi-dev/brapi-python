@@ -47,6 +47,9 @@ class Fund(BaseModel):
 
     anbima_classification: Optional[str] = FieldInfo(alias="anbimaClassification", default=None)
 
+    as_of_date: Optional[str] = FieldInfo(alias="asOfDate", default=None)
+    """Data do informe com a cota e o patrimônio. Pode ser anterior a `priceDate`."""
+
     asset_type: Literal["fii", "fiagro", "fiinfra", "fif", "fidc", "fip", "etf", "other"] = FieldInfo(alias="assetType")
 
     b3_classification: Optional[str] = FieldInfo(alias="b3Classification", default=None)
