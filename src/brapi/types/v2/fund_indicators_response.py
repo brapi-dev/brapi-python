@@ -8,7 +8,29 @@ from pydantic import Field as FieldInfo
 
 from ..._models import BaseModel
 
-__all__ = ["FundIndicatorsResponse", "Fund"]
+__all__ = ["FundIndicatorsResponse", "Fund", "FundSubclass"]
+
+
+class FundSubclass(BaseModel):
+    as_of_date: str = FieldInfo(alias="asOfDate")
+    """Data da última cota da subclasse."""
+
+    daily_applications: Optional[float] = FieldInfo(alias="dailyApplications", default=None)
+
+    daily_redemptions: Optional[float] = FieldInfo(alias="dailyRedemptions", default=None)
+
+    equity: Optional[float] = None
+
+    name: Optional[str] = None
+
+    nav_per_share: Optional[float] = FieldInfo(alias="navPerShare", default=None)
+
+    subclass_id: str = FieldInfo(alias="subclassId")
+    """Código da subclasse na CVM (`ID_SUBCLASSE`)."""
+
+    total_assets: Optional[float] = FieldInfo(alias="totalAssets", default=None)
+
+    total_investors: Optional[float] = FieldInfo(alias="totalInvestors", default=None)
 
 
 class Fund(BaseModel):
@@ -61,6 +83,9 @@ class Fund(BaseModel):
     """
 
     shares_outstanding: Optional[float] = FieldInfo(alias="sharesOutstanding", default=None)
+
+    subclasses: List[FundSubclass]
+    """Última cota de cada subclasse. Vem vazio quando o fundo não tem subclasses."""
 
     symbol: Optional[str] = None
 

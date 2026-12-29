@@ -80,6 +80,14 @@ class Fund(BaseModel):
 
     formatted_cnpj: Optional[str] = FieldInfo(alias="formattedCnpj", default=None)
 
+    has_subclasses: bool = FieldInfo(alias="hasSubclasses")
+    """Indica se o fundo tem cota por subclasse.
+
+    Nesse caso, `navPerShare` e o patrimônio são do último informe do fundo inteiro,
+    na data de `asOfDate`, ou `null`. A cota atual de cada subclasse está em
+    `/api/v2/funds/indicators`.
+    """
+
     isin: Optional[str] = None
 
     legal_name: Optional[str] = FieldInfo(alias="legalName", default=None)
