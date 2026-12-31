@@ -41,6 +41,21 @@ class Result(BaseModel):
     É 1 quando só o código mudou. Ausente quando a proporção não foi confirmada.
     """
 
+    last_trade_date: Optional[str] = FieldInfo(alias="lastTradeDate", default=None)
+    """Último dia com negociação, no formato YYYY-MM-DD.
+
+    Presente só quando `status` é `unknown`. Nulo quando não há histórico de preços.
+    """
+
+    reason: Optional[Literal["delisted", "no_recent_trades", "not_found"]] = None
+    """Motivo do `unknown`.
+
+    `delisted` quando o ticker já teve negociação e saiu da bolsa.
+    `no_recent_trades` quando continua listado, mas sem negociação recente.
+    `not_found` quando não está no mercado à vista nem no histórico de preços.
+    Presente só quando `status` é `unknown`. Nulo quando não foi possível verificar.
+    """
+
 
 class TickerResolveResponse(BaseModel):
     requested_at: datetime = FieldInfo(alias="requestedAt")
