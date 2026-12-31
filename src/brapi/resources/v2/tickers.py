@@ -298,6 +298,15 @@ class TickersResource(SyncAPIResource):
         renome conhecido e `unknown` quando o ticker não está na lista de tickers da
         brapi.
 
+        Quando `status` é `unknown`, `reason` informa o motivo:
+
+        - `delisted`: o ticker já teve negociação e saiu da bolsa. `lastTradeDate` traz
+          o último dia negociado.
+        - `no_recent_trades`: o ticker continua listado na bolsa, mas está sem
+          negociação recente.
+        - `not_found`: não encontramos o ticker no mercado à vista nem no histórico de
+          preços.
+
         Conversões de ações e incorporações de fundos também retornam `renamed`. Nelas,
         use o ticker original para consultar o histórico. `conversionRatio` informa a
         quantidade de ações ou cotas novas para cada antiga, e é 1 quando só o código
@@ -603,6 +612,15 @@ class AsyncTickersResource(AsyncAPIResource):
         repetidos. `status` é `renamed` quando o ticker mudou, `active` quando não há
         renome conhecido e `unknown` quando o ticker não está na lista de tickers da
         brapi.
+
+        Quando `status` é `unknown`, `reason` informa o motivo:
+
+        - `delisted`: o ticker já teve negociação e saiu da bolsa. `lastTradeDate` traz
+          o último dia negociado.
+        - `no_recent_trades`: o ticker continua listado na bolsa, mas está sem
+          negociação recente.
+        - `not_found`: não encontramos o ticker no mercado à vista nem no histórico de
+          preços.
 
         Conversões de ações e incorporações de fundos também retornam `renamed`. Nelas,
         use o ticker original para consultar o histórico. `conversionRatio` informa a
