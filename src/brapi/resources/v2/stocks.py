@@ -85,6 +85,7 @@ class StocksResource(SyncAPIResource):
         self,
         *,
         symbols: str,
+        consolidation_type: Literal["consolidated", "individual"] | Omit = omit,
         end_date: str | Omit = omit,
         period: Literal["annual", "quarterly"] | Omit = omit,
         start_date: str | Omit = omit,
@@ -120,8 +121,10 @@ class StocksResource(SyncAPIResource):
 
         `consolidationType` informa a base de cada período: `consolidated` para o
         demonstrativo consolidado ou `individual` para o demonstrativo só da
-        controladora. Empresas sem controladas entregam só o individual. Cada período
-        usa o consolidado quando ele existe.
+        controladora. Empresas sem controladas entregam só o individual. A base pode
+        mudar de um ano para outro. Para comparar anos na mesma base, use o parâmetro
+        `consolidationType`; períodos sem essa base não aparecem. Cada período usa o
+        consolidado quando ele existe.
 
         `filingDate` é o dia em que a empresa entregou pela primeira vez as
         demonstrações do período à CVM (ou à SEC, para BDRs). Use essa data, e não
@@ -132,6 +135,10 @@ class StocksResource(SyncAPIResource):
         Args:
           symbols: Tickers separados por vírgula. Ex.: PETR4,VALE3. `requestedSymbol` identifica o
               ticker enviado e `symbol` identifica os dados retornados.
+
+          consolidation_type: Traz só os períodos desta base. Sem ele, cada período usa o consolidado quando
+              ele existe. Use `individual` para comparar anos na mesma base: toda empresa da
+              CVM entrega o individual.
 
           end_date: Data final no formato YYYY-MM-DD. Filtra pela data de encerramento do período.
 
@@ -157,6 +164,7 @@ class StocksResource(SyncAPIResource):
                 query=maybe_transform(
                     {
                         "symbols": symbols,
+                        "consolidation_type": consolidation_type,
                         "end_date": end_date,
                         "period": period,
                         "start_date": start_date,
@@ -171,6 +179,7 @@ class StocksResource(SyncAPIResource):
         self,
         *,
         symbols: str,
+        consolidation_type: Literal["consolidated", "individual"] | Omit = omit,
         end_date: str | Omit = omit,
         period: Literal["annual", "quarterly"] | Omit = omit,
         start_date: str | Omit = omit,
@@ -211,7 +220,9 @@ class StocksResource(SyncAPIResource):
 
         `consolidationType` informa a base de cada período: `consolidated` para o
         demonstrativo consolidado ou `individual` para o demonstrativo só da
-        controladora. Empresas sem controladas entregam só o individual.
+        controladora. Empresas sem controladas entregam só o individual. A base pode
+        mudar de um ano para outro. Para comparar anos na mesma base, use o parâmetro
+        `consolidationType`; períodos sem essa base não aparecem.
 
         Os trimestres usam a mesma base, consolidada ou individual, do relatório anual
         do mesmo ano. Sem relatório anual, a base é a que tem o trimestre mais recente.
@@ -227,6 +238,10 @@ class StocksResource(SyncAPIResource):
         Args:
           symbols: Tickers separados por vírgula. Ex.: PETR4,VALE3. `requestedSymbol` identifica o
               ticker enviado e `symbol` identifica os dados retornados.
+
+          consolidation_type: Traz só os períodos desta base. Sem ele, cada período usa o consolidado quando
+              ele existe. Use `individual` para comparar anos na mesma base: toda empresa da
+              CVM entrega o individual.
 
           end_date: Data final no formato YYYY-MM-DD. Filtra pela data de encerramento do período.
 
@@ -252,6 +267,7 @@ class StocksResource(SyncAPIResource):
                 query=maybe_transform(
                     {
                         "symbols": symbols,
+                        "consolidation_type": consolidation_type,
                         "end_date": end_date,
                         "period": period,
                         "start_date": start_date,
@@ -750,6 +766,7 @@ class StocksResource(SyncAPIResource):
         self,
         *,
         symbols: str,
+        consolidation_type: Literal["consolidated", "individual"] | Omit = omit,
         end_date: str | Omit = omit,
         period: Literal["annual", "quarterly"] | Omit = omit,
         start_date: str | Omit = omit,
@@ -790,7 +807,9 @@ class StocksResource(SyncAPIResource):
 
         `consolidationType` informa a base de cada período: `consolidated` para o
         demonstrativo consolidado ou `individual` para o demonstrativo só da
-        controladora. Empresas sem controladas entregam só o individual.
+        controladora. Empresas sem controladas entregam só o individual. A base pode
+        mudar de um ano para outro. Para comparar anos na mesma base, use o parâmetro
+        `consolidationType`; períodos sem essa base não aparecem.
 
         Os trimestres usam a mesma base, consolidada ou individual, do relatório anual
         do mesmo ano. Sem relatório anual, a base é a que tem o trimestre mais recente.
@@ -806,6 +825,10 @@ class StocksResource(SyncAPIResource):
         Args:
           symbols: Tickers separados por vírgula. Ex.: PETR4,VALE3. `requestedSymbol` identifica o
               ticker enviado e `symbol` identifica os dados retornados.
+
+          consolidation_type: Traz só os períodos desta base. Sem ele, cada período usa o consolidado quando
+              ele existe. Use `individual` para comparar anos na mesma base: toda empresa da
+              CVM entrega o individual.
 
           end_date: Data final no formato YYYY-MM-DD. Filtra pela data de encerramento do período.
 
@@ -831,6 +854,7 @@ class StocksResource(SyncAPIResource):
                 query=maybe_transform(
                     {
                         "symbols": symbols,
+                        "consolidation_type": consolidation_type,
                         "end_date": end_date,
                         "period": period,
                         "start_date": start_date,
@@ -1921,6 +1945,7 @@ class StocksResource(SyncAPIResource):
         self,
         *,
         symbols: str,
+        consolidation_type: Literal["consolidated", "individual"] | Omit = omit,
         end_date: str | Omit = omit,
         period: Literal["annual", "quarterly"] | Omit = omit,
         start_date: str | Omit = omit,
@@ -1946,7 +1971,9 @@ class StocksResource(SyncAPIResource):
 
         `consolidationType` informa a base de cada período: `consolidated` para o
         demonstrativo consolidado ou `individual` para o demonstrativo só da
-        controladora. Empresas sem controladas entregam só o individual.
+        controladora. Empresas sem controladas entregam só o individual. A base pode
+        mudar de um ano para outro. Para comparar anos na mesma base, use o parâmetro
+        `consolidationType`; períodos sem essa base não aparecem.
 
         Os trimestres usam a mesma base, consolidada ou individual, do relatório anual
         do mesmo ano. Sem relatório anual, a base é a que tem o trimestre mais recente.
@@ -1962,6 +1989,10 @@ class StocksResource(SyncAPIResource):
         Args:
           symbols: Tickers separados por vírgula. Ex.: PETR4,VALE3. `requestedSymbol` identifica o
               ticker enviado e `symbol` identifica os dados retornados.
+
+          consolidation_type: Traz só os períodos desta base. Sem ele, cada período usa o consolidado quando
+              ele existe. Use `individual` para comparar anos na mesma base: toda empresa da
+              CVM entrega o individual.
 
           end_date: Data final no formato YYYY-MM-DD. Filtra pela data de encerramento do período.
 
@@ -1987,6 +2018,7 @@ class StocksResource(SyncAPIResource):
                 query=maybe_transform(
                     {
                         "symbols": symbols,
+                        "consolidation_type": consolidation_type,
                         "end_date": end_date,
                         "period": period,
                         "start_date": start_date,
@@ -2022,6 +2054,7 @@ class AsyncStocksResource(AsyncAPIResource):
         self,
         *,
         symbols: str,
+        consolidation_type: Literal["consolidated", "individual"] | Omit = omit,
         end_date: str | Omit = omit,
         period: Literal["annual", "quarterly"] | Omit = omit,
         start_date: str | Omit = omit,
@@ -2057,8 +2090,10 @@ class AsyncStocksResource(AsyncAPIResource):
 
         `consolidationType` informa a base de cada período: `consolidated` para o
         demonstrativo consolidado ou `individual` para o demonstrativo só da
-        controladora. Empresas sem controladas entregam só o individual. Cada período
-        usa o consolidado quando ele existe.
+        controladora. Empresas sem controladas entregam só o individual. A base pode
+        mudar de um ano para outro. Para comparar anos na mesma base, use o parâmetro
+        `consolidationType`; períodos sem essa base não aparecem. Cada período usa o
+        consolidado quando ele existe.
 
         `filingDate` é o dia em que a empresa entregou pela primeira vez as
         demonstrações do período à CVM (ou à SEC, para BDRs). Use essa data, e não
@@ -2069,6 +2104,10 @@ class AsyncStocksResource(AsyncAPIResource):
         Args:
           symbols: Tickers separados por vírgula. Ex.: PETR4,VALE3. `requestedSymbol` identifica o
               ticker enviado e `symbol` identifica os dados retornados.
+
+          consolidation_type: Traz só os períodos desta base. Sem ele, cada período usa o consolidado quando
+              ele existe. Use `individual` para comparar anos na mesma base: toda empresa da
+              CVM entrega o individual.
 
           end_date: Data final no formato YYYY-MM-DD. Filtra pela data de encerramento do período.
 
@@ -2094,6 +2133,7 @@ class AsyncStocksResource(AsyncAPIResource):
                 query=await async_maybe_transform(
                     {
                         "symbols": symbols,
+                        "consolidation_type": consolidation_type,
                         "end_date": end_date,
                         "period": period,
                         "start_date": start_date,
@@ -2108,6 +2148,7 @@ class AsyncStocksResource(AsyncAPIResource):
         self,
         *,
         symbols: str,
+        consolidation_type: Literal["consolidated", "individual"] | Omit = omit,
         end_date: str | Omit = omit,
         period: Literal["annual", "quarterly"] | Omit = omit,
         start_date: str | Omit = omit,
@@ -2148,7 +2189,9 @@ class AsyncStocksResource(AsyncAPIResource):
 
         `consolidationType` informa a base de cada período: `consolidated` para o
         demonstrativo consolidado ou `individual` para o demonstrativo só da
-        controladora. Empresas sem controladas entregam só o individual.
+        controladora. Empresas sem controladas entregam só o individual. A base pode
+        mudar de um ano para outro. Para comparar anos na mesma base, use o parâmetro
+        `consolidationType`; períodos sem essa base não aparecem.
 
         Os trimestres usam a mesma base, consolidada ou individual, do relatório anual
         do mesmo ano. Sem relatório anual, a base é a que tem o trimestre mais recente.
@@ -2164,6 +2207,10 @@ class AsyncStocksResource(AsyncAPIResource):
         Args:
           symbols: Tickers separados por vírgula. Ex.: PETR4,VALE3. `requestedSymbol` identifica o
               ticker enviado e `symbol` identifica os dados retornados.
+
+          consolidation_type: Traz só os períodos desta base. Sem ele, cada período usa o consolidado quando
+              ele existe. Use `individual` para comparar anos na mesma base: toda empresa da
+              CVM entrega o individual.
 
           end_date: Data final no formato YYYY-MM-DD. Filtra pela data de encerramento do período.
 
@@ -2189,6 +2236,7 @@ class AsyncStocksResource(AsyncAPIResource):
                 query=await async_maybe_transform(
                     {
                         "symbols": symbols,
+                        "consolidation_type": consolidation_type,
                         "end_date": end_date,
                         "period": period,
                         "start_date": start_date,
@@ -2687,6 +2735,7 @@ class AsyncStocksResource(AsyncAPIResource):
         self,
         *,
         symbols: str,
+        consolidation_type: Literal["consolidated", "individual"] | Omit = omit,
         end_date: str | Omit = omit,
         period: Literal["annual", "quarterly"] | Omit = omit,
         start_date: str | Omit = omit,
@@ -2727,7 +2776,9 @@ class AsyncStocksResource(AsyncAPIResource):
 
         `consolidationType` informa a base de cada período: `consolidated` para o
         demonstrativo consolidado ou `individual` para o demonstrativo só da
-        controladora. Empresas sem controladas entregam só o individual.
+        controladora. Empresas sem controladas entregam só o individual. A base pode
+        mudar de um ano para outro. Para comparar anos na mesma base, use o parâmetro
+        `consolidationType`; períodos sem essa base não aparecem.
 
         Os trimestres usam a mesma base, consolidada ou individual, do relatório anual
         do mesmo ano. Sem relatório anual, a base é a que tem o trimestre mais recente.
@@ -2743,6 +2794,10 @@ class AsyncStocksResource(AsyncAPIResource):
         Args:
           symbols: Tickers separados por vírgula. Ex.: PETR4,VALE3. `requestedSymbol` identifica o
               ticker enviado e `symbol` identifica os dados retornados.
+
+          consolidation_type: Traz só os períodos desta base. Sem ele, cada período usa o consolidado quando
+              ele existe. Use `individual` para comparar anos na mesma base: toda empresa da
+              CVM entrega o individual.
 
           end_date: Data final no formato YYYY-MM-DD. Filtra pela data de encerramento do período.
 
@@ -2768,6 +2823,7 @@ class AsyncStocksResource(AsyncAPIResource):
                 query=await async_maybe_transform(
                     {
                         "symbols": symbols,
+                        "consolidation_type": consolidation_type,
                         "end_date": end_date,
                         "period": period,
                         "start_date": start_date,
@@ -3860,6 +3916,7 @@ class AsyncStocksResource(AsyncAPIResource):
         self,
         *,
         symbols: str,
+        consolidation_type: Literal["consolidated", "individual"] | Omit = omit,
         end_date: str | Omit = omit,
         period: Literal["annual", "quarterly"] | Omit = omit,
         start_date: str | Omit = omit,
@@ -3885,7 +3942,9 @@ class AsyncStocksResource(AsyncAPIResource):
 
         `consolidationType` informa a base de cada período: `consolidated` para o
         demonstrativo consolidado ou `individual` para o demonstrativo só da
-        controladora. Empresas sem controladas entregam só o individual.
+        controladora. Empresas sem controladas entregam só o individual. A base pode
+        mudar de um ano para outro. Para comparar anos na mesma base, use o parâmetro
+        `consolidationType`; períodos sem essa base não aparecem.
 
         Os trimestres usam a mesma base, consolidada ou individual, do relatório anual
         do mesmo ano. Sem relatório anual, a base é a que tem o trimestre mais recente.
@@ -3901,6 +3960,10 @@ class AsyncStocksResource(AsyncAPIResource):
         Args:
           symbols: Tickers separados por vírgula. Ex.: PETR4,VALE3. `requestedSymbol` identifica o
               ticker enviado e `symbol` identifica os dados retornados.
+
+          consolidation_type: Traz só os períodos desta base. Sem ele, cada período usa o consolidado quando
+              ele existe. Use `individual` para comparar anos na mesma base: toda empresa da
+              CVM entrega o individual.
 
           end_date: Data final no formato YYYY-MM-DD. Filtra pela data de encerramento do período.
 
@@ -3926,6 +3989,7 @@ class AsyncStocksResource(AsyncAPIResource):
                 query=await async_maybe_transform(
                     {
                         "symbols": symbols,
+                        "consolidation_type": consolidation_type,
                         "end_date": end_date,
                         "period": period,
                         "start_date": start_date,
