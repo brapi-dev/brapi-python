@@ -48,6 +48,7 @@ class TestStocks:
     def test_method_balance_sheet_with_all_params(self, client: Brapi) -> None:
         stock = client.v2.stocks.balance_sheet(
             symbols="PETR4,VALE3",
+            consolidation_type="individual",
             end_date="2024-12-31",
             period="annual",
             start_date="2024-01-01",
@@ -89,6 +90,7 @@ class TestStocks:
     def test_method_cash_flow_with_all_params(self, client: Brapi) -> None:
         stock = client.v2.stocks.cash_flow(
             symbols="PETR4,VALE3",
+            consolidation_type="individual",
             end_date="2024-12-31",
             period="annual",
             start_date="2024-01-01",
@@ -340,6 +342,7 @@ class TestStocks:
     def test_method_income_statement_with_all_params(self, client: Brapi) -> None:
         stock = client.v2.stocks.income_statement(
             symbols="PETR4,VALE3",
+            consolidation_type="individual",
             end_date="2024-12-31",
             period="annual",
             start_date="2024-01-01",
@@ -790,6 +793,7 @@ class TestStocks:
     def test_method_value_added_with_all_params(self, client: Brapi) -> None:
         stock = client.v2.stocks.value_added(
             symbols="PETR4,VALE3",
+            consolidation_type="individual",
             end_date="2024-12-31",
             period="annual",
             start_date="2024-01-01",
@@ -837,6 +841,7 @@ class TestAsyncStocks:
     async def test_method_balance_sheet_with_all_params(self, async_client: AsyncBrapi) -> None:
         stock = await async_client.v2.stocks.balance_sheet(
             symbols="PETR4,VALE3",
+            consolidation_type="individual",
             end_date="2024-12-31",
             period="annual",
             start_date="2024-01-01",
@@ -878,6 +883,7 @@ class TestAsyncStocks:
     async def test_method_cash_flow_with_all_params(self, async_client: AsyncBrapi) -> None:
         stock = await async_client.v2.stocks.cash_flow(
             symbols="PETR4,VALE3",
+            consolidation_type="individual",
             end_date="2024-12-31",
             period="annual",
             start_date="2024-01-01",
@@ -1129,6 +1135,7 @@ class TestAsyncStocks:
     async def test_method_income_statement_with_all_params(self, async_client: AsyncBrapi) -> None:
         stock = await async_client.v2.stocks.income_statement(
             symbols="PETR4,VALE3",
+            consolidation_type="individual",
             end_date="2024-12-31",
             period="annual",
             start_date="2024-01-01",
@@ -1579,6 +1586,7 @@ class TestAsyncStocks:
     async def test_method_value_added_with_all_params(self, async_client: AsyncBrapi) -> None:
         stock = await async_client.v2.stocks.value_added(
             symbols="PETR4,VALE3",
+            consolidation_type="individual",
             end_date="2024-12-31",
             period="annual",
             start_date="2024-01-01",
