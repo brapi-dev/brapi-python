@@ -17,6 +17,13 @@ class StockValueAddedParams(TypedDict, total=False):
     identifica os dados retornados.
     """
 
+    consolidation_type: Annotated[Literal["consolidated", "individual"], PropertyInfo(alias="consolidationType")]
+    """Traz só os períodos desta base.
+
+    Sem ele, cada período usa o consolidado quando ele existe. Use `individual` para
+    comparar anos na mesma base: toda empresa da CVM entrega o individual.
+    """
+
     end_date: Annotated[str, PropertyInfo(alias="endDate")]
     """Data final no formato YYYY-MM-DD. Filtra pela data de encerramento do período."""
 
